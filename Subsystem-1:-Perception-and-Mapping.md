@@ -27,3 +27,8 @@ Include:
 
 ### Software
 [blah blah blah]
+
+
+***
+# Key Functionalities
+[Detecting Multiple ArUco Marker IDs](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Detecting-Multiple-ArUco-Marker-IDs)
