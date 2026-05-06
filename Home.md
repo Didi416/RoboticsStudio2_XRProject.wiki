@@ -8,4 +8,4 @@ Here in this Wiki, we'll go through how to setup this XR Escape Room yourself, u
 * Subsystem 1: Perception and Mapping --> responsible for detecting the real world state of the robot and puzzle and feeding that to the user.
 * Subsystem 2: Motion and Planning --> responsible for designing the control theory around teleoperation/Servoing the UR3e as well as collision avoidance.
 * Subsystem 3: Interaction and Execution --> responsible for the design and architecture of the VR environment (Unity).
-* Subsystem 4: Advanced Capabilities (XR/ROS) --> responsible for communication bridge/nodes from the VR environment (Unity) to the UR3e robot and the physical puzzle design.
+* [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)): Advanced Capabilities (XR/ROS) --> responsible for communication bridge/nodes from the VR environment (Unity) to the UR3e robot and the physical puzzle design.
