@@ -23,7 +23,7 @@ Include:
 ## Installation
 
 ### Hardware
-[blah blah blah]
+[blah blah blah] - AruCo markers (+ generating them)
 
 ### Software
 [blah blah blah]
