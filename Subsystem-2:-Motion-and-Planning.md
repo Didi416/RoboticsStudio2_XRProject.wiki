@@ -2,7 +2,7 @@
 
 Hi!
 
-This is Osmond, let me take you through the inverse kinematics, servoing control and other motion planning techniques explored in this project. In this page i will go through the inverse kinematic planner with collision detection, as well as a servoing controller to manually control the UR3e and the onrobot RG2 gripper.
+_This is Osmond, let me take you through the inverse kinematics, servoing control and other motion planning techniques explored in this project. In this page i will go through the inverse kinematic planner with collision detection, as well as a servoing controller to manually control the UR3e and the onrobot RG2 gripper._
 
 Notes:
 
@@ -14,8 +14,13 @@ a) `source /opt/ros/humble/setup.bash`
 
 b) `source ~/ros2_ws/install/setup.bash`
 
+## Dependencies
 
-## Path planning using Inverse Kinematics.
+## Installation
+
+
+
+## Running the Path planning using Inverse Kinematics.
 1) In the first terminal, inside the ros2 workspace: Launch the moveit protocol for the robot.
 
        `ros2 launch ur_onrobot_control start_robot.launch.py   ur_type:=ur3e onrobot_type:=rg2   use_fake_hardware:=true launch_rviz:=false`
@@ -29,7 +34,7 @@ b) `source ~/ros2_ws/install/setup.bash`
 
        `python3 collision_tf.py`
 
-## Servoing: user control of the UR3e and Onrobot RG2 gripper!
+## Running servoing: user control of the UR3e and Onrobot RG2 gripper!
 
 You may need to use this command for first use:
 
