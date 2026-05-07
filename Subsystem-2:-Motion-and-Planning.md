@@ -15,7 +15,7 @@ a) `source /opt/ros/humble/setup.bash`
 b) `source ~/ros2_ws/install/setup.bash`
 
 ## Dependencies
-Onrobot2 description by tonydle: [github link](https://github.com/tonydle/OnRobot_ROS2_Description)
+Onrobot2 package by tonydle: [github link](https://github.com/tonydle/UR_OnRobot_ROS2)
 
 ## Installation
 
