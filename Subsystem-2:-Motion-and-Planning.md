@@ -17,10 +17,26 @@ b) `source ~/ros2_ws/install/setup.bash`
 ## Dependencies
 Onrobot2 package by tonydle: [github link](https://github.com/tonydle/UR_OnRobot_ROS2)
 
+## Installation
 
+Below includes all the apt packages needed in one command.
+
+### Update package lists
+sudo apt update
+
+### Install all core drivers, MoveIt tools, and teleop nodes for ROS 2 Humble
+` sudo apt install -y \
+  ros-humble-ur \
+  ros-humble-ur-robot-driver \
+  ros-humble-moveit-servo \
+  ros-humble-ros2controlcli \
+  ros-humble-joy \
+  ros-humble-teleop-twist-keyboard \
+  ros-humble-rqt-joint-trajectory-controller`
 
 
 ## Running the Path planning using Inverse Kinematics.
+
 1) In the first terminal, inside the ros2 workspace: Launch the moveit protocol for the robot.
 
        `ros2 launch ur_onrobot_control start_robot.launch.py   ur_type:=ur3e onrobot_type:=rg2   use_fake_hardware:=true launch_rviz:=false`
