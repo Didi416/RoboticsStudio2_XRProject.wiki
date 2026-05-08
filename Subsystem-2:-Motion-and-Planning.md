@@ -4,6 +4,21 @@ Hi!
 
 _This is Osmond, let me take you through the inverse kinematics, servoing control and other motion planning techniques explored in this project. In this page i will go through the inverse kinematic planner with collision detection, as well as a servoing controller to manually control the UR3e and the onrobot RG2 gripper._
 
+##Subsystem overview
+A hybrid ROS 2 manipulation stack designed for the UR3e collaborative robot. This subsystem solves complex physical tasks by blending precise, automated insertions with safe, real-time Cartesian teleoperation—all governed by strict, mathematically enforced collision boundaries.
+
+###  Key Features
+Real-Time Collision Avoidance: Active boundary enforcement prevents the arm from intersecting with the puzzle board or floor, instantly halting the motors and overriding human input to prevent damage.
+
+Cartesian "Drone" Teleoperation: Drive the end-effector seamlessly through X, Y, and Z space using a standard keyboard or gamepad, powered by MoveIt Servo's rapid Inverse Kinematics engine.
+
+Automated Straight-Line Insertions: Dedicated Cartesian path-planning scripts that guarantee perfectly straight, singularity-free approaches for delicate puzzle-piece placement.
+
+Dynamic Controller Hot-Swapping: A flexible backend that toggles the UR3e's "brain" between static, pre-planned trajectory execution and live-streaming velocity control on the fly.
+
+Hardware-Agnostic Simulation: Fully integrated with the Universal Robots use_fake_hardware interface, allowing the entire software stack to be tested safely without physical equipment.
+
+
 ## Key Topics, Services, Files, and Nodes
 This project relies on a distributed ROS 2 architecture where custom Python scripts communicate with the official Universal Robots and MoveIt 2 backends.
 
