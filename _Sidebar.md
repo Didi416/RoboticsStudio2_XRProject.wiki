@@ -1,6 +1,6 @@
-[Home](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki)
+[<strong>Home](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki)
 <details>
-<summary>Subsystem 1: Perception and Mapping</summary>
+<summary><strong>Subsystem 1: Perception and Mapping</strong></summary>
 
 - [Intro to Subsystem 1](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping)
 - [Detecting Multiple ArUco Marker IDs](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Detecting-Multiple-ArUco-Marker-IDs)
@@ -9,19 +9,19 @@
 
 </details>
 <details>
-<summary>Subsystem 2: Motion and Planning</summary>
+<summary><strong>Subsystem 2: Motion and Planning</strong></summary>
 
 - [Intro to Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning)
 
 </details>
 <details>
-<summary>Subsystem 3: Interaction and Execution</summary>
+<summary><strong>Subsystem 3: Interaction and Execution</strong></summary>
 
 - [Intro to Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution)
 
 </details>
 <details>
-<summary>Subsystem 4: Advanced Capabilities</summary>
+<summary><strong>Subsystem 4: Advanced Capabilities</strong></summary>
 
 - [Intro to Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS))
 
