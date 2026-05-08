@@ -24,5 +24,6 @@
 <summary><strong>Subsystem 4: Advanced Capabilities</strong></summary>
 
 - [Intro to Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS))
+- [Puzzle Board Assembly](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly)
 
 </details>
