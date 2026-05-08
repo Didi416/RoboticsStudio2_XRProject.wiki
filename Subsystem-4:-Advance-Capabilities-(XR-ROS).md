@@ -9,10 +9,16 @@ Let me take you through the specifics of this subsystem as well as how to launch
 ## Subsystem Overview
 * One to two sentences describing its purpose
 * Key features / subsystem list
+***
 ## Dependencies
 * Hardware (parts list or Bill of Materials)
 * Computing Specs (if relevant)
 * Software (additional libraries that are not included in the installation steps, ROS version, MATLAB, etc.)
+  - [Universal Robot ROS2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/tree/humble) - humble branch
+  - [UR-OnRobot Repository](https://github.com/tonydle/UR_OnRobot_ROS2) (which includes other dependencies included in it's installation)
+  - [ROS-TCP-Connection](https://github.com/Unity-Technologies/ROS-TCP-Connector), should be included in the Unity project
+  - [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) for ros2 ('main-ros2' branch)
+***
 ## Installation
 ### Hardware 
 The hardware installation for this subsystem is the assembly of the physical puzzle board that the robot will be interfacing with.
@@ -26,7 +32,7 @@ Assembly of the puzzle board involves:
 ```
 (add node name here)
 ```
-* All assembly/schematics can be found [here]().
+* All assembly/schematics can be found [here](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly).
 ***
 ### Software
 Install the following software elements, including this current repository, ROS-TCP-Endpoint, and the UR-OnRobot Driver and Moveit packages.
@@ -35,7 +41,7 @@ Install the following software elements, including this current repository, ROS-
 git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 ```
 This will include all the relevant launch and config files for this subsystem (and the whole integration of course).
-#### ROS-TCP-Endpoint for ros2 ('main-ros2' branch):
+#### [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) for ros2 ('main-ros2' branch):
 ```bash
 git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git
 ```
@@ -62,6 +68,11 @@ echo "source ~/ros_ws/install/setup.bash" >> ~/.bashrc
 ```
 ```bash
 colcon build
+```
+#### [UR_OnRobot](https://github.com/tonydle/UR_OnRobot_ROS2) repository 
+This repository is necessary for control of the OnRobot RG2 gripper is combination with the UR3e (in relation to this project).
+```bash
+git clone https://github.com/tonydle/UR_OnRobot_ROS2.git
 ```
 ## Running the system
 * Launch command / GUI
