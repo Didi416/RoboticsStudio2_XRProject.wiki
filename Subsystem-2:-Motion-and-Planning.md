@@ -23,7 +23,7 @@ Onrobot2 package by tonydle: [github link](https://github.com/tonydle/UR_OnRobot
 Below includes all the apt packages needed in one command.
 
 ### Update package lists
-sudo apt update
+`sudo apt update`
 
 ### Install all core drivers, MoveIt tools, and teleop nodes for ROS 2 Humble
 ` sudo apt install -y \
