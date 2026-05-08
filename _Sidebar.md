@@ -11,7 +11,7 @@
 <details>
 <summary><strong>Subsystem 2: Motion and Planning</strong></summary>
 
-- [Intro to Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning)
+- [Subsystem 2 info!](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning)
 
 </details>
 <details>
