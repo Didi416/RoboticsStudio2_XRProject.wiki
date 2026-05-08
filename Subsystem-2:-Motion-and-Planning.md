@@ -4,7 +4,7 @@ Hi!
 
 _This is Osmond, let me take you through the inverse kinematics, servoing control and other motion planning techniques explored in this project. In this page i will go through the inverse kinematic planner with collision detection, as well as a servoing controller to manually control the UR3e and the onrobot RG2 gripper._
 
-##Subsystem overview
+## Subsystem overview
 A hybrid ROS 2 manipulation stack designed for the UR3e collaborative robot. This subsystem solves complex physical tasks by blending precise, automated insertions with safe, real-time Cartesian teleoperation—all governed by strict, mathematically enforced collision boundaries.
 
 ###  Key Features
