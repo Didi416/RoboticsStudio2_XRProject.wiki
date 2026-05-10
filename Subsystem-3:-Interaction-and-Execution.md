@@ -13,7 +13,7 @@ This subsystem implements the **VR player interaction and game world execution l
   - Puzzle Room 1 — Button Matrix (frog croak code)
   - Puzzle Room 2 — Lily Pad Slider Grid
   - Puzzle Room 3 — Egg Sorting
-- Randomised puzzle state on each game start (egg positions, lily pad paths, croak counts)
+- Randomised puzzle state on each game start (egg stand positions, lily pad paths, croak counts)
 - Robot arm control GUI panel (world space canvas, puzzle selection, reset, singularity warning display)
 - Frog guide system (intro dialogue, contextual hints, typewriter text, TTS audio, follow-camera panel)
 
@@ -28,7 +28,6 @@ This subsystem implements the **VR player interaction and game world execution l
 ### Computing Specs (recommended)
 - CPU: Intel i7 / AMD Ryzen 7 or better
 - RAM: 16GB minimum, 32GB recommended
-- GPU: NVIDIA RTX 2060 or better (required for Quest Link streaming)
 - OS: Ubuntu 22.04 LTS
 - Unity: **Unity 6 (6000.x LTS)**
 - Build Platform: **Android** (Meta Quest target)
@@ -103,7 +102,7 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 ### Launch Steps — Headset Build
 
 ```bash
-# In Unity: File → Build Settings → Build And Run
+# In Unity: File → Build Profiles → Enable Andorid Platform → Build And Run
 # Make sure Quest is connected via USB with developer mode enabled on the headset
 ```
 
@@ -121,57 +120,65 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 
 ### 5.1 XR Interaction System
 
-**Purpose:** Handles all player controller input, ray casting, grabbing, and object interaction across the VR world.
+**Purpose:** Handles all player controller input, ray casting, grabbing and object interaction across the VR world.
 
 **Key components:**
 - `XR Origin (XR Rig)` — player root with Left/Right Controller children
 - `XR Ray Interactor` — on Left Controller, handles pointing and selecting
 - `XR Direct Interactor` — for close-range grabbing
 - `XR Interaction Manager` — global manager, exists once in scene
-- `XR Interactor Line Visual` — renders the controller ray with valid/invalid colour feedback
 
 **Interaction Layer Masks:**
 | Layer | Used For |
 |---|---|
 | Default | General interactables, signs, lily pads, frog guide |
-| WaterEgg | Water egg grab and snap socket |
-
-**Key scripts:**
-- `RayColorChanger.cs` — changes ray colour on hover and grab
+| waterEgg | Water egg grab and snap socket |
+| earthEgg | Earth egg grab and snap socket |
+| alienEgg | Alien egg grab and snap socket |
+| angelEgg | Angel egg grab and snap socket |
 
 **Configurable settings:**
-- Ray colour gradients — set on `XR Interactor Line Visual` component (Valid = white, Invalid = red, Blocked = yellow)
 - Interaction layers — set per object on `XR Grab Interactable` and `XR Socket Interactor`
 
 ---
 
 ### 5.2 Puzzle Room 1 — Button Matrix (Frog Croak Code)
 
-**Purpose:** Player listens to frogs croaking in the room. Each frog croaks a different number of times, giving the player a code to input into the button matrix via the robot arm.
+**Objective** Player listens to frogs croaking in the room. Each frog croaks a different number of times, giving the player a code to input into the button matrix via the robot arm.
 
 **Key components / scripts:**
-- `FrogCroakScript.cs` — attached to each Sign object
-- Four Sign objects, each with a unique min/max croak range in Inspector
-- Keyboard keys G/H/J/K for editor testing (one key per sign)
+- `FrogCroakScript.cs` — attached to each clue object in Puzzle Room 1
+- Four game objects/clues, each with a unique min/max croak range set in Inspector
+- Keyboard keys G for editor testing (one key per clue object)
 
 **How it works:**
-- On game Start, each sign rolls a random croak count within its set range
-- The same count plays every time that sign is triggered during the session
-- On game restart, a new random count is rolled for replayability
+- On game Start, each clue object rolls a random croak count within its set range
+- Player points the **left XR controller ray** at a clue object and pulls the 
+  **left trigger** to play the croak sequence
+- The same croak count plays every time that object is triggered during the session
+- On game restart, a new random count is rolled per object for replayability
+- The four croak counts form the code to input into the button matrix
+
+**Input:**
+| Action | Control |
+|---|---|
+| Trigger croak sequence | Point left controller ray at object → pull left trigger |
+| Editor testing | Keyboard keys G / H / J / K (one per clue object) |
 
 **Configurable settings:**
 | Setting | Description |
 |---|---|
-| Min Croaks | Minimum croak count for this sign |
-| Max Croaks | Maximum croak count for this sign |
+| Min Croaks | Minimum croak count for this clue object |
+| Max Croaks | Maximum croak count for this clue object |
 | Time Between Croaks | Pause between each croak (seconds) |
 | Test Key | Keyboard key for editor testing |
+
 
 ---
 
 ### 5.3 Puzzle Room 2 — Lily Pad Grid
 
-**Purpose:** A 5×5 grid displays a randomly generated lily pad path at intersection points. Player memorises the path then replicates it on the robot arm slider puzzle.
+**Purpose:** A 4×4 grid displays a randomly generated lily pad path at intersection points. Player memorises the path then replicates it on the robot arm slider puzzle.
 
 **Key components / scripts:**
 - `LilyPadGrid.cs` — generates grid lines procedurally, spawns lily pads at intersection points, generates random path from fixed start (top-left) to one of four possible exit points, plays highlight sequence
@@ -181,13 +188,13 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 **How it works:**
 - On game Start, a random path is generated (no diagonals, only up/down/left/right)
 - Path always starts top-left, ends at one of: 2nd column bottom, 4th column bottom, 2nd row right, 4th row right
-- Player points ray at any lily pad and pulls trigger to replay the highlight sequence
-- Highlight sequence pulses each pad yellow in order from start to end
+- Player points ray at any lily pad and pulls **left XR controller ray** to replay the highlight sequence
+- Highlight sequence pulses each pad **red** in order from start to end
 
 **Configurable settings:**
 | Setting | Description |
 |---|---|
-| Grid Width / Height | Default 5×5 |
+| Grid Width / Height | Default 4×4 |
 | Cell Size | Spacing between intersection points |
 | Min/Max Path Length | Controls path complexity (default 5–12) |
 | Highlight Duration | How long each pad pulses (seconds) |
@@ -229,24 +236,24 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 
 ### 5.5 Robot Control GUI
 
-**Purpose:** World space canvas panel allowing the player to control the robot arm — select puzzle, reset position, reset puzzle state, and display singularity warnings.
+**Purpose:** World space canvas panel allowing the player to control the robot arm — select puzzle, reset position, reset puzzle state and display singularity warnings.
 
 **Key components / scripts:**
 - `PuzzleGUIScript.cs` — main GUI controller; handles panel toggle, button callbacks, singularity warning, status text display
 - `ButtonPuzzleGUI` — world space Canvas positioned in main room
-- Opened by: Right controller XRI Select action pointing at panel and pulling trigger
+- Opened by: **Right controller XRI Select action** pointing at panel and pulling trigger
 
 **Buttons and functions:**
 | Button | Function | Notes |
 |---|---|---|
-| Puzzle 1 — Button Matrix | `OnPuzzle1Pressed()` | Hooks to robot movement (teammate) |
-| Puzzle 2 — Slider | `OnPuzzle2Pressed()` | Hooks to robot movement (teammate) |
-| Puzzle 3 — Egg Sorting | `OnPuzzle3Pressed()` | Hooks to robot movement (teammate) |
+| Puzzle 1 — Button Matrix | `OnPuzzle1Pressed()` | Hooks to robot movement (Subsystem 4) |
+| Puzzle 2 — Slider | `OnPuzzle2Pressed()` | Hooks to robot movement (Subsystem 4) |
+| Puzzle 3 — Egg Sorting | `OnPuzzle3Pressed()` | Hooks to robot movement (Subsystem 4) |
 | Reset Position | `OnResetRobotPressed()` | Returns arm to home position |
 | Reset Puzzle | `OnResetPuzzlePressed()` | Resets current puzzle state |
 | Close | `CloseGUI()` | Hides panel |
 
-**Teammate integration points** (marked `// TEAMMATE:` in script):
+**Teammate integration scripts (Subsystem 4)**:
 ```csharp
 // In OnResetRobotPressed():
 // robotMovementScript.ResetPosition();
@@ -267,7 +274,7 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 
 ### 5.6 Frog Guide System
 
-**Purpose:** A character-driven hint system. Plays an intro sequence on game start explaining the story and controls. Player can press the help button at any time to get contextual hints for each puzzle room.
+**Purpose:** A character-driven hint system. Plays an intro sequence on game start explaining the story and controls. Player can press the XRI left control button/s at any time to get contextual hints for each puzzle room or robot operations.
 
 **Key components / scripts:**
 - `FrogGuideManager.cs` — manages dialogue flow, panel visibility, typewriter effect, frog sprite swapping, panel follow-camera behaviour
@@ -346,3 +353,4 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 - Enable ARM64 architecture
 - Set Scripting Backend to IL2CPP
 - Enable Meta Quest Support under OpenXR Feature Groups
+
