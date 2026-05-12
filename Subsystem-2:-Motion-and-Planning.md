@@ -31,11 +31,12 @@ This project relies on a distributed ROS 2 architecture where custom Python scri
 
 
 ## Dependencies
-Onrobot2 package by tonydle: [github link](https://github.com/tonydle/UR_OnRobot_ROS2)
+Onrobot2 package by our amazing tonydle: [github link](https://github.com/tonydle/UR_OnRobot_ROS2)
 
 ## Installation
 
 Below includes all the apt packages needed in one command.
+Note: If you are already running the Subsystem 4 code, the packages needed here, will already be installed :)
 
 ### Update package lists
 `sudo apt update`
