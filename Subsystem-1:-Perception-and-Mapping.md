@@ -8,6 +8,7 @@ I'm Amadee, and I'll be going through the detection of the real world state thro
 This subsystem provides real-time perception for the C.I.P.H.E.R project. It detects ArUco markers and puzzle objects using an Intel RealSense D435i RGB-D camera, performs eye-in-hand calibration to align the camera frame with the UR3e robot base frame, and publishes 3D pose data for subscription by Subsystem 2 (Motion Planning).
 
 **Key features / subsystem list**
+
 The subsystem is built around three core capabilities that work sequentially: you calibrate first, then detect, then integrate. Here is a brief overview of the key features:
 * **Hand-Eye Calibration** — Computes the precise physical offset between the camera and the robot's end-effector, so the system always knows exactly where the camera is pointing relative to the robot.
 * **Multi-ArUco Marker Detection** — Detects multiple ArUco markers on the puzzle elements simultaneously from the camera feed, estimating each marker's real-world position and publishing it for use by other subsystems.
