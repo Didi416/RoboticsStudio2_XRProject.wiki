@@ -43,12 +43,59 @@ Minimum CPU/RAM for running ROS 2 + MoveIt + camera driver + detector simultaneo
 
 
 ***
-## Installation
+## 3. Installation
 
-### Hardware
-[blah blah blah] - AruCo markers (+ generating them)
+### 3.1. Hardware
+#### 3.1.1. Work Area Preparation
+* Clear a flat, stable table surface within the UR3e's reachable workspace
+* Ensure consistent lighting — avoid direct overhead glare or bright windows near the workspace, as these cause marker detection failures
+* Position the UR3e base so that the end-effector can reach the centre of the puzzle board without exceeding joint limits
 
-### Software
+#### 3.1.2. Camera Mount
+* Mount the Intel RealSense D435i rigidly to the UR3e end-effector using the custom 3D-printed bracket
+* The camera should face **downward** toward the workspace when the robot is in its nominal operating pose
+* Route the USB cable along the robot arm so that it does not snag, pull, or restrict movement across the full range of calibration poses
+* Connect the USB cable to the host laptop/PC
+
+#### 3.1.3. ChArUco Calibration Board
+The calibration procedure requires a specific board configuration. Print or fabricate the board to these exact specifications:
+
+| Parameter | Value |
+|---|---|
+| Grid size | 7 × 5 |
+| Square size | 40 mm |
+| Marker size | 30 mm |
+| ArUco dictionary | DICT_4X4_50 |
+ 
+* Print at full scale — verify the printed square size with a ruler before using it. A rescaled print will produce incorrect calibration results.
+* Mount the printed board flat and rigid — tape or clamp it to a firm backing (e.g. foam board or thin plywood). Any flex or curl will reduce calibration accuracy.
+* Place the board in the corner of the robot's reachable workspace, flat on the table surface
+* The board must remain completely stationary during the entire calibration process
+
+#### 3.1.4. ChArUco Calibration Board
+The detection pipeline tracks the following marker IDs by default:
+ 
+| Marker ID | Puzzle Element |
+|---|---|
+| 0 | *(assign to puzzle element — to be documented by team)* |
+| 1 | *(assign to puzzle element — to be documented by team)* |
+| 2 | *(assign to puzzle element — to be documented by team)* |
+| 3 | *(assign to puzzle element — to be documented by team)* |
+| 10 | *(assign to puzzle element — to be documented by team)* |
+
+* Print each marker at a size appropriate for the camera's working distance — markers that are too small at the expected Z distance will not be detected reliably
+* Attach markers flat and squarely to their respective puzzle elements — warping or oblique mounting reduces detection accuracy
+* Use the same ArUco dictionary as the calibration board: **DICT_4X4_50**
+
+**Tip:** Generate and print markers using the OpenCV ArUco generator or an online tool such as [https://chev.me/arucogen/](https://chev.me/arucogen/). Select dictionary `4x4_50` and the required ID.
+
+
+
+
+
+
+
+### 3.2. Software
 [blah blah blah]
 
 
