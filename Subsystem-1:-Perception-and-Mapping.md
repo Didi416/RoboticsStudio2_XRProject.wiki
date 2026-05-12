@@ -90,13 +90,134 @@ The detection pipeline tracks the following marker IDs by default:
 **Tip:** Generate and print markers using the OpenCV ArUco generator or an online tool such as [https://chev.me/arucogen/](https://chev.me/arucogen/). Select dictionary `4x4_50` and the required ID.
 
 
-
-
-
-
-
 ### 3.2. Software
-[blah blah blah]
+#### 3.2.1. Prerequisites
+Confirm the following are already installed before proceeding:
+* Ubuntu 24 (or compatible)
+* ROS 2 Humble (full desktop install)
+* Python 3
+* `colcon` build tool
+* Git
+
+#### 3.2.2. Create the ROS 2 Workspace
+If you do not already have a workspace:
+ 
+```bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws
+```
+
+#### 3.2.3. Clone Required Packages 
+Run the following from inside `~/ros2_ws/src`:
+ 
+```bash
+cd ~/ros2_ws/src
+```
+ 
+**UR Robot Driver** (if not already installed via apt):
+ 
+```bash
+git clone -b humble https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git
+```
+ 
+**easy_handeye2** (hand-eye calibration framework):
+ 
+```bash
+git clone https://github.com/marcoesposito1988/easy_handeye2.git
+```
+ 
+**ROS-TCP-Connector** (Unity bridge):
+ 
+```bash
+git clone https://github.com/Unity-Technologies/ROS-TCP-Connector.git
+```
+ 
+**perception_mapping** (project package — clone from the project repository):
+ 
+```bash
+git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git perception_mapping
+```
+
+#### 3.2.4. Install ROS 2 Binary Packages 
+```bash
+sudo apt update
+ 
+# UR robot driver and MoveIt config
+sudo apt install -y ros-humble-ur-robot-driver
+sudo apt install -y ros-humble-ur-moveit-config
+ 
+# RealSense camera driver
+sudo apt install -y ros-humble-realsense2-camera
+ 
+# RQT image viewer
+sudo apt install -y ros-humble-rqt-image-view
+ 
+# TF2 tools (view_frames, tf2_echo)
+sudo apt install -y ros-humble-tf2-tools
+ 
+# evince PDF viewer (for view_frames output)
+sudo apt install -y evince
+```
+
+#### 3.2.5. Build the Workspace
+```bash
+cd ~/ros2_ws
+ 
+colcon build --symlink-install
+ 
+source install/setup.bash
+```
+ 
+To build only the perception package (faster during development):
+ 
+```bash
+colcon build --packages-select perception_mapping --symlink-install
+ 
+source install/setup.bash
+```
+ 
+> **Add to `.bashrc` to avoid sourcing manually every session:**
+> ```bash
+> echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
+> source ~/.bashrc
+> ```
+
+#### 3.2.6. Setup on the Teach Pendant 
+For the perception subsystem to work with the physical UR3e, the **External Control URCap** must be installed and running on the robot controller:
+ 
+1. Install the External Control URCap on the UR3e controller (refer to the UR robot driver documentation for the installation file)
+2. On the teach pendant, create a new program with the **External Control** node
+3. Set the host PC IP in the URCap settings to match your laptop's LAN IP
+4. Before running any ROS launch file that connects to the robot, press **Play** on the teach pendant to start the External Control program
+5. Switch the pendant to **Remote Control** mode when prompted by the calibration procedure
+
+
+***
+## 4. Running the System
+
+
+
+
+
+***
+## 5. Subsystem Specifics 
+Purpose
+Key topics / services / files / nodes
+Inputs and outputs
+How to run or test the subsystem independently
+Configurable settings or important parameters
+Known limitations or assumptions
+
+
+
+
+
+
+
+
+
+
+
 
 
 ***
