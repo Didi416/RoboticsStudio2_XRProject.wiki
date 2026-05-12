@@ -7,18 +7,21 @@ Let me take you through the specifics of this subsystem as well as how to launch
 ***
 
 ## Subsystem Overview
-* One to two sentences describing its purpose
-* Key features / subsystem list
-***
+The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connection/Endpoint node that creates the bridge between Unity (VR) and ROS.
+
 ## Dependencies
 * Hardware (parts list or Bill of Materials)
 * Computing Specs (if relevant)
 * Software (additional libraries that are not included in the installation steps, ROS version, MATLAB, etc.)
-  - [Universal Robot ROS2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/tree/humble) - humble branch
+  - [Unity 6.3](https://docs.unity.com/en-us/hub/install-hub-linux#install-a-beta-version-of-the-unity-hub-on-linux), install Unity Hub and then Editor
+  - [UR ROS2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/tree/humble), includes MoveIt and UR controller packages as well
   - [UR-OnRobot Repository](https://github.com/tonydle/UR_OnRobot_ROS2) (which includes other dependencies included in it's installation)
   - [ROS-TCP-Connection](https://github.com/Unity-Technologies/ROS-TCP-Connector), should be included in the Unity project
   - [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) for ros2 ('main-ros2' branch)
 ***
+- This was built on and designed for ROS2 Humble and Unity 6.3, though it should work on other Ubuntu and Unity variants (within reason).
+- (add BOM for Puzzle board)
+
 ## Installation
 ### Hardware 
 The hardware installation for this subsystem is the assembly of the physical puzzle board that the robot will be interfacing with.
@@ -47,6 +50,7 @@ git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.gi
 ```
 > [!Note]
 > Upon cloning the ROS-TCP-Endpoint repository, it is necessary to replace the underscores (_) with single dashes (-) for both `script-dir` and `install-scripts` in the ``setup.cfg`` file:
+
 ```bash
 [develop]
 script-dir=$base/lib/ros_tcp_endpoint
