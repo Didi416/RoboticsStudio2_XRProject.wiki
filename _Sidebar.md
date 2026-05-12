@@ -18,6 +18,7 @@
 <summary><strong>Subsystem 3: Interaction and Execution</strong></summary>
 
 - [Intro to Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution)
+- [Puzzle Rooms Overview](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Rooms-Overview)
 
 </details>
 <details>
