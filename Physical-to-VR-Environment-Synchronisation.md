@@ -429,3 +429,10 @@ Select `/perception/image_debug` from the dropdown — it does not auto-select. 
  
 **Q: Publish rate is below 30 Hz.**
 Check that `aruco_detector_node` is not CPU-bound. Try closing other heavy applications. Also verify the webcam is running at 30 fps: `ros2 topic hz /camera/color/image_raw`.
+
+
+***
+## Watch the Demo!
+Right click to 'Open Link in New Tab'
+
+[![Watch the demo](https://img.youtube.com/vi/bUKrNkynjc0/0.jpg)](https://www.youtube.com/watch?v=bUKrNkynjc0)
