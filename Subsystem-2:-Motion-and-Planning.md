@@ -137,4 +137,7 @@ Within the third terminal, you should be able to control the robot using the key
 - There is the possibility with the servoing code that you get close to a singularity, it will lock out on you, hence the need for the recovery script.
 - For some reason when  using ctrl+C to end either the  keyboard bridge or collision nodes will freeze the terminal and you will need to open a new one. (using q to quit each of those programs however does not impact this)
 
+## Integration with the whole system
+- The recovery system and Inverse Kinematics system are ready to run alongside other components of C.I.P.H.E.R
+- The servo logic has been adapted and implemented by Dyandra in [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS))
 
