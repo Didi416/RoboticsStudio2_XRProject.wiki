@@ -135,6 +135,6 @@ Within the third terminal, you should be able to control the robot using the key
 
 ## Known Limitations:
 - There is the possibility with the servoing code that you get close to a singularity, it will lock out on you, hence the need for the recovery script.
-
+- For some reason when  using ctrl+C to end either the  keyboard bridge or collision nodes will freeze the terminal and you will need to open a new one. (using q to quit each of those programs however does not impact this)
 
 
