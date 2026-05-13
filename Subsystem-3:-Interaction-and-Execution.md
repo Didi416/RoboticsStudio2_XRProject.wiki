@@ -21,7 +21,7 @@ This subsystem implements the **VR player interaction and game world execution l
  selection, reset, robot position homing and singularity warnings)
 - Frog guide system (introduction dialogue, contextual hints and follow-camera UI panel)
 
-<img width="200" height="150" alt="4" src="https://github.com/user-attachments/assets/37f30d40-a209-4d94-a34e-79da357d331c" /> <img width="200" height="150" alt="5" src="https://github.com/user-attachments/assets/ad2eebe1-92f6-4bbf-9bbb-b1831ddffa26" />
+<img width="250" height="200" alt="4" src="https://github.com/user-attachments/assets/37f30d40-a209-4d94-a34e-79da357d331c" /> <img width="250" height="200" alt="5" src="https://github.com/user-attachments/assets/ad2eebe1-92f6-4bbf-9bbb-b1831ddffa26" />
 
 ---
 
