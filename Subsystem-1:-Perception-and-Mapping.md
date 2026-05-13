@@ -208,7 +208,7 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 ***
 ## 5. Subsystem Specifics 
-### 5.1. Key Topics / Services / Files / Nodes
+### 5.1. Key Nodes / Topics / Files / TF Frames
 #### 5.1.1. Key Topics
 | Node | Package | Role |
 |---|---|---|
@@ -220,10 +220,64 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 | `static_transform_publisher` | `tf2_ros` | Simulates robot TF chain during independent testing (no physical robot needed) |
 | `ros_tcp_endpoint` | `ros_tcp_endpoint` | TCP server bridging ROS to Unity |
 
+#### 5.1.2. Key Topics
+| Topic | Direction | Description |
+|---|---|---|
+| `/camera/color/image_raw` | Subscribed | Raw colour image from camera |
+| `/camera/color/camera_info` | Subscribed | Camera intrinsic parameters |
+| `/camera/aligned_depth_to_color/image_raw` | Subscribed (optional) | Aligned depth stream for 3D pose estimation |
+| `/aruco/debug_image` / `/perception/image_debug` | Published | Annotated camera feed with marker overlays |
+| `/perception/puzzle_wall_pose` | Published | Puzzle wall pose in `camera_optical_frame` |
+| `/perception/puzzle_wall_pose_base` | Published | Puzzle wall pose in `base_link` frame |
+| `/perception/unity_sync` | Published | JSON pose data for Unity at ~30 Hz |
+| `/perception/detection_status` | Published | JSON with detected IDs, filter state, and `OK` / `LOST` status |
+
+#### 5.1.3. Key Files
+| File | Description |
+|---|---|
+| `~/.ros/easy_handeye/ur3e_eih_calib.calib` | Saved hand-eye calibration result (translation + quaternion) |
+| `calibrate.launch.py` | Launches the `easy_handeye2` calibration GUI |
+| `publish_calibration.launch.py` | Reads `.calib` file and broadcasts it as a static TF |
+| `monitor_poses.py` | CLI script for live pose readout per marker ID |
+
+#### 5.1.4. TF Frames
+
+| Frame | Source | Role |
+|---|---|---|
+| `world` → `base_link` | Robot driver (or fake static TF in testing) | Root of the TF chain |
+| `base_link` → `tool0` | Robot driver (dynamic; joint-dependent) | End-effector flange position |
+| `tool0` → `camera_optical_frame` | `calibration_publisher` (static) | Camera-to-flange offset from hand-eye calibration |
+| `camera_optical_frame` → `aruco_marker_N` | `aruco_detector_node` | Per-marker pose in camera frame |
+| `camera_optical_frame` → `puzzle_wall` | `puzzle_wall_pose_publisher` | Fused puzzle wall pose |
+
+### 5.2. Inputs and Outputs 
+#### 5.2.1. Inputs
+| Input | Source | Notes |
+|---|---|---|
+| Colour image stream | D435i / webcam | `1280×720 @ 30 fps` |
+| Camera intrinsics | `camera_info` topic | Published by camera driver |
+| Aligned depth stream | D435i (optional) | Required for 3D metric pose estimation |
+| Robot joint states / TF | UR3e driver or fake static TF | Needed to transform poses into `base_link` frame |
+| Saved calibration file | `ur3e_eih_calib.calib` | Must exist before `calibration_publisher` is launched |
+| ArUco marker sheets | Physical puzzle elements | IDs `[0, 1, 2, 3]` required for pose publishing; ID `10` also tracked |
+
+#### 5.2.2. Outputs
+| Output | Consumer | Notes |
+|---|---|---|
+| `tool0 → camera_optical_frame` TF | All subsystems | Static; published continuously from calibration file |
+| Per-marker TF frames | Motion planning, XR overlay | One frame per detected ID |
+| `/perception/puzzle_wall_pose` | Motion planning subsystem | Pose in camera frame |
+| `/perception/puzzle_wall_pose_base` | Motion planning subsystem | Pose in robot base frame — directly usable for trajectory planning |
+| `/perception/unity_sync` (JSON) | Unity XR app via `ros_tcp_endpoint` | Left-handed Y-up coordinates; includes status and confidence |
+| `/perception/detection_status` (JSON) | Any subscriber; diagnostic | `OK` / `LOST` flag + detected IDs |
+| `/perception/image_debug` | `rqt_image_view` / developer | Visual confirmation of detection |
+
+### 5.3. How to Run or Test the Subsystem Independently
 
 
 
-Inputs and outputs
+
+
 How to run or test the subsystem independently
 Configurable settings or important parameters
 Known limitations or assumptions
