@@ -264,12 +264,13 @@ Run the `ur_driver_modified.launch.py` file to start the connection to the robot
 ros2 launch rs2_ros2_unity_bridge ur_driver_modified.launch.py ur_type:=ur3e robot_ip:=<robot_ip> launch_rviz:=true 
 ``` 
 
-> [!Note] `robot_ip` must be set to the IP address of your robot (found in Settings-->Network) on the robot Teach Pendant. 
+> [!Note] 
+> `robot_ip` must be set to the IP address of your robot (found in Settings-->Network) on the robot Teach Pendant. 
 
 Only **after running the driver** can you hit the play button on the teach pendant/URSim and start the “Control by <HOST_IP_ADDRESS>” option (otherwise connection will not be established).
 
 > [!NOTE] 
-> 'HOST_IP_ADDRESS' will be the IP Address you get from the wired ethernet connection to the real robot (check your computer network settings), otherwise, with URSim, it will be just 192.168.56.1:.
+> 'HOST_IP_ADDRESS' will be the IP Address you get from the wired ethernet connection to the real robot (check your computer network settings), otherwise, with URSim, it will be just 192.168.56.1.
 
 You can then launch the full stack launch file, starting MoveIt, Servo and ROS-TCP-Endpoint, and switching the correct controllers for teleoperation: 
 
@@ -282,7 +283,9 @@ Configurable launch arguments:
 - `robot_ip` (default: 192.168.56.101): Default URSim, can be change to real robot IP 
 - `ros_tcp_host`, (default: 127.0.0.1): Default Unity host IP that ROS-TCP-Endpoint listens on.', must be changed to the host computer IP when running on a VR headset 
 
-> [!Note] <a id="link-to-hostname"></a> 
+<a id="link-to-hostname"></a> 
+
+> [!Note] 
 > For using a VR headset, change ros_tcp_host by first opening the Unity project, and changing the "Unity --> Robotics --> ROS Settings" ROS Host IP Address to your ROS machine IP, which can be found using: 
 > 
 >```bash 
@@ -299,7 +302,7 @@ ros2 launch rs2_ros2_unity_bridge xr_full_stack.launch.py robot_ip:=<your_robot_
 ``` 
 
 > [!IMPORTANT] 
-> Launching Unity Editor or VR environment. There are two things to check depending on which system you’re running,  
+> Regarding launching either Unity Editor or VR environment, there are two things to check depending on which system you’re running,  
 > - Input Mode in the XR Twist Publisher Script attached to the XR Origin (XR Rig) GameObject and the  
 > - OS IP Address under Robotics-->ROS Settings 
 > 
@@ -315,7 +318,7 @@ ros2 launch rs2_ros2_unity_bridge xr_full_stack.launch.py robot_ip:=<your_robot_
 > <p align="center"><img src="media/Unity_Build_Run.png" width="80%"><br>
 > <em>Build and Run updates VR World to VR Headset after changing Input Mode and ROS Host IP</em></p>
 
-As soon as the Game is started in either Unity or VR headset, the ROS-TCP-Connection will be established, joint states will be read from and commands sent over to ROS. 
+As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Connection will be established, joint states will be read from and commands sent over to ROS. 
 
 <p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
   <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
