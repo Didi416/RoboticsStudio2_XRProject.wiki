@@ -143,43 +143,13 @@ ros2 run rqt_image_view rqt_image_view
  
 **What this does:** Opens a GUI window. Select `/aruco/debug_image` from the dropdown to see the live annotated camera feed with coloured squares drawn around each detected marker, 3D axes, and marker IDs labelled.
  
----
- 
-### Option B — Intel RealSense D435i (4 terminals, no depth)
- 
-Only Terminal 1 changes. Terminals 3 and 4 are identical to Option A.
- 
-#### Terminal 1 — RealSense Driver (replaces webcam bridge)
- 
-```bash
-source ~/.bashrc
-source ~/ros2_ws/install/setup.bash
- 
-ros2 launch realsense2_camera rs_launch.py
-```
- 
-**What this does:** Starts the native RealSense driver. The camera publishes on the double-namespace (`/camera/camera/...`), so the detector must be remapped.
- 
-#### Terminal 2 — Detector with Topic Remapping
- 
-```bash
-source ~/.bashrc
-source ~/ros2_ws/install/setup.bash
- 
-ros2 run perception_mapping multi_aruco_detector --ros-args \
-  -r /camera/color/image_raw:=/camera/camera/color/image_raw \
-  -r /camera/color/camera_info:=/camera/camera/color/camera_info
-```
- 
-**What `--ros-args -r` does:** Remaps the topic names the node subscribes to. The detector expects `/camera/color/image_raw` but the RealSense driver publishes on `/camera/camera/color/image_raw` (double namespace). This flag redirects the subscription without changing any code.
  
 ---
  
-### Option C — Intel RealSense with Aligned Depth (4 terminals)
+### Option B — Intel RealSense with Aligned Depth (4 terminals)
  
 Depth adds 3D world-frame pose estimation (Z distance in metres) instead of just 2D pixel-space estimation.
- 
-Rebuild first if you've added depth support since the last build:
+Rebuild first:
  
 ```bash
 cd ~/ros2_ws
@@ -195,7 +165,7 @@ source ~/.bashrc && source ~/ros2_ws/install/setup.bash
 ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true
 ```
  
-**What `align_depth.enable:=true` does:** Enables the depth stream and aligns it to the colour frame, so each colour pixel has a corresponding depth value. This is required for 3D pose estimation.
+**What `align_depth.enable:=true` does:** Enables the depth stream and aligns it to the colour frame, so each colour pixel has a corresponding depth value.
  
 #### Terminal 2 — Detector with All Three Topics Remapped
  
@@ -241,7 +211,7 @@ Same as Option A — `monitor_poses.py` and `rqt_image_view`.
 ## Troubleshooting & FAQs
  
 **Q: Terminal 2 shows no output and no markers are detected.**
-Verify the camera is publishing first: `ros2 topic list | grep camera`. If the topics are on the double-namespace (`/camera/camera/...`) and you're not running with `--ros-args -r`, the detector is subscribed to the wrong topics. Use the remapping flags in Option B/C.
+Verify the camera is publishing first: `ros2 topic list | grep camera`. If the topics are on the double-namespace (`/camera/camera/...`) and you're not running with `--ros-args -r`, the detector is subscribed to the wrong topics.
  
 **Q: `rqt_image_view` shows a black screen or "no image".**
 Select `/aruco/debug_image` from the dropdown — it doesn't auto-select. Also confirm Terminal 2 is running.
@@ -251,9 +221,3 @@ The script reads TF frames. If the detector started but no TF frames are being p
  
 **Q: Depth option shows no 3D pose, only 2D.**
 Confirm `align_depth.enable:=true` was passed and that the third remapping (`aligned_depth_to_color`) was included. The depth topic must be present before the detector starts.
- 
-**Q: Some marker IDs are detected but not others.**
-Marker IDs outside the tracked set `[0, 1, 2, 3, 10]` are ignored. Print the actual detected IDs via `ros2 topic echo /aruco/debug_image` won't help here — check the pose monitor or add a `ros2 run tf2_tools view_frames` to see which TF frames are being published.
- 
-**Q: After rebuilding, the old node behaviour persists.**
-Run `source install/setup.bash` after every `colcon build`. Without re-sourcing, the shell still points to the old compiled artefacts.
