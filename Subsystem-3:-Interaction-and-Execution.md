@@ -33,7 +33,7 @@ This subsystem implements the **VR player interaction and game world execution l
 - Build Platform: **Android** (Meta Quest target)
 
 ### Software
-- **Unity 6 (6000.x)** — [download](https://unity.com/releases/editor/whats-new/6000.0)
+- **Unity 6 (6000.x)** — [download](https://unity.com/releases/unity-6)
 - **XR Interaction Toolkit 3.x** — via Unity Package Manager
 - **OpenXR Plugin** — via Unity Package Manager
 - **Input System** — via Unity Package Manager
