@@ -127,11 +127,11 @@ source install/setup.bash
 ``` 
 </details>
 
-[!IMPORTANT] You MUST change the Servoing controller that is used by default (`forward_position_controller`) to the `forward_velocity_controller` in the `ur_onrobot/ur_onrobot_moveit_config/config/ ur_onrobot_servo.yaml` config file: 
-
-```bash 
-command_out_topic: /forward_velocity_controller/commands 
-```
+> [!IMPORTANT] 
+> You MUST change the Servoing controller that is used by default (`forward_position_controller`) to the `forward_velocity_controller` in the `ur_onrobot/ur_onrobot_moveit_config/config/ ur_onrobot_servo.yaml` config file: 
+> ```bash 
+> command_out_topic: /forward_velocity_controller/commands 
+> ```
 
 
 
