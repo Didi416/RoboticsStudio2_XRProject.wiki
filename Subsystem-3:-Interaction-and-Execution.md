@@ -13,15 +13,13 @@ This subsystem implements the **VR player interaction and game world execution l
   - Puzzle Room 1: Button Matrix (Frog Croak Code)
   - Puzzle Room 2: Lily Pad Slider Grid
   - Puzzle Room 3: Egg Sorting
-
-<img width="500" height="450" alt="Untitled design (1)" src="https://github.com/user-attachments/assets/d1bc12b8-4d48-4ea0-9e7a-b98ce6b3fd4b" />
-
+<img width="700" height="450" alt="Untitled design (1)" src="https://github.com/user-attachments/assets/d1bc12b8-4d48-4ea0-9e7a-b98ce6b3fd4b" />
 - Randomised puzzle states at each game start (e.g., egg positions, lily pad paths, croak counts)
 - Robot arm control panel (world-space GUI for puzzle
  selection, reset, robot position homing and singularity warnings)
 - Frog guide system (introduction dialogue, contextual hints and follow-camera UI panel)
 
-<img width="450" height="400" alt="Untitled design (2)" src="https://github.com/user-attachments/assets/fbbe525a-5bc4-4920-be8c-3abe55bc122d" />
+<img width="800" height="400" alt="Untitled design (2)" src="https://github.com/user-attachments/assets/fbbe525a-5bc4-4920-be8c-3abe55bc122d" />
 
 
 ---
