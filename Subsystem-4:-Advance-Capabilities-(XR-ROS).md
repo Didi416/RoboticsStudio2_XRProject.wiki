@@ -7,7 +7,7 @@ Let me take you through the specifics of this subsystem as well as how to launch
 ***
 
 ## Subsystem Overview
-The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connection/Endpoint node that creates the bridge between Unity (VR) and ROS. 
+The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connector/Endpoint node that creates the bridge between Unity (VR) and ROS. 
 
 ## Dependencies
 ### Hardware 
@@ -26,8 +26,8 @@ This was built on and designed for ROS2 Humble and Unity 6.3, though it should w
 - [Unity 6.3](#unity-63), install Unity Hub and then Editor 
 - [UR ROS2 Driver](#ur-ros2-drivermoveit-packages), includes MoveIt and UR controller packages as well 
 - [UR-OnRobot Repository](#ur_onrobot-repository) (which includes other dependencies included in its installation) 
-- [ROS-TCP-Connection](#ros-tcp-connectionros-tcp-endpoint-for-ros2-main-ros2-branch), should be included in the Unity project packages manifest 
-- [ROS-TCP-Endpoint for ros2](#ros-tcp-connectionros-tcp-endpoint-for-ros2-main-ros2-branch) ('main-ros2' branch) 
+- [ROS-TCP-Connector](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch), should be included in the Unity project packages manifest 
+- [ROS-TCP-Endpoint for ros2](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch) ('main-ros2' branch) 
 - [PlatformIO](#platformio-for-vscode-arduino-programming) for VSCode Arduino programming 
 - Optional: [Polyscope URSim](#polyscope-ursim-docker) for simulated UR robot 
 
@@ -136,20 +136,21 @@ source install/setup.bash
 
 
 
-#### ROS-TCP-Connection/ROS-TCP-Endpoint for ros2 ('main-ros2' branch): 
+#### ROS-TCP-Connector/ROS-TCP-Endpoint for ros2 ('main-ros2' branch): 
 
-ROS-TCP-Connection is the Unity side of this bridge and will be included in the Unity project in this repository, so no need to install it yourself. These instructions are for installing the corresponding ROS-TCP-Endpoint for the ROS side of the bridge: 
+ROS-TCP-Connector is the Unity side of this bridge and will be included in the Unity project in this repository, so no need to install it yourself. These instructions are for installing the corresponding [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint) for the ROS side of the bridge: 
 ```bash
 git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git 
 ```
 
-[!IMPORTANT] Upon cloning the ROS-TCP-Endpoint repository, it is necessary to replace the underscores (_) with single dashes (-) for both script-dir and install-scripts in the setup.cfg file: 
-```python
-[develop] 
-script-dir=$base/lib/ros_tcp_endpoint 
-[install] 
-install-scripts=$base/lib/ros_tcp_endpoint 
-```
+> [!IMPORTANT]
+> Upon cloning the ROS-TCP-Endpoint repository, it is necessary to replace the underscores (_) with single dashes (-) for both script-dir and install-scripts in the setup.cfg file: 
+> ```python
+> [develop] 
+> script-dir=$base/lib/ros_tcp_endpoint 
+> [install] 
+> install-scripts=$base/lib/ros_tcp_endpoint 
+> ```
 
 changes to: 
 ```python
@@ -173,19 +174,19 @@ colcon build
 
 
 
-<table width="100%">
-  <tr style="border: none;">
-    <td style="border: none; width: 30%; vertical-align: top; text-align: left;">
-      Use the Extensions tab in VSCode to install the PlatformIO IDE to interface with Arduino through VSCode: 
-    </td>
-    <td style="border: none; width: 50%; padding-right: 20px; vertical-align: top;">
-      <div align="center">
-        <img src="media/PlatformIO.png" width="100%"><br>
-        <em style="font-size: 0.9em;">PlatformIO Extension in VSCode</em>
-      </div>
-    </td>
-  </tr>
-</table>
+<!-- Text Section: Commanded to be narrow and float left -->
+<div style="float: left; width: 35%; box-sizing: border-box; padding-right: 15px;" margin-top: 5%;>
+  Use the Extensions tab in VSCode to install the PlatformIO IDE to interface with Arduino through VSCode:
+</div>
+
+<!-- Image Section: Positioned to the right -->
+<div style="float: right; width: 65%; text-align: center;">
+  <img src="media/PlatformIO.png" style="width: 100%; max-width: 100%;" /><br>
+  <em style="font-size: 0.9em; color: #57606a;">PlatformIO Extension in VSCode</em>
+</div>
+
+<!-- CRITICAL: Clears the side-by-side positioning so future elements go below -->
+<br clear="all" />
 
 
 #### Polyscope URSim (Docker) 
@@ -210,9 +211,9 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 > [!Note] 
 > After installation, verify that Docker is running: 
 > 
-> ``bash
+> ```bash
 > sudo systemctl status docker 
-> 
+> ```
 > If Docker is not running, start it manually: 
 > 
 > ```bash 
@@ -263,7 +264,7 @@ Run the `ur_driver_modified.launch.py` file to start the connection to the robot
 ros2 launch rs2_ros2_unity_bridge ur_driver_modified.launch.py ur_type:=ur3e robot_ip:=<robot_ip> launch_rviz:=true 
 ``` 
 
-[!Note] `robot_ip` must be set to the IP address of your robot (found in Settings-->Network) on the robot Teach Pendant. 
+> [!Note] `robot_ip` must be set to the IP address of your robot (found in Settings-->Network) on the robot Teach Pendant. 
 
 Only **after running the driver** can you hit the play button on the teach pendant/URSim and start the “Control by <HOST_IP_ADDRESS>” option (otherwise connection will not be established).
 
