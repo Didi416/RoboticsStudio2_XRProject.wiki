@@ -292,16 +292,12 @@ ros2 launch rs2_ros2_unity_bridge xr_full_stack.launch.py robot_ip:=<your_robot_
 > Regarding launching either Unity Editor or VR environment, there are two things to check depending on which system you’re running,  
 > - Input Mode in the XR Twist Publisher Script attached to the XR Origin (XR Rig) GameObject and the  
 > - OS IP Address under Robotics-->ROS Settings 
-> 
-> For Unity Editor: 
-> - Input Mode should be set to ‘Simulated Controller’ 
-> - ROS IP Address should be set to the default 127.0.0.1
-> - Click the Play button at the top of the Editor to start the Game 
-> 
-> For VR Headset: 
-> - Input Mode should be set to ‘XR Headset’ 
-> - ROS IP Address should be set to your host IP address (check [above](#link-to-hostname)) 
-> - Then Build and Run the Unity project (Android build) to the connected headset device: 
+>
+> | Configuration | Unity Editor | VR Headset |
+> |---------------|--------------|-----------|
+> | Input Mode | Simulated Controller | XR Headset |
+> | ROS IP Address | 127.0.0.1 (default) | Host IP address (see [above](#link-to-hostname)) |
+> | Action | Click the Play button at the top of the Editor to start the Game | Build and Run the Unity project (Android build) to the connected headset device |
 > <p align="center"><img src="media/Unity_Build_Run.png" width="80%"><br>
 > <em>Build and Run updates VR World to VR Headset after changing Input Mode and ROS Host IP</em></p>
 
