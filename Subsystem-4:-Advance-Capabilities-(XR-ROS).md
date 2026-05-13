@@ -49,11 +49,8 @@ Assembly of the puzzle board involves:
 - Sourcing the [above](#hardware) hardware components (including the button matrix, led matrix, RGB LED, 14-segment display, joystick and RFID reader) 
 - Printing the Aruco Marker blocks that serve as the "eggs", as well as their "nests" 
 - Assembling electronics, wiring components to an Arduino, 
-- and then flashing the puzzle sequencer node included in this repository: 
-```
-(add node name here)
-```
-* All assembly/schematics can be found [here](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly).
+- and then flashing the puzzle sequencer node included in this repository: [main.cpp](https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/RS2_Puzzle_Board_Node/src/main.cpp)
+- All assembly/schematics can be found [here](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly).
 ***
 ### Software
 Install the following software elements, including this current repository, ROS-TCP-Endpoint, and the UR-OnRobot Driver and MoveIt packages, as well as Unity, PlatformIO, and Polyscope URSim. 
