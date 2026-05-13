@@ -23,13 +23,13 @@ The purpose of this subsystem is to provide the interface bridge between the VR 
 
 ### Software (Links to below sections for installation)
 This was built on and designed for ROS2 Humble and Unity 6.3, though it should work on other Ubuntu and Unity variants, within reason. 
-- Unity 6.3, install Unity Hub and then Editor 
-- UR ROS2 Driver, includes MoveIt and UR controller packages as well 
-- UR-OnRobot Repository (which includes other dependencies included in its installation) 
-- ROS-TCP-Connection, should be included in the Unity project packages manifest 
-- ROS-TCP-Endpoint for ros2 ('main-ros2' branch) 
-- PlatformIO for VSCode Arduino programming 
-- Optional: Polyscope URSim for simulated UR robot 
+- [Unity 6.3](#unity-63), install Unity Hub and then Editor 
+- [UR ROS2 Driver](#ur-ros2-drivermoveit-packages), includes MoveIt and UR controller packages as well 
+- [UR-OnRobot Repository](#ur_onrobot-repository) (which includes other dependencies included in its installation) 
+- [ROS-TCP-Connection](#ros-tcp-connectionros-tcp-endpoint-for-ros2-main-ros2-branch), should be included in the Unity project packages manifest 
+- [ROS-TCP-Endpoint for ros2](#ros-tcp-connectionros-tcp-endpoint-for-ros2-main-ros2-branch) ('main-ros2' branch) 
+- [PlatformIO](#platformio-for-vscode-arduino-programming) for VSCode Arduino programming 
+- Optional: [Polyscope URSim](#polyscope-ursim-docker) for simulated UR robot 
 
 ## Installation
 ### Hardware 
@@ -207,7 +207,8 @@ Install latest version of Docker packages:
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin 
 ``` 
 
-> [!Note] After installation, verify that Docker is running: 
+> [!Note] 
+> After installation, verify that Docker is running: 
 > 
 > ``bash
 > sudo systemctl status docker 
@@ -242,7 +243,8 @@ And then go to http://192.168.56.101:6080/vnc.html to view the simulated UR robo
 
 For the full XR launch stack from VR headset/Unity, to the UR3e (Simulated/Real), run the following commands which will launch the UR ROS Driver, MoveIt Servo, and the ROS-TCP-Endpoint as well as activate the correct controllers and start the servoing node.  
 
-> [!NOTE] If using the Polyscope URSim, launch the helper script: 
+> [!NOTE] 
+> If using the Polyscope URSim, launch the helper script: 
 > 
 > ```bash 
 > ros2 run ur_client_library start_ursim.sh -m ur3e 
@@ -265,7 +267,8 @@ ros2 launch rs2_ros2_unity_bridge ur_driver_modified.launch.py ur_type:=ur3e rob
 
 Only **after running the driver** can you hit the play button on the teach pendant/URSim and start the “Control by <HOST_IP_ADDRESS>” option (otherwise connection will not be established).
 
-> [!NOTE] 'HOST_IP_ADDRESS' will be the IP Address you get from the wired ethernet connection to the real robot (check your computer network settings), otherwise, with URSim, it will be just 192.168.56.1: 
+> [!NOTE] 
+> 'HOST_IP_ADDRESS' will be the IP Address you get from the wired ethernet connection to the real robot (check your computer network settings), otherwise, with URSim, it will be just 192.168.56.1:.
 
 You can then launch the full stack launch file, starting MoveIt, Servo and ROS-TCP-Endpoint, and switching the correct controllers for teleoperation: 
 
@@ -278,7 +281,8 @@ Configurable launch arguments:
 - `robot_ip` (default: 192.168.56.101): Default URSim, can be change to real robot IP 
 - `ros_tcp_host`, (default: 127.0.0.1): Default Unity host IP that ROS-TCP-Endpoint listens on.', must be changed to the host computer IP when running on a VR headset 
 
-> [!Note] <a id="link-to-hostname"></a> For using a VR headset, change ros_tcp_host by first opening the Unity project, and changing the "Unity --> Robotics --> ROS Settings" ROS Host IP Address to your ROS machine IP, which can be found using: 
+> [!Note] <a id="link-to-hostname"></a> 
+> For using a VR headset, change ros_tcp_host by first opening the Unity project, and changing the "Unity --> Robotics --> ROS Settings" ROS Host IP Address to your ROS machine IP, which can be found using: 
 > 
 >```bash 
 > hostname –I		# (typically the first IP address listed). 
@@ -293,7 +297,8 @@ Then you need to make sure that you update the launch parameters:
 ros2 launch rs2_ros2_unity_bridge xr_full_stack.launch.py robot_ip:=<your_robot_ip> ros_tcp_host:=<your_ros_host_machine_ip> 
 ``` 
 
-> [!IMPORTANT] Launching Unity Editor or VR environment. There are two things to check depending on which system you’re running,  
+> [!IMPORTANT] 
+> Launching Unity Editor or VR environment. There are two things to check depending on which system you’re running,  
 > - Input Mode in the XR Twist Publisher Script attached to the XR Origin (XR Rig) GameObject and the  
 > - OS IP Address under Robotics-->ROS Settings 
 > 
