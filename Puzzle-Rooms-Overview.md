@@ -110,7 +110,7 @@
 - If placed on wrong stand: wrong sound plays and object glows red
 - If dropped: dropped sound plays
 
-<img width="350" height="250" alt="Egg" src="https://github.com/user-attachments/assets/de0c0471-c93d-413b-94da-6fcf549c9aff" />
+<img width="350" height="200" alt="Egg" src="https://github.com/user-attachments/assets/de0c0471-c93d-413b-94da-6fcf549c9aff" />
 
 **Configurable settings:**
 | Setting | Description |
@@ -132,7 +132,7 @@
 - `ButtonPuzzleGUI` — world space Canvas positioned in main room
 - Opened by: **Right controller XRI Select action** pointing at panel and pulling trigger
 
-<img width="300" height="250" alt="Robot GUI Panel" src="https://github.com/user-attachments/assets/5c23ff1b-4b52-41d4-8def-d7de723b49d8" />
+<img width="350" height="250" alt="Robot GUI Panel" src="https://github.com/user-attachments/assets/5c23ff1b-4b52-41d4-8def-d7de723b49d8" />
 
 **Buttons and functions:**
 | Button | Function | Notes |
@@ -180,7 +180,7 @@
 - Typewriter effect types out each line character by character
 - Press Next to advance, press Exit (X) to close
 
-<img width="350" height="250" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/4fb8ba45-e01c-4064-af07-902afe93adb2" /> <img width="350" height="250" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/8dd77bd2-1576-449a-be94-02f36cb4a37c" />
+<img width="350" height="250" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/4fb8ba45-e01c-4064-af07-902afe93adb2" />   <img width="350" height="250" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/8dd77bd2-1576-449a-be94-02f36cb4a37c" />
 
 
 **Dialogue content:**
