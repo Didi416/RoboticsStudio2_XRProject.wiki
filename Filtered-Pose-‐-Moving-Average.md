@@ -6,6 +6,7 @@ This task implements a moving average filter on top of the raw ArUco marker pose
  
 ### Purpose
 **Integration with other subsystems:**
+
 The filter smooths out this jitter by averaging the last N pose reading before publishing the result downstream. This is a critical pre-processing step because:
 * The XR overlay (Unity) needs a stable pose to fix virtual objects — jitter causes visible flickering in AR
 * The motion planner (MoveIt) needs stable target poses to plan trajectories — jitter can cause unnecessary replanning or unsafe motions
