@@ -4,12 +4,11 @@
  
 ## Purpose / Objective
  
-This procedure runs the **multi-marker ArUco detection** pipeline in the `perception_mapping` package. The system detects multiple ArUco marker IDs simultaneously from a camera feed, estimates their 3D poses, and publishes pose data for downstream use by other subsystems (motion planning, XR overlay synchronisation).
+This procedure runs the multi-marker ArUco detection pipeline in the `perception_mapping` package. The system detects multiple ArUco marker IDs simultaneously from a camera feed, estimates their 3D poses, and publishes pose data for downstream use by other subsystems (motion planning, XR overlay synchronisation).
  
 Two camera configurations are supported:
 - **Webcam** (USB) — via a bridge node that makes it look like a RealSense
 - **Intel RealSense D435i** — native driver, with optional aligned depth
-The depth extension upgrades pose estimation from 2D pixel-space to full 3D world coordinates using the aligned depth-to-colour stream.
  
 ---
  
