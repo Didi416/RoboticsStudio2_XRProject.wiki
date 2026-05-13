@@ -2,7 +2,7 @@
 
 Hi!
 
-_This is Osmond, let me take you through the inverse kinematics, servoing control and other motion planning techniques explored in this project. In this page i will go through the inverse kinematic planner with collision detection, as well as a servoing controller to manually control the UR3e and the onrobot RG2 gripper._
+_This is Osmond, let me take you through the inverse kinematics, servoing control and other motion planning techniques explored in this project. In this page, I will go through the inverse kinematic planner with collision detection, as well as a servoing controller to manually control the UR3e and the onrobot RG2 gripper._
 
 ## Subsystem overview
 A hybrid ROS 2 manipulation stack designed for the UR3e collaborative robot. This subsystem solves complex physical tasks by blending precise, automated insertions with safe, real-time Cartesian teleoperation—all governed by strict, mathematically enforced collision boundaries.
@@ -27,7 +27,7 @@ This project relies on a distributed ROS 2 architecture where custom Python scri
 
 * moveit_servo (servo_node): The real-time Inverse Kinematics engine. It bypasses traditional trajectory planning to allow for instant, drone-like Cartesian control of the arm.
 
-* Custom Bridge Nodes (keyboard_bridge.py / ur_teleop.py): The primary user-facing nodes. They capture raw human inputs and translate them into timestamped Cartesian velocity commands.
+* Custom Bridge Nodes (keyboard_bridge.py): The primary user-facing nodes. They capture raw human inputs and translate them into timestamped Cartesian velocity commands.
 
 
 ## Dependencies
@@ -94,11 +94,22 @@ b) `source ~/ros2_ws/install/setup.bash`
 
        `python3 collision_tf.py`
 
+### Expected outcome.
+You should now be able to see a window with a simulation environment of the UR3e robot, the Green objects represent the puzzle wall and table set up that we plan to use.
+
+Within the last terminal window, you should be able to pick 1 of 4 points to navigate to.
+
+
+<img width="1345" height="885" alt="collisiontf" src="https://github.com/user-attachments/assets/c8ae9daf-b89f-44d5-9983-1f06122e180d" />
+
+
+
+
 ## Running servoing: user control of the UR3e and Onrobot RG2 gripper!
 
 You may need to use this command for first use:
 
-`sudo apt install ros-humble-controller-manager-msgs`
+       `sudo apt install ros-humble-controller-manager-msgs`
 
 i) If running simultaneously with the Inverse Kinematics code, skip the next step.
 
@@ -108,10 +119,22 @@ iii) Launch the keyboard bridge in a new terminal!
 
        `python3 keyboard_bridge.py`
 
-iv) In another terminal, have this ready for if the robot gets locked out in a singularity:
+iv) In another terminal, have this ready in case the robot gets locked out in a singularity:
 
        `python3 recovery.py`
 
 Notes: 
-wait for servo to activate before trying inputs.
+Wait for the servo node to activate before trying inputs.
+
+### Expected Outcome.
+Within the third terminal, you should be able to control the robot using the keyboard, the SPACE key will allow you to switch between moving the robot in Rviz and or using the Inverse Kinenmatics code and the keyboard. 
+
+
+<img width="1359" height="854" alt="servo" src="https://github.com/user-attachments/assets/ce5c3598-3186-41a6-b354-c30908264da3" />
+
+
+## Known Limitations:
+- There is the possibility with the servoing code that you get close to a singularity, it will lock out on you, hence the need for the recovery script.
+
+
 
