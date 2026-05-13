@@ -223,4 +223,5 @@ The script reads TF frames. If the detector started but no TF frames are being p
 Confirm `align_depth.enable:=true` was passed and that the third remapping (`aligned_depth_to_color`) was included. The depth topic must be present before the detector starts.
 
 ## Watch the Demo!
+Right click to 'Open Link in New Tab'
 [![Watch the demo](https://img.youtube.com/vi/5F8Q_SHZsus/0.jpg)](https://www.youtube.com/watch?v=5F8Q_SHZsus)
