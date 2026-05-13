@@ -9,6 +9,12 @@ Let me take you through the specifics of this subsystem as well as how to launch
 ## Subsystem Overview
 The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connector/Endpoint node that creates the bridge between Unity (VR) and ROS. 
 
+## Table of Contents (jump to main sections)
+- **[Dependencies](#dependencies)**
+- **[Installation](#installation)**
+- **[Running the system](#running-the-system)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+
 ## Dependencies
 ### Hardware 
 - Arduino Uno/Mega (I used the Mega for more I/O pins, but an Uno will also have enough pins) 
