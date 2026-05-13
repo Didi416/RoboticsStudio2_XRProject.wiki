@@ -11,7 +11,7 @@
 - `XR Interaction Manager` — global manager, exists once in scene
 
 **Interaction Layer Masks:**
-> Edit > Project Settings > Tags and Layers
+`Edit > Project Settings > Tags and Layers`
 | Layer | Used For |
 |---|---|
 | Default | General interactables, signs, lily pads, frog guide |
@@ -42,7 +42,7 @@
 - On game restart, a new random count is rolled per object for replayability
 - The four croak counts form the code to input into the button matrix
 
-<img width="300" height="250" alt="Frog Call " src="https://github.com/user-attachments/assets/e4e17e19-32c3-4b8d-bfa5-bd8d98005649" />
+<img width="350" height="250" alt="Frog Call " src="https://github.com/user-attachments/assets/e4e17e19-32c3-4b8d-bfa5-bd8d98005649" />
 
 **Input:**
 | Action | Control |
@@ -76,7 +76,7 @@
 - Player points ray at any lily pad and pulls **left XR controller ray** to replay the highlight sequence
 - Highlight sequence pulses each pad **red** in order from start to end
 
-<img width="300" height="250" alt="Lily Pad" src="https://github.com/user-attachments/assets/5baa19b2-4876-41f2-a355-21cb3f2b91ae" />
+<img width="350" height="250" alt="Lily Pad" src="https://github.com/user-attachments/assets/5baa19b2-4876-41f2-a355-21cb3f2b91ae" />
 
 **Configurable settings:**
 | Setting | Description |
@@ -110,7 +110,7 @@
 - If placed on wrong stand: wrong sound plays and object glows red
 - If dropped: dropped sound plays
 
-<img width="300" height="250" alt="Egg" src="https://github.com/user-attachments/assets/de0c0471-c93d-413b-94da-6fcf549c9aff" />
+<img width="350" height="250" alt="Egg" src="https://github.com/user-attachments/assets/de0c0471-c93d-413b-94da-6fcf549c9aff" />
 
 **Configurable settings:**
 | Setting | Description |
@@ -180,8 +180,7 @@
 - Typewriter effect types out each line character by character
 - Press Next to advance, press Exit (X) to close
 
-<img width="1434" height="842" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/4fb8ba45-e01c-4064-af07-902afe93adb2" />
-<img width="1229" height="602" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/8dd77bd2-1576-449a-be94-02f36cb4a37c" />
+<img width="350" height="250" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/4fb8ba45-e01c-4064-af07-902afe93adb2" /> <img width="350" height="250" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/8dd77bd2-1576-449a-be94-02f36cb4a37c" />
 
 
 **Dialogue content:**
@@ -248,5 +247,3 @@
 - Enable ARM64 architecture
 - Set Scripting Backend to IL2CPP
 - Enable Meta Quest Support under OpenXR Feature Groups
-<img width="1434" height="842" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/ed1cc31b-15af-4508-beab-d8b47f6cb3f3" />
-<img width="1229" height="602" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/0635f92b-92f0-4626-8d1a-3e335d9afa75" />
