@@ -175,7 +175,7 @@
 **Key components / scripts:**
 - `FrogGuideManager.cs` — manages dialogue flow, panel visibility, typewriter effect, frog sprite swapping, panel follow-camera behaviour
 - `FrogDialogue.cs` — ScriptableObject containing all dialogue lines for intro, main room, and each puzzle room
-- `FrogTTS.cs` — plays frog sound prefix before each dialogue line; uses device TTS for spoken text on build
+- `FrogTTS.cs` — plays frog sound prefix before each dialogue line; uses device text-to-speech for spoken text on build
 
 **How it works:**
 - Intro plays automatically 1.5 seconds after game start
