@@ -1,19 +1,22 @@
-## Overview
+# Filtered Pose - Moving Average
+
+-- 
  
-### What is this task?
-This task implements a **moving average filter** on top of the raw ArUco marker pose estimates coming from the RealSense D435i camera. Raw pose data from computer vision is inherently noisy — even when a marker is completely still, the detected position and orientation will jitter slightly frame-to-frame due to image noise, lighting variation, and numerical precision limits in the pose solver.
+## Purpose / Objective
+ 
+This task implements a moving average filter on top of the raw ArUco marker pose estimates coming from the RealSense D435i camera. Raw pose data from computer vision is inherently noisy — even when a marker is completely still, the detected pose (position and orientation) will jitter slightly frame-to-frame due to factors including image noise and lighting variation.
  
 ### Purpose
-The filter smooths out this jitter by averaging the last N pose readings (the "window") before publishing the result downstream. This is a critical pre-processing step because:
-- The XR overlay (Unity/Dyandra) needs a stable pose to anchor virtual objects — jitter causes visible flickering in AR
-- The motion planner (MoveIt/Osmond) needs stable target poses to plan trajectories — jitter can cause unnecessary replanning or unsafe motions
-- It satisfies the **C-grade** technical requirement: *"Basic filtering (moving average or low-pass filter)"*
-### Objective
-Confirm that:
+The filter smooths out this jitter by averaging the last N pose reading before publishing the result downstream. This is a critical pre-processing step because:
+* The XR overlay (Unity) needs a stable pose to fix virtual objects — jitter causes visible flickering in AR
+* The motion planner (MoveIt) needs stable target poses to plan trajectories — jitter can cause unnecessary replanning or unsafe motions
+
+The objectives of this task can confirm that:
 1. The full pipeline is running (RealSense → ArUco detector → filter node)
 2. Raw and filtered poses are both publishing at ~30 Hz
 3. The filtered pose is visibly smoother/slower to respond than the raw pose when the marker moves
 4. Both poses are visible as arrows in RViz
+
 ### What do the results mean?
 | Result | Meaning |
 |---|---|
