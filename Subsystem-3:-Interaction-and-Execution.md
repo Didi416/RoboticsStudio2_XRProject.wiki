@@ -14,7 +14,7 @@ This subsystem implements the **VR player interaction and game world execution l
   - Puzzle Room 2: Lily Pad Slider Grid
   - Puzzle Room 3: Egg Sorting
 
-<img width="310" height="230" alt="1" src="https://github.com/user-attachments/assets/e6a2283c-ad4d-475c-8770-7fe94a4e52c9" /> <img width="310" height="230" alt="2" src="https://github.com/user-attachments/assets/ebd6bec1-6d11-43d9-b25d-047db6d19370" /> <img width="310" height="230" alt="3" src="https://github.com/user-attachments/assets/942ee787-f953-48de-ba3f-f3efbb7ec103" />
+<img width="300" height="230" alt="1" src="https://github.com/user-attachments/assets/e6a2283c-ad4d-475c-8770-7fe94a4e52c9" /> <img width="300" height="230" alt="2" src="https://github.com/user-attachments/assets/ebd6bec1-6d11-43d9-b25d-047db6d19370" /> <img width="300" height="230" alt="3" src="https://github.com/user-attachments/assets/942ee787-f953-48de-ba3f-f3efbb7ec103" />
 
 - Randomised puzzle states at each game start (e.g., egg positions, lily pad paths, croak counts)
 - Robot arm control panel (world-space GUI for puzzle
