@@ -202,6 +202,8 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 [Physical to VR Environment Synchronisation](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Physical-to-VR-Environment-Synchronisation)
 
+[Filtered Pose - Moving Average](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Filtered-Pose-%E2%80%90-Moving-Average)
+
 
 ***
 ## 5. Subsystem Specifics 
