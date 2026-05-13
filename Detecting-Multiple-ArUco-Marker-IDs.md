@@ -221,3 +221,5 @@ The script reads TF frames. If the detector started but no TF frames are being p
  
 **Q: Depth option shows no 3D pose, only 2D.**
 Confirm `align_depth.enable:=true` was passed and that the third remapping (`aligned_depth_to_color`) was included. The depth topic must be present before the detector starts.
+
+
