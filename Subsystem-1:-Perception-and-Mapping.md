@@ -43,7 +43,6 @@ Minimum CPU/RAM for running ROS 2 + MoveIt + camera driver + detector simultaneo
 * OpenCV with ArUco contrib module — pip3 install opencv-contrib-python
 
 
-
 ***
 ## 3. Installation
 
@@ -196,14 +195,12 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 ***
 ## 4. Running the System
+### Key Functionalities
+[Detecting Multiple ArUco Marker IDs](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Detecting-Multiple-ArUco-Marker-IDs)
 
+[Eye-in-Hand Calibration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Eye%E2%80%90in%E2%80%90Hand-Calibration)
 
-
-
-
-
-
-
+[Physical to VR Environment Synchronisation](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Physical-to-VR-Environment-Synchronisation)
 
 
 ***
@@ -272,32 +269,29 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 | `/perception/detection_status` (JSON) | Any subscriber; diagnostic | `OK` / `LOST` flag + detected IDs |
 | `/perception/image_debug` | `rqt_image_view` / developer | Visual confirmation of detection |
 
-### 5.3. How to Run or Test the Subsystem Independently
+### 5.3. Configurable Settings or Important Parameters
+| Parameter | Where to Set | Default | Notes |
+|---|---|---|---|
+| Tracked marker IDs | `aruco_detector_node` / `multi_aruco_detector` source | `[0, 1, 2, 3, 10]` | IDs `[0,1,2,3]` required for pose publishing to work |
+| ArUco dictionary | `aruco_detector_node` source | `DICT_4X4_50` | Must match the printed markers exactly |
+| Camera resolution | `rs_launch.py` args | `1280×720 @ 30 fps` | Higher resolution improves detection at distance but increases CPU load |
+| Calibration type | `calibrate.launch.py` | `eye_in_hand` | Must be `eye_in_hand` — camera is on the end-effector, not fixed to the world |
+| Calibration file path | `publish_calibration.launch.py` | `~/.ros/easy_handeye/ur3e_eih_calib.calib` | Must point to the correct saved file |
+| Fake `tool0` Z height | `static_transform_publisher` (testing only) | `0.5 m` | Only used in simulation; irrelevant with physical robot |
+| `ROS_IP` for Unity bridge | `ros_tcp_endpoint` launch arg | `127.0.0.1` | Change to LAN IP if Unity runs on a separate machine |
+| Minimum ChArUco corners for calibration sample | `charuco_debug_viewer` / `easy_handeye2` | `8+` corners | Fewer corners → noisier sample → worse calibration accuracy |
+| Minimum calibration samples | `easy_handeye2` GUI | `15–20` | Fewer samples or low pose diversity → poor accuracy |
+| Depth alignment | `rs_launch.py` | Disabled by default | Enable with `align_depth.enable:=true` for full 3D metric pose |
 
 
-
-
-
-How to run or test the subsystem independently
-Configurable settings or important parameters
-Known limitations or assumptions
-
-
-
-
-
-
-
-
-
-
-
-
-
-***
-# Key Functionalities
-[Detecting Multiple ArUco Marker IDs](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Detecting-Multiple-ArUco-Marker-IDs)
-
-[Eye-in-Hand Calibration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Eye%E2%80%90in%E2%80%90Hand-Calibration)
-
-[Physical to VR Environment Synchronisation](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Physical-to-VR-Environment-Synchronisation)
+### 5.5. Known Limitations or Assumptions
+| Category | Limitation / Assumption | Impact |
+|---|---|---|
+| Calibration | Calibration must be redone if the camera is physically moved. | Any shift in the camera mount invalidates the saved transform and reduces pose accuracy. |
+| Lighting | ArUco detection is sensitive to glare, shadows, and inconsistent lighting. | Poor lighting can cause unstable or failed marker detection. |
+| Marker Visibility | All four required markers (IDs `0–3`) must be simultaneously visible. | Partial visibility results in `"status": "LOST"` and no pose output. |
+| Marker Scaling | The system assumes markers are printed at the correct physical size. | Incorrect scaling causes inaccurate depth estimation and pose errors. |
+| RealSense Driver | The D435i publishes topics under `/camera/camera/...`. | Manual ROS topic remapping is required for subscriber nodes. |
+| Calibration Sampling | Calibration accuracy depends on diverse sample orientations. | Low pose diversity produces less accurate hand-eye calibration. |
+| Unity Coordinate Mapping | ROS-to-Unity coordinate remapping is hardcoded. | Different Unity scene conventions require code modification. |
+| Dynamic Recalibration | No automatic recalibration exists during runtime. | Camera mount movement during operation cannot be automatically corrected. |
