@@ -31,7 +31,7 @@ This project relies on a distributed ROS 2 architecture where custom Python scri
 
 
 ## Dependencies
-Onrobot2 package by our amazing tonydle: [github link](https://github.com/tonydle/UR_OnRobot_ROS2)
+Onrobot2 package by our amazing tonydle: [Tony's github repository](https://github.com/tonydle/UR_OnRobot_ROS2)
 
 ## Installation
 
@@ -100,7 +100,7 @@ You should now be able to see a window with a simulation environment of the UR3e
 Within the last terminal window, you should be able to pick 1 of 4 points to navigate to.
 
 
-<img width="1280" height="600" alt="collisiontf" src="https://github.com/user-attachments/assets/c8ae9daf-b89f-44d5-9983-1f06122e180d" />
+<img width="1280" height="720" alt="collisiontf" src="https://github.com/user-attachments/assets/c8ae9daf-b89f-44d5-9983-1f06122e180d" />
 
 
 
@@ -130,7 +130,7 @@ Wait for the servo node to activate before trying inputs.
 Within the third terminal, you should be able to control the robot using the keyboard, the SPACE key will allow you to switch between moving the robot in Rviz and or using the Inverse Kinenmatics code and the keyboard. 
 
 
-<img width="1280" height="600" alt="servo" src="https://github.com/user-attachments/assets/ce5c3598-3186-41a6-b354-c30908264da3" />
+<img width="1280" height="720" alt="servo" src="https://github.com/user-attachments/assets/ce5c3598-3186-41a6-b354-c30908264da3" />
 
 
 ## Known Limitations:
