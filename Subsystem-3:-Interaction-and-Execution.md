@@ -14,7 +14,9 @@ This subsystem implements the **VR player interaction and game world execution l
   - Puzzle Room 2: Lily Pad Slider Grid
   - Puzzle Room 3: Egg Sorting
 - Randomised puzzle states at each game start (e.g., egg positions, lily pad paths, croak counts)
-- Robot arm control panel (world-space GUI for puzzle selection, reset, robot position homing and singularity warnings)
+- Robot arm control panel (world-space GUI for puzzle
+<img width="1440" height="900" alt="Screenshot 2026-05-13 at 10 52 13 am" src="https://github.com/user-attachments/assets/528b747b-2251-4943-8b1e-2f6f01662a97" />
+ selection, reset, robot position homing and singularity warnings)
 - Frog guide system (introduction dialogue, contextual hints and follow-camera UI panel)
 
 ---
