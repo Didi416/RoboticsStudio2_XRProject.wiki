@@ -5,7 +5,9 @@ Hi :)
 I'm Amadee, and I'll be going through the detection of the real world state through ArUco marker detection.
 
 ## 1. Subsystem Overview
-This subsystem provides real-time perception for the C.I.P.H.E.R project. It detects ArUco markers and puzzle objects using an Intel RealSense D435i RGB-D camera, performs eye-in-hand calibration to align the camera frame with the UR3e robot base frame, and publishes 3D pose data for subscription by Subsystem 2 (Motion Planning).
+The Perception & Mapping subsystem is responsible for giving the system "eyes" — it determines where the robot is in space relative to the puzzle workspace, detects the physical state of puzzle elements in real time, and streams that spatial information to both the Motion Planning subsystem and the Unity XR environment. Without it, neither the robot nor the XR overlay has any grounded understanding of the physical world.
+
+It does this in three sequential layers: first establishing the camera-to-robot spatial relationship (calibration), then detecting and tracking puzzle markers (multi-ArUco detection), then transforming and publishing those poses in a format usable by every other part of the system (pose publishing and Unity sync).
 
 **Key Features / Subsystem List**
 
@@ -199,10 +201,28 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 
 
+
+
+
+
+
 ***
 ## 5. Subsystem Specifics 
-Purpose
-Key topics / services / files / nodes
+### 5.1. Key Topics / Services / Files / Nodes
+#### 5.1.1. Key Topics
+| Node | Package | Role |
+|---|---|---|
+| `charuco_debug_viewer` | `perception_mapping` | Live visual quality gate during calibration |
+| `webcam_realsense_bridge` | `perception_mapping` | Adapts USB webcam to RealSense-compatible topics for dev/testing |
+| `multi_aruco_detector` / `aruco_detector_node` | `perception_mapping` | Core detection node — detects marker IDs, estimates poses, publishes TF and debug image |
+| `calibration_publisher` | `perception_mapping` | Broadcasts saved hand-eye calibration result as a static TF at runtime |
+| `puzzle_wall_pose_publisher` | `perception_mapping` | Fuses marker detections into a single puzzle wall pose; publishes in two frames and as JSON for Unity |
+| `static_transform_publisher` | `tf2_ros` | Simulates robot TF chain during independent testing (no physical robot needed) |
+| `ros_tcp_endpoint` | `ros_tcp_endpoint` | TCP server bridging ROS to Unity |
+
+
+
+
 Inputs and outputs
 How to run or test the subsystem independently
 Configurable settings or important parameters
