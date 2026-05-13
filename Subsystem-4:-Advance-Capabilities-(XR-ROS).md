@@ -7,20 +7,29 @@ Let me take you through the specifics of this subsystem as well as how to launch
 ***
 
 ## Subsystem Overview
-The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connection/Endpoint node that creates the bridge between Unity (VR) and ROS.
+The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connection/Endpoint node that creates the bridge between Unity (VR) and ROS. 
 
 ## Dependencies
-* Hardware (parts list or Bill of Materials)
-* Computing Specs (if relevant)
-* Software (additional libraries that are not included in the installation steps, ROS version, MATLAB, etc.)
-  - [Unity 6.3](https://docs.unity.com/en-us/hub/install-hub-linux#install-a-beta-version-of-the-unity-hub-on-linux), install Unity Hub and then Editor
-  - [UR ROS2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/tree/humble), includes MoveIt and UR controller packages as well
-  - [UR-OnRobot Repository](https://github.com/tonydle/UR_OnRobot_ROS2) (which includes other dependencies included in it's installation)
-  - [ROS-TCP-Connection](https://github.com/Unity-Technologies/ROS-TCP-Connector), should be included in the Unity project
-  - [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) for ros2 ('main-ros2' branch)
-***
-- This was built on and designed for ROS2 Humble and Unity 6.3, though it should work on other Ubuntu and Unity variants (within reason).
-- (add BOM for Puzzle board)
+### Hardware 
+- Arduino Uno/Mega (I used the Mega for more I/O pins, but an Uno will also have enough pins) 
+- [4x3 Button Matrix](https://core-electronics.com.au/4x3-button-matrix-keypad.html?gad_source=1&gad_campaignid=17417005429&gclid=EAIaIQobChMIvYSOnPS0lAMVFopmAh29Hg7WEAQYAiABEgJazfD_BwE) 
+- [8x8 LED Matrix Display Module (assembled with driver)](https://www.jaycar.com.au/duinotech-arduino-compatible-8-x-8-led-dot-matrix-display/p/XC4499?gad_source=1&gad_campaignid=23154998342&gclid=EAIaIQobChMI4oPN5vS0lAMVaZhmAh1h1RfrEAQYAiABEgKddvD_BwE)
+- [4-digit 14 Segment Alphanumeric Display Module](https://www.jaycar.com.au/quad-14-segment-alphanumeric-display-module/p/XC3715)
+- [2-axis Joystick](https://www.jaycar.com.au/arduino-compatible-x-and-y-axis-joystick-module/p/XC4422)
+- [RGB-LED](https://www.jaycar.com.au/arduino-compatible-rgb-led-module/p/XC4428?gad_source=1&gad_campaignid=23154998342&gclid=EAIaIQobChMI4Y2xrPW0lAMVAolmAh2TjSOfEAQYASABEgJRMvD_BwE) (be mindful of the common cathode/anode differences in some models and connect them accordingly) 
+- RFID reader/card (I used the [RC522](https://www.digikey.com.au/en/products/detail/sunfounder/CN0090/18668629?gclsrc=aw.ds&gad_source=1&gad_campaignid=22326148211&gclid=EAIaIQobChMIl9ijxfW0lAMVmZhmAh39NSE5EAQYAyABEgK0gfD_BwE) module) 
+- Lots of Jumper Cables!! 
+- Access to 3D printer, either through a Maker Hub or personally sourced, to print puzzle board pieces 
+
+### Software (Links to below sections for installation)
+This was built on and designed for ROS2 Humble and Unity 6.3, though it should work on other Ubuntu and Unity variants, within reason. 
+- Unity 6.3, install Unity Hub and then Editor 
+- UR ROS2 Driver, includes MoveIt and UR controller packages as well 
+- UR-OnRobot Repository (which includes other dependencies included in its installation) 
+- ROS-TCP-Connection, should be included in the Unity project packages manifest 
+- ROS-TCP-Endpoint for ros2 ('main-ros2' branch) 
+- PlatformIO for VSCode Arduino programming 
+- Optional: Polyscope URSim for simulated UR robot 
 
 ## Installation
 ### Hardware 
@@ -28,59 +37,281 @@ The hardware installation for this subsystem is the assembly of the physical puz
 #### Puzzle Board Design:
 You can 3D print the relevant pieces of the puzzle board to interface with the real robot (The STLs will be included in this repo)
 Assembly of the puzzle board involves:
-* Sourcing the [Button Matrix](https://core-electronics.com.au/4x3-button-matrix-keypad.html?gad_source=1&gad_campaignid=17417005429&gbraid=0AAAAADlEpP5EP-Gv8I8PibcfL04IbTW3O&gclid=CjwKCAjwzevPBhBaEiwAplAxvqQJZRCaCGGjlrZ7noECmE68VXZKvlzzhEY9aqjXwx7WMv5R_jbY6RoC1gcQAvD_BwE), [Joystick](https://www.jaycar.com.au/arduino-compatible-x-and-y-axis-joystick-module/p/XC4422?srsltid=AfmBOoqhJpq5a2VnC9lyBh5nczzQnWR0AIVWasXOx2qiiqkUHHSBK_LANpY), and [LED Matrix] (https://www.jaycar.com.au/red-8x8-led-matrix/p/ZD1802?srsltid=AfmBOooeFzRw3GJDUgcD0t2eTALJz_MZ2CcOt-wEglQasK6WP0Oj4ZwUrlw)
-* Printing the Aruco Marker blocks that serve as the "eggs", as well as their "nests"
-* Assembling electronics, which includes the button matrix and joystick wired to an Arduino,
-* and then flashing the puzzle sequencer node included in this repository:
+- Sourcing the [above](#hardware) hardware components (including the button matrix, led matrix, RGB LED, 14-segment display, joystick and RFID reader) 
+- Printing the Aruco Marker blocks that serve as the "eggs", as well as their "nests" 
+- Assembling electronics, wiring components to an Arduino, 
+- and then flashing the puzzle sequencer node included in this repository: 
 ```
 (add node name here)
 ```
 * All assembly/schematics can be found [here](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly).
 ***
 ### Software
-Install the following software elements, including this current repository, ROS-TCP-Endpoint, and the UR-OnRobot Driver and Moveit packages.
-#### Clone this CIPHER repository:
+Install the following software elements, including this current repository, ROS-TCP-Endpoint, and the UR-OnRobot Driver and MoveIt packages, as well as Unity, PlatformIO, and Polyscope URSim. 
+
+#### Cloning this CIPHER repository: 
 ```bash
-git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
-```
-This will include all the relevant launch and config files for this subsystem (and the whole integration of course).
-#### [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) for ros2 ('main-ros2' branch):
+git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git 
+ ```
+This will include all the relevant launch and config files for this subsystem. 
+
+#### Unity 6.3 
+
+Follow these instructions on the Unity website to install Unity Hub and then the Editor through the Hub. 
+
+https://docs.unity.com/en-us/hub/install-hub-linux  
+
+#### UR ROS2 Driver/MoveIt Packages 
+
+These packages are necessary to include the control interface between ROS and the UR robot (UR3e in this case). You can follow the steps in [this repository](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/tree/humble), but I will also outline them here:  
+
+Install the driver repo through `sudo apt`: 
+
+```bash 
+sudo apt-get install ros-humble-ur 
+``` 
+
+If you need to setup the real robot, follow the instructions [here](https://docs.ros.org/en/ros2_packages/humble/api/ur_robot_driver/doc/installation/robot_setup.html#extract-calibration-information). Otherwise, if it is already setup for external control, you can skip to the calibration section to align the end effector positions: 
+
+```bash 
+ros2 launch ur_calibration calibration_correction.launch.py robot_ip:=<robot_ip> target_filename:="${HOME}/my_robot_calibration.yaml" 
+``` 
+Configurable parameters:
+
+- `robot_ip` needs to be the IP address of the robot you want to calibrate, usually found under Settings --> Network on the robot’s teach pendant. 
+
+- `target_filename` specifies the absolute path where you want to save the calibration result. 
+
+To start the driver, simply run: 
+```bash 
+ros2 launch ur_robot_driver ur_control.launch.py ur_type:=<ur_type> robot_ip:=<robot_ip> launch_rviz:=true 
+``` 
+
+And make sure to specify the `ur_type` (i.e. ur3e) and `robot_ip` (you can also change if you want RViz to open). 
+
+#### UR_OnRobot repository 
+
+[This repository](https://github.com/tonydle/UR_OnRobot_ROS2) is necessary for control of the OnRobot RG2 gripper is combination with the UR3e (specifically in relation to this project). The repository README includes comprehensive installation instructions including relevant dependencies, as well as viewing/controlling the UR-OnRobot URDF. 
+
+<details>
+<summary>Expand here to view installation steps</summary>
+
+Navigate to your ROS2 workspace and clone the repository into the src directory:  
+```bash 
+git clone https://github.com/tonydle/UR_OnRobot_ROS2.git src/ur_onrobot 
+``` 
+
+Install git dependencies using vcs:  
+```bash 
+vcs import src --input src/ur_onrobot/required.repos --recursive 
+``` 
+
+Install libnet (for Modbus TCP/Serial):  
+```bash 
+sudo apt install libnet1-dev 
+``` 
+
+Let rosdep install ROS 2 dependencies:  
+```bash 
+rosdep install -y --from-paths src --ignore-src 
+``` 
+
+Build using colcon with symlink install:  
 ```bash
-git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git
+colcon build --symlink-install 
+``` 
+
+Source the workspace:  
+```bash 
+source install/setup.bash 
+``` 
+</details>
+
+> [!IMPORTANT] You MUST change the Servoing controller that is used by default (`forward_position_controller`) to the `forward_velocity_controller` in the `ur_onrobot/ur_onrobot_moveit_config/config/ ur_onrobot_servo.yaml` config file: 
+> 
+> ```bash 
+> command_out_topic: /forward_velocity_controller/commands 
+> ```
+> 
+
+#### ROS-TCP-Connection/ROS-TCP-Endpoint for ros2 ('main-ros2' branch): 
+
+ROS-TCP-Connection is the Unity side of this bridge and will be included in the Unity project in this repository, so no need to install it yourself. These instructions are for installing the corresponding ROS-TCP-Endpoint for the ROS side of the bridge: 
+```bash
+git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git 
 ```
-> [!Note]
-> Upon cloning the ROS-TCP-Endpoint repository, it is necessary to replace the underscores (_) with single dashes (-) for both `script-dir` and `install-scripts` in the ``setup.cfg`` file:
+
+[!IMPORTANT] Upon cloning the ROS-TCP-Endpoint repository, it is necessary to replace the underscores (_) with single dashes (-) for both script-dir and install-scripts in the setup.cfg file: 
+```python
+[develop] 
+script-dir=$base/lib/ros_tcp_endpoint 
+[install] 
+install-scripts=$base/lib/ros_tcp_endpoint 
+```
+
+changes to: 
+```python
+[develop] 
+script_dir=$base/lib/ros_tcp_endpoint 
+[install] 
+install_scripts=$base/lib/ros_tcp_endpoint 
+```
+
+Then source and build from within your ROS workspace: 
+```bash
+source install/setup.bash 
+# or add to automatically source 
+echo "source ~/ros_ws/install/setup.bash" >> ~/.bashrc 
+colcon build 
+```
+
+#### PlatformIO for VSCode Arduino programming 
+
+<img src="" align="right" width="400" style="margin: 20px 20px 20px 20px;"> 
+
+
+
+<table width="100%">
+  <tr style="border: none;">
+    <td style="border: none; width: 30%; vertical-align: top; text-align: left;">
+      Use the Extensions tab in VSCode to install the PlatformIO IDE to interface with Arduino through VSCode: 
+    </td>
+    <td style="border: none; width: 50%; padding-right: 20px; vertical-align: top;">
+      <div align="center">
+        <img src="media/PlatformIO.png" width="100%"><br>
+        <em style="font-size: 0.9em;">PlatformIO Extension in VSCode</em>
+      </div>
+    </td>
+  </tr>
+</table>
+
+
+#### Polyscope URSim (Docker) 
+
+This is a simulation of the software that runs on the real robot UR Teach Pendant, and will be pulled from a docker container. 
+
+[Install Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository): 
+```bash 
+# Add Docker's official GPG key: 
+sudo apt update sudo apt install ca-certificates curl sudo install -m 0755 -d /etc/apt/keyrings sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc sudo chmod a+r /etc/apt/keyrings/docker.asc 
+
+# Add the repository to Apt sources: 
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF Types: deb URIs: https://download.docker.com/linux/ubuntu Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") Components: stable Architectures: $(dpkg --print-architecture) Signed-By: /etc/apt/keyrings/docker.asc EOF 
+sudo apt update 
+``` 
+
+Install latest version of Docker packages: 
+```bash 
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin 
+``` 
+
+> [!Note] After installation, verify that Docker is running: 
+> 
+> ``bash
+> sudo systemctl status docker 
+> 
+> If Docker is not running, start it manually: 
+> 
+> ```bash 
+> sudo systemctl start docker 
+> ``` 
+
+Verify that the installation is successful by running the `hello-world` image: 
+
+```bash 
+sudo docker run hello-world 
+``` 
+
+Follow [these post-installation instructions](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user ) to run docker as a non-root user (without `sudo`). Then pull the URSim Docker image: 
+
+```bash 
+docker pull universalrobots/ursim_e-series 
+``` 
+
+Then to launch, run the helper script in terminal (specifies UR3e): 
+```bash  
+ros2 run ur_client_library start_ursim.sh -m ur3e 
+``` 
+
+And then go to http://192.168.56.101:6080/vnc.html to view the simulated UR robot.
+
+## Running the system
+### Launch commands 
+
+For the full XR launch stack from VR headset/Unity, to the UR3e (Simulated/Real), run the following commands which will launch the UR ROS Driver, MoveIt Servo, and the ROS-TCP-Endpoint as well as activate the correct controllers and start the servoing node.  
+
+> [!NOTE] If using the Polyscope URSim, launch the helper script: 
+> 
+> ```bash 
+> ros2 run ur_client_library start_ursim.sh -m ur3e 
+> ``` 
+
+
+Then (for both URSim and real robot), make sure the robot is powered on and started:
+<p align="center"><img src="media/URSim_StartRobot.png" width="80%"><br><em>Starting URsim</em></p>
+
+Then Exit and enable External Control in the Program tab:
+<p align="center"><img src="media/URSim_ExtControl.png" width="80%"><br><em>Enable External Control</em></p>
+
+Run the `ur_driver_modified.launch.py` file to start the connection to the robot 
 
 ```bash
-[develop]
-script-dir=$base/lib/ros_tcp_endpoint
-[install]
-install-scripts=$base/lib/ros_tcp_endpoint
-```
-changes to:
-```bash
-[develop]
-script_dir=$base/lib/ros_tcp_endpoint
-[install]
-install_scripts=$base/lib/ros_tcp_endpoint
-```
-Then source and build from within your ROS workspace:
-```bash
-source install/setup.bash
-# or add to automatically source
-echo "source ~/ros_ws/install/setup.bash" >> ~/.bashrc
-```
-```bash
-colcon build
-```
-#### [UR_OnRobot](https://github.com/tonydle/UR_OnRobot_ROS2) repository 
-This repository is necessary for control of the OnRobot RG2 gripper is combination with the UR3e (in relation to this project).
-```bash
-git clone https://github.com/tonydle/UR_OnRobot_ROS2.git
-```
-## Running the system
-* Launch command / GUI
-* Expected outcome (with screenshots, pictures)
+ros2 launch rs2_ros2_unity_bridge ur_driver_modified.launch.py ur_type:=ur3e robot_ip:=<robot_ip> launch_rviz:=true 
+``` 
+
+[!Note] `robot_ip` must be set to the IP address of your robot (found in Settings-->Network) on the robot Teach Pendant. 
+
+Only **after running the driver** can you hit the play button on the teach pendant/URSim and start the “Control by <HOST_IP_ADDRESS>” option (otherwise connection will not be established).
+
+> [!NOTE] 'HOST_IP_ADDRESS' will be the IP Address you get from the wired ethernet connection to the real robot (check your computer network settings), otherwise, with URSim, it will be just 192.168.56.1: 
+
+You can then launch the full stack launch file, starting MoveIt, Servo and ROS-TCP-Endpoint, and switching the correct controllers for teleoperation: 
+
+```bash 
+# default `robot_ip` and `ros_tcp_host` 
+ros2 launch rs2_ros2_unity_bridge xr_full_stack.launch.py 
+``` 
+
+Configurable launch arguments: 
+- `robot_ip` (default: 192.168.56.101): Default URSim, can be change to real robot IP 
+- `ros_tcp_host`, (default: 127.0.0.1): Default Unity host IP that ROS-TCP-Endpoint listens on.', must be changed to the host computer IP when running on a VR headset 
+
+> [!Note] <a id="link-to-hostname"></a> For using a VR headset, change ros_tcp_host by first opening the Unity project, and changing the "Unity --> Robotics --> ROS Settings" ROS Host IP Address to your ROS machine IP, which can be found using: 
+> 
+>```bash 
+> hostname –I		# (typically the first IP address listed). 
+> ``` 
+> <p align="center"><img src="media/UnityROS_IP_Setting.png" width="80%"><br>
+>  <em>Changing ROS IP Address Settings in Unity Editor</em></p>
+
+Then you need to make sure that you update the launch parameters: 
+
+```bash 
+# updating robot_ip and ros_tcp_host 
+ros2 launch rs2_ros2_unity_bridge xr_full_stack.launch.py robot_ip:=<your_robot_ip> ros_tcp_host:=<your_ros_host_machine_ip> 
+``` 
+
+> [!IMPORTANT] Launching Unity Editor or VR environment. There are two things to check depending on which system you’re running,  
+> - Input Mode in the XR Twist Publisher Script attached to the XR Origin (XR Rig) GameObject and the  
+> - OS IP Address under Robotics-->ROS Settings 
+> 
+> For Unity Editor: 
+> - Input Mode should be set to ‘Simulated Controller’ 
+> - ROS IP Address should be set to the default 127.0.0.1
+> - Click the Play button at the top of the Editor to start the Game 
+> 
+> For VR Headset: 
+> - Input Mode should be set to ‘XR Headset’ 
+> - ROS IP Address should be set to your host IP address (check [above](#link-to-hostname)) 
+> - Then Build and Run the Unity project (Android build) to the connected headset device: 
+> <p align="center"><img src="media/Unity_Build_Run.png" width="80%"><br>
+> <em>Build and Run updates VR World to VR Headset after changing Input Mode and ROS Host IP</em></p>
+
+As soon as the Game is started in either Unity or VR headset, the ROS-TCP-Connection will be established, joint states will be read from and commands sent over to ROS. 
+
+<p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
+  <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
+
 ## Subsystem specifics
 * Purpose
 * Key topics / services / files / nodes

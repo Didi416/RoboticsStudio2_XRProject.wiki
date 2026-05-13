@@ -27,38 +27,44 @@ Assembly instructions:
 
 ### Pinouts Configuration Table:
 
-| Module | Pin | Arduino Mega Pin |
-|--------|-----|------------------|
-| **4x3 Button Matrix** | 1 | Digital I/O Pin 2 |
-| | 2 | Digital I/O Pin 3 |
-| | 3 | Digital I/O Pin 4 |
-| | 4 | Digital I/O Pin 5 |
-| | 5 | Digital I/O Pin 6 |
-| | 6 | Digital I/O Pin 7 |
-| | 7 | Digital I/O Pin 8 |
-| **8x8 LED Matrix Display Module** | VCC | 5V |
-| | GND | GND |
-| | SDA | SDA (D20) |
-| | SCL | SCL (D21) |
-| **4-digit 14 Segment Alphanumeric Module** | VCC | 5V |
-| | GND | GND |
-| | SDA | SDA (D20) |
-| | SCL | SCL (D21) |
-| | VI2C | 5V |
-| **2-Axis Joystick (with push button)** | VCC | 5V |
-| | GND | GND |
-| | VRx | A0 |
-| | VRy | A1 |
-| | SW (switch/push button) | D12 |
-| **RGB LED Module (common cathode)** | R (red) | D9 |
-| | G (green) | D10 |
-| | B (blue) | D11 |
-| | - (GND) | GND |
-| **RFID Module (RC522)** | 3V3 | 3V3 (connecting to 5V WILL fry the chip!!) |
-| | GND | GND |
-| | RESET | D48 |
-| | MISO | MISO (D50) |
-| | MOSI | MOSI (D51) |
-| | SCK | SCK (D52) |
-| | SDA/SS | SDA/SS (D53) |
-| | IRQ (not used) | NC |
+| Module / Pin | Arduino Mega Pin |
+|--------|------------------|
+| **4x3 Button Matrix** | |
+| 1 | Digital I/O Pin 2 |
+| 2 | Digital I/O Pin 3 |
+| 3 | Digital I/O Pin 4 |
+| 4 | Digital I/O Pin 5 |
+| 5 | Digital I/O Pin 6 |
+| 6 | Digital I/O Pin 7 |
+| 7 | Digital I/O Pin 8 |
+| **8x8 LED Matrix Display Module** | |
+| VCC | 5V |
+| GND | GND |
+| SDA | SDA (D20) |
+| SCL | SCL (D21) |
+| **4-digit 14 Segment Alphanumeric Module** | |
+| VCC | 5V |
+| GND | GND |
+| SDA | SDA (D20) |
+| SCL | SCL (D21) |
+| VI2C | 5V |
+| **2-Axis Joystick (with push button)** | |
+| VCC | 5V |
+| GND | GND |
+| VRx | A0 |
+| VRy | A1 |
+| SW (switch/push button) | D12 |
+| **RGB LED Module (common cathode)** | |
+| R (red) | D9 |
+| G (green) | D10 |
+| B (blue) | D11 |
+| - (GND) | GND |
+| **RFID Module (RC522)** | |
+| 3V3 | 3V3 (connecting to 5V WILL fry the chip!!) |
+| GND | GND |
+| RESET | D48 |
+| MISO | MISO (D50) |
+| MOSI | MOSI (D51) |
+| SCK | SCK (D52) |
+| SDA/SS | SDA/SS (D53) |
+| IRQ (not used) | NC |
