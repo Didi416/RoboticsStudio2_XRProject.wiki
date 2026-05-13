@@ -307,3 +307,55 @@ File → Save Config As → ~/ros2_ws/src/perception_mapping/config/perception_d
 | RViz arrows visible and diverging on movement | ✅ | Red (raw) and green (filtered) arrows in RViz |
  
 ---
+
+***
+## Watch the Demo!
+Right click to 'Open Link in New Tab'
+
+[![Watch the demo](https://img.youtube.com/vi/ks8dwAbhXcg/0.jpg)](https://www.youtube.com/watch?v=ks8dwAbhXcg)
+
+
+**Key Features:**
+
+**Debug Viewer** (`/perception/image_debug`)
+Annotated camera feed from `aruco_detector_node`.
+| Feature | Description |
+|---|---|
+| Marker detection boxes | Coloured squares drawn using `cv2.aruco.drawDetectedMarkers()` confirming successful corner detection |
+| Coordinate axes | Small X/Y/Z axes drawn with `cv2.drawFrameAxes()` showing each marker’s estimated 3D orientation |
+| Status text | `IDs: [0, 1, 2, 3] \| OK` confirms all 4 corner markers are detected and used for puzzle wall pose fusion |
+
+**RVIz Pose Visualisation**
+| Arrow | Topic | Description |
+|---|---|---|
+| Red arrow | `/perception/puzzle_poses_raw` | Raw unfiltered puzzle wall pose directly from the ArUco detector |
+| Green arrow | `/perception/puzzle_poses` | Moving-average filtered pose from `pose_filter_node` |
+
+Key Observations:
+- The arrows are nearly overlapping because the board is relatively stationary
+- During fast movement:
+  - **Red** responds immediately
+  - **Green** lags slightly due to filtering
+- Arrow orientation represents the puzzle wall’s facing direction relative to the camera
+- Slight angular offset confirms realistic non-perpendicular board alignment
+
+**Raw Pose Output - Top Left Terminal**
+_(`/perception/puzzle_wall_pose`)_
+* Direct fused pose output from the ArUco detector in camera_optical_frame
+* Quaternion orientation confirms the board is slightly tilted
+* Values update continuously at approximately 30 Hz, verified via changing timestamps
+
+**Filtered Pose Output - Top Right Terminal**
+_(/perception/puzzle_poses)_
+* Output after moving-average filtering in pose_filter_node
+* Slight positional differences from raw pose are expected due to averaging across the last 7 frames
+* Small deviation indicates slow board movement
+* Larger lag becomes visible during rapid motion
+* Matching timestamps confirm synchronized publishing at approximately 30 Hz
+
+**TF Transform - Bottom Left Terminal**
+_(camera_optical_frame → puzzle_wall)_
+* TF transform broadcast by aruco_detector_node
+This TF transform is consumed by:
+* XR systems for virtual object anchoring
+* Motion planning systems for robot trajectory generation
