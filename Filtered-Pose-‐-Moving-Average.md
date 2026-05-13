@@ -1,6 +1,4 @@
 # Filtered Pose - Moving Average
-
--- 
  
 ## Purpose / Objective
  
@@ -11,6 +9,7 @@ The filter smooths out this jitter by averaging the last N pose reading before p
 * The XR overlay (Unity) needs a stable pose to fix virtual objects — jitter causes visible flickering in AR
 * The motion planner (MoveIt) needs stable target poses to plan trajectories — jitter can cause unnecessary replanning or unsafe motions
 
+### Objectives
 The objectives of this task can confirm that:
 1. The full pipeline is running (RealSense → ArUco detector → filter node)
 2. Raw and filtered poses are both publishing at ~30 Hz
