@@ -436,3 +436,8 @@ Check that `aruco_detector_node` is not CPU-bound. Try closing other heavy appli
 Right click to 'Open Link in New Tab'
 
 [![Watch the demo](https://img.youtube.com/vi/bUKrNkynjc0/0.jpg)](https://www.youtube.com/watch?v=bUKrNkynjc0)
+
+**Key Features:**
+* **rqt_image_view:** green squares drawn on all 4 markers with IDs: [0,1,2,3] | OK status bar overlaid on live webcam feed
+* **Left terminal:** pose of puzzle wall expressed in camera frame
+* **Right terminal:** pose of puzzle wall expressed in robot base frame
