@@ -15,7 +15,7 @@ Required components:
 
 
 Assembly instructions: 
-- Attach modules to 3D printed board as shown in the image below
+- Attach modules to 3D printed board as shown in the image [below](#assemble-puzzle-board)
 - Connect Dupont jumpers from header pins from each module to the Arduino Mega (reference the pinout table and schematics diagram) 
 - Flash the [main.cpp](https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/RS2_Puzzle_Board_Node/src/main.cpp) file to Arduino 
 - Test it out!! 
@@ -67,6 +67,7 @@ Assembly instructions:
 | SDA/SS | SDA/SS (D53) |
 | IRQ (not used) | NC |
 
+### Assemble Puzzle Board
 <table>
   <tr>
     <td align="center" width="50%"><img width="100%" alt="STL_PuzzleBoard" src="https://github.com/user-attachments/assets/bba0f1ec-6b7c-47c2-ad15-ceeed024f1ad" /><br><em>STL of Puzzle Board</em></td>
