@@ -295,3 +295,5 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 | Calibration Sampling | Calibration accuracy depends on diverse sample orientations. | Low pose diversity produces less accurate hand-eye calibration. |
 | Unity Coordinate Mapping | ROS-to-Unity coordinate remapping is hardcoded. | Different Unity scene conventions require code modification. |
 | Dynamic Recalibration | No automatic recalibration exists during runtime. | Camera mount movement during operation cannot be automatically corrected. |
+
+
