@@ -31,7 +31,8 @@ This project relies on a distributed ROS 2 architecture where custom Python scri
 
 
 ## Dependencies
-Onrobot2 package by our amazing tonydle: [Tony's github repository](https://github.com/tonydle/UR_OnRobot_ROS2)
+* Onrobot2 package by our amazing tonydle: [Tony's github repository](https://github.com/tonydle/UR_OnRobot_ROS2)
+* ROS2 Humble on Ubuntu 22.04
 
 ## Installation
 
