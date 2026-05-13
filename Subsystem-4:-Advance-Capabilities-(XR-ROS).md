@@ -9,6 +9,9 @@ Let me take you through the specifics of this subsystem as well as how to launch
 ## Subsystem Overview
 The purpose of this subsystem is to provide the interface bridge between the VR robot (Unity) and the real robot, as well as the hardware puzzle board that the real robot will interact with. This is to be achieved primarily through using the ROS-TCP-Connector/Endpoint node that creates the bridge between Unity (VR) and ROS. 
 
+## Integration
+This subsystem sits at the integration of [Subsystem 2 (Motion and Planning)](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) and [Subsystem 3 (Integration and Execution)](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) combining Servoing control for teleoperation from within the Unity/VR world. There is also an element of [Subsystem 1 (Perception and Mapping)](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping) to enable real calibration of putting the puzzle board in the VR world and detecting puzzle states. 
+
 ## Table of Contents (jump to main sections)
 - **[Dependencies](#dependencies)**
 - **[Installation](#installation)**
@@ -322,3 +325,4 @@ As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Conne
   - If using the Unity Editor GUI, ensure that you have hit the Play button at the top
   - Recheck that you [updated the correct ROS IP Address in Unity](#link-to-hostname) before loading the program to the VR headset
   - Check that the Input Mode is the correct one for the platform you're using.
+- This was designed on ROS2 Humble and Unity 6.3, hence if you are not using these systems, there may be compatibility errors (more info to come)
