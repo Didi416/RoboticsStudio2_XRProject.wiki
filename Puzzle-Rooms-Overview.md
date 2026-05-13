@@ -27,7 +27,7 @@
 
 ### 5.2 Puzzle Room 1 — Button Matrix (Frog Croak Code)
 <p align="center">
-  <img width="600" height="400" alt="SystemLaunch" src="https://github.com/user-attachments/assets/e4e17e19-32c3-4b8d-bfa5-bd8d98005649" />
+  <img width="600" height="400" alt="Frog Croak Code" src="https://github.com/user-attachments/assets/e4e17e19-32c3-4b8d-bfa5-bd8d98005649" />
 </p>
 
 **Objective** Player listens to frogs croaking in the room. Each frog croaks a different number of times, giving the player a code to input into the button matrix via the robot arm.
@@ -63,6 +63,9 @@
 ---
 
 ### 5.3 Puzzle Room 2 — Lily Pad Grid
+<p align="center">
+  <img width="600" height="400" alt="Lily Pad" Grid src="https://github.com/user-attachments/assets/5baa19b2-4876-41f2-a355-21cb3f2b91ae" />
+</p>
 
 **Purpose:** A 4×4 grid displays a randomly generated lily pad path at intersection points. Player memorises the path then replicates it on the robot arm slider puzzle.
 
@@ -76,8 +79,6 @@
 - Path always starts top-left, ends at one of: 2nd column bottom, 4th column bottom, 2nd row right, 4th row right
 - Player points ray at any lily pad and pulls **left XR controller ray** to replay the highlight sequence
 - Highlight sequence pulses each pad **red** in order from start to end
-
-<img width="350" height="250" alt="Lily Pad" src="https://github.com/user-attachments/assets/5baa19b2-4876-41f2-a355-21cb3f2b91ae" />
 
 **Configurable settings:**
 | Setting | Description |
@@ -94,6 +95,9 @@
 ---
 
 ### 5.4 Puzzle Room 3 — Egg Sorting
+<p align="center">
+  <img width="600" height="400" alt="Egg Sorting" src="https://github.com/user-attachments/assets/de0c0471-c93d-413b-94da-6fcf549c9aff" />
+</p>
 
 **Purpose:** Eggs and stands are randomised in position each game. Player picks up eggs using the ray interactor and places them on the correct matching stand.
 
@@ -111,8 +115,6 @@
 - If placed on wrong stand: wrong sound plays and object glows red
 - If dropped: dropped sound plays
 
-<img width="350" height="200" alt="Egg" src="https://github.com/user-attachments/assets/de0c0471-c93d-413b-94da-6fcf549c9aff" />
-
 **Configurable settings:**
 | Setting | Description |
 |---|---|
@@ -125,6 +127,9 @@
 ---
 
 ### 5.5 Robot Control GUI
+<p align="center">
+  <img width="600" height="400" alt="Robot GUI Panel" src="https://github.com/user-attachments/assets/5c23ff1b-4b52-41d4-8def-d7de723b49d8" />
+</p>
 
 **Purpose:** World space canvas panel allowing the player to control the robot arm — select puzzle, reset position, reset puzzle state and display singularity warnings.
 
@@ -132,8 +137,6 @@
 - `PuzzleGUIScript.cs` — main GUI controller; handles panel toggle, button callbacks, singularity warning, status text display
 - `ButtonPuzzleGUI` — world space Canvas positioned in main room
 - Opened by: **Right controller XRI Select action** pointing at panel and pulling trigger
-
-<img width="350" height="250" alt="Robot GUI Panel" src="https://github.com/user-attachments/assets/5c23ff1b-4b52-41d4-8def-d7de723b49d8" />
 
 **Buttons and functions:**
 | Button | Function | Notes |
@@ -165,6 +168,7 @@
 ---
 
 ### 5.6 Frog Guide System
+<img width="400" height="250" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/4fb8ba45-e01c-4064-af07-902afe93adb2" />   <img width="400" height="250" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/8dd77bd2-1576-449a-be94-02f36cb4a37c" />
 
 **Purpose:** A character-driven hint system. Plays an intro sequence on game start explaining the story and controls. Player can press the XRI left control button/s at any time to get contextual hints for each puzzle room or robot operations.
 
@@ -180,9 +184,6 @@
 - Panel smoothly follows and faces the player camera at all times when open
 - Typewriter effect types out each line character by character
 - Press Next to advance, press Exit (X) to close
-
-<img width="350" height="250" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/4fb8ba45-e01c-4064-af07-902afe93adb2" />   <img width="350" height="250" alt="Help GUI Panel" src="https://github.com/user-attachments/assets/8dd77bd2-1576-449a-be94-02f36cb4a37c" />
-
 
 **Dialogue content:**
 | Sequence | Content |
