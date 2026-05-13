@@ -115,9 +115,10 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 ### Expected Outcome
 - Player spawns in the main room facing the robot arm and GUI panel
 - Frog guide intro plays automatically
-- Player can explore puzzle rooms through doorways
+- Player can explore puzzle rooms through doorways via controller joysticks
 - Right controller ray interacts with the GUI panel
-- Each puzzle room contains interactive objects and clues
+- Left controller buttons can activate the Frog Help Guide Panel 
+- Each puzzle room contains interactive objects and clues and accordingly to [subsystem specifics](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Rooms-Overview)
 - Puzzle states are randomised on every play session
 
 ![Unity System Launch](https://github.com/Didi416/RoboticsStudio2_XRProject.wiki.git/images/SystemLaunch.gif)
