@@ -116,4 +116,4 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 - Puzzle states are randomised on every play session
 
 ![Unity System Launch](https://github.com/Didi416/RoboticsStudio2_XRProject.wiki.git/images/SystemLaunch.gif)
-<img width="434" height="60" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/8d31b704-f295-43a8-adf3-6a6b61d88dc5" />
+<img width="500" height="200" alt="Screenshot 2026-05-13 at 1 12 12 pm" src="https://github.com/user-attachments/assets/8d31b704-f295-43a8-adf3-6a6b61d88dc5" />
