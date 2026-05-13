@@ -240,9 +240,9 @@ ros2 topic echo /perception/puzzle_poses --field pose.position
 ```
  
 **What you should observe:**
-- When marker is **still**: both terminals show near-identical values ✅
-- When marker **moves quickly**: Terminal A (raw) jumps to new values immediately; Terminal B (filtered) changes gradually over several frames ✅
-- When marker **stops again**: Terminal B slowly converges back to match Terminal A ✅
+- When marker is **still**: both terminals show near-identical values
+- When marker **moves quickly**: Terminal A (raw) jumps to new values immediately; Terminal B (filtered) changes gradually over several frames 
+- When marker **stops again**: Terminal B slowly converges back to match Terminal A 
 This lag and gradual convergence is the moving average working correctly.
  
 ---
