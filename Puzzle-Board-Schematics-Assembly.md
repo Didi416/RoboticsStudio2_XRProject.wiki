@@ -67,6 +67,9 @@ Assembly instructions:
 | SDA/SS | SDA/SS (D53) |
 | IRQ (not used) | NC |
 
-<p align="center"><img width="50%" alt="STL_PuzzleBoard" src="https://github.com/user-attachments/assets/bba0f1ec-6b7c-47c2-ad15-ceeed024f1ad" /><br><em>STL of Puzzle Board</em></p>
-
-<p align="center"><img width="50%" alt="AssembledBoard" src="https://github.com/user-attachments/assets/9676bf4c-5a27-44ad-8fe8-969a68fb386a" /><br><em>Assembled Puzzle Board</em></p>
+<table>
+  <tr>
+    <td align="center" width="50%"><img width="100%" alt="STL_PuzzleBoard" src="https://github.com/user-attachments/assets/bba0f1ec-6b7c-47c2-ad15-ceeed024f1ad" /><br><em>STL of Puzzle Board</em></td>
+    <td align="center" width="50%"><img width="100%" alt="AssembledBoard" src="https://github.com/user-attachments/assets/9676bf4c-5a27-44ad-8fe8-969a68fb386a" /><br><em>Assembled Puzzle Board</em></td>
+  </tr>
+</table>
