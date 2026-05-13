@@ -26,7 +26,9 @@
 ---
 
 ### 5.2 Puzzle Room 1 — Button Matrix (Frog Croak Code)
-<img width="600" height="400" align="center" alt="Frog Call" src="https://github.com/user-attachments/assets/e4e17e19-32c3-4b8d-bfa5-bd8d98005649" />
+<p align="center">
+  <img width="600" height="400" alt="SystemLaunch" src="https://github.com/user-attachments/assets/e4e17e19-32c3-4b8d-bfa5-bd8d98005649" />
+</p>
 
 **Objective** Player listens to frogs croaking in the room. Each frog croaks a different number of times, giving the player a code to input into the button matrix via the robot arm.
 
