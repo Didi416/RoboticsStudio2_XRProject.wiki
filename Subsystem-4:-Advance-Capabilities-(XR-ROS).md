@@ -170,23 +170,10 @@ colcon build
 
 #### PlatformIO for VSCode Arduino programming 
 
-<img src="" align="right" width="400" style="margin: 20px 20px 20px 20px;"> 
-
-
-
 <!-- Text Section: Commanded to be narrow and float left -->
-<div style="float: left; width: 35%; box-sizing: border-box; padding-right: 15px;" margin-top: 5%;>
   Use the Extensions tab in VSCode to install the PlatformIO IDE to interface with Arduino through VSCode:
-</div>
-
-<!-- Image Section: Positioned to the right -->
-<div style="float: right; width: 65%; text-align: center;">
-  <img src="media/PlatformIO.png" style="width: 100%; max-width: 100%;" /><br>
-  <em style="font-size: 0.9em; color: #57606a;">PlatformIO Extension in VSCode</em>
-</div>
-
-<!-- CRITICAL: Clears the side-by-side positioning so future elements go below -->
-<br clear="all" />
+<p align="center"><img src="media/PlatformIO.png" style="width: 50%; max-width: 100%;" /><br>
+  <em>PlatformIO Extension in VSCode</em></p>
 
 
 #### Polyscope URSim (Docker) 
@@ -240,7 +227,7 @@ ros2 run ur_client_library start_ursim.sh -m ur3e
 And then go to http://192.168.56.101:6080/vnc.html to view the simulated UR robot.
 
 ## Running the system
-### Launch commands 
+### Launch commands for XR Teleoperation
 
 For the full XR launch stack from VR headset/Unity, to the UR3e (Simulated/Real), run the following commands which will launch the UR ROS Driver, MoveIt Servo, and the ROS-TCP-Endpoint as well as activate the correct controllers and start the servoing node.  
 
@@ -323,11 +310,13 @@ As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Conne
 <p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
   <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
 
-## Subsystem specifics
-* Purpose
-* Key topics / services / files / nodes
-* Inputs and outputs
-* How to run or test the subsystem independently
-* Configurable settings or important parameters
-* Known limitations or assumptions
-* Troubleshooting & FAQs
+## Troubleshooting & FAQs
+
+- **Robot not moving in VR/Unity Editor? Ensure that:**
+  - You started the `ur_driver_modified` launch file prior to starting External Control
+  - You have started the External Control via the Teach Pendant
+  - No errors have popped up throughout the `xr_full_stack` launch (restart the launch file if there are errors)
+  - The ROS-TCP-Endpoint node can crash if VR world is reloaded occasionally, so simply restart the `xr_full_stack` launch.
+  - If using the Unity Editor GUI, ensure that you have hit the Play button at the top
+  - Recheck that you [updated the correct ROS IP Address in Unity](#link-to-hostname) before loading the program to the VR headset
+  - Check that the Input Mode is the correct one for the platform you're using.
