@@ -76,14 +76,14 @@
 
 **How it works:**
 - On game Start, a random path is generated (no diagonals, only up/down/left/right)
-- Path always starts top-left, ends at one of: 2nd column bottom, 4th column bottom, 2nd row right, 4th row right
+- Path always starts top-left, ends at one of: 2nd column bottom, 5th column bottom, 2nd row right, 5th row right
 - Player points ray at any lily pad and pulls **left XR controller ray** to replay the highlight sequence
 - Highlight sequence pulses each pad **red** in order from start to end
 
 **Configurable settings:**
 | Setting | Description |
 |---|---|
-| Grid Width / Height | Default 4×4 |
+| Grid Width / Height | Default 5×5 |
 | Cell Size | Spacing between intersection points |
 | Min/Max Path Length | Controls path complexity (default 5–12) |
 | Highlight Duration | How long each pad pulses (seconds) |
