@@ -16,7 +16,7 @@ Required components:
 
 Assembly instructions: 
 - Attach modules to 3D printed board as shown in the image [below](#assemble-puzzle-board)
-- Connect Dupont jumpers from header pins from each module to the Arduino Mega (reference the pinout table and schematics diagram) 
+- Connect Dupont jumpers from header pins from each module to the Arduino Mega (reference the [pinout table](#pinouts-configuration-table) and [schematics](#schematic-diagram) diagram) 
 - Flash the [main.cpp](https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/RS2_Puzzle_Board_Node/src/main.cpp) file to Arduino 
 - Test it out!! 
 
