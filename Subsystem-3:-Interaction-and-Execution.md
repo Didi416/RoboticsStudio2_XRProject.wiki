@@ -1,21 +1,30 @@
 # VR Environment and User Experience
-Hi!
+🐸 Hi!
 
 I'm Angie, and I'll be taking you through the design of the VR environment in Unity.
 
 ## 1. Project Overview
 
-This subsystem implements the **VR player interaction and game world execution layer** for a robot-assisted escape room experience built in Unity. The player inhabits a virtual environment and uses VR controllers to explore puzzle rooms, collect clues, and operate a robot arm control panel to solve puzzles. The Unity VR world handles all player-facing interaction, puzzle logic, randomisation, and feedback.
+This subsystem implements the **VR player interaction and game world execution layer** for a robot-assisted escape room experience built in Unity. The player uses a Meta Quest VR headset and controllers to explore puzzle rooms, collect clues, and operate a robot arm control panel, with virtual actions triggering real-world functions. The Unity VR world handles all player-facing interaction, puzzle logic, randomisation and feedback.
 
-**Key features / subsystem list:**
+**Key features :**
 - XR controller-based interaction (ray interactor, grab mechanics, socket snapping)
 - Three puzzle room environments with interactive objects:
-  - Puzzle Room 1 — Button Matrix (frog croak code)
+  - Puzzle Room 1 — Button Matrix (Frog croak code)
   - Puzzle Room 2 — Lily Pad Slider Grid
   - Puzzle Room 3 — Egg Sorting
 - Randomised puzzle state on each game start (egg stand positions, lily pad paths, croak counts)
 - Robot arm control GUI panel (world space canvas, puzzle selection, reset, singularity warning display)
 - Frog guide system (intro dialogue, contextual hints, typewriter text, TTS audio, follow-camera panel)
+
+- XR controller interactions (point-ray interactor, trigger/grab objects and socket snapping)
+- Three interactive puzzle rooms:
+  - Puzzle Room 1: Button Matrix (Frog Croak Code)
+  - Puzzle Room 2: Lily Pad Slider Grid
+  - Puzzle Room 3: Egg Sorting
+- Randomised puzzle states at each game start (e.g., egg positions, lily pad paths, croak counts)
+- Robot arm control panel (world-space GUI for puzzle selection, reset, robot position homing and singularity warnings)
+- Frog guide system (introduction dialogue, contextual hints and follow-camera UI panel)
 
 ---
 
@@ -38,7 +47,7 @@ This subsystem implements the **VR player interaction and game world execution l
 - **OpenXR Plugin** — via Unity Package Manager
 - **Input System** — via Unity Package Manager
 - **TextMeshPro** — included with Unity, imported via Package Manager
-- **Meta Quest Link** app — for PC Link connection on Linux
+- **[Meta Quest Link]**(https://www.meta.com/en-gb/help/quest/1517439565442928/?srsltid=AfmBOopc1ing1iE52vuNI5j4Lx_2WHxpSmQZpXlVevcw3lG5jB8jAFwX) app — for PC Link connection on Linux
 - **Android Build Support** module — installed via Unity Hub
 
 ---
