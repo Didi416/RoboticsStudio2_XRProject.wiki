@@ -58,7 +58,7 @@ Note: If you are already running the Subsystem 4 code, the packages needed here,
 
 ### Optional.
 >[!TIP]
->You can install a software called [Terminator](https://innovativeinnovation.github.io/ubuntu-setup/terminals/terminator.html)
+>You can install a software called [Terminator](https://innovativeinnovation.github.io/ubuntu-setup/terminals/terminator.html) that allows you to easily open and split the terminal into sections to make it easier to visualise the nodes in one place
 
 ## Inputs and Outputs
 The system operates by converting raw human intent or static coordinates into complex, collision-aware motor actuations.
