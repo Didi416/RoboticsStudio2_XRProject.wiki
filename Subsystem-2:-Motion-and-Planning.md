@@ -56,6 +56,10 @@ Note: If you are already running the Subsystem 4 code, the packages needed here,
   ros-humble-teleop-twist-keyboard \
   ros-humble-rqt-joint-trajectory-controller`
 
+### Optional.
+>[!TIP]
+>You can install a software called [Terminator](https://innovativeinnovation.github.io/ubuntu-setup/terminals/terminator.html)
+
 ## Inputs and Outputs
 The system operates by converting raw human intent or static coordinates into complex, collision-aware motor actuations.
 
@@ -73,17 +77,17 @@ The system operates by converting raw human intent or static coordinates into co
 
 **Safety Interrupts:** If a velocity input commands the robot to intersect with the defined puzzle board or floor geometry, MoveIt outputs an internal 0.0 path fraction or a Status 3 code, instantly overriding the human input and halting the motors.
 
-
-## Notes for running the nodes
-
-- All modules can run simultaneously
-
-- Terminals will need these source commands to work: 
-
-
-a) `source /opt/ros/humble/setup.bash` 
-
-b) `source ~/ros2_ws/install/setup.bash`
+>[!NOTE]
+>## Notes for running the nodes
+>
+>- All modules can run simultaneously
+>
+>- Terminals will need these source commands to work: 
+>
+> 
+>a) `source /opt/ros/humble/setup.bash` 
+>
+>b) `source ~/ros2_ws/install/setup.bash`
 
 ## Running the Path planning using Inverse Kinematics.
 
@@ -129,8 +133,8 @@ iv) In another terminal, have this ready in case the robot gets locked out in a 
 
        `python3 recovery.py`
 
-Notes: 
-Wait for the servo node to activate before trying inputs.
+>[!TIP]
+Wait for the servo node to activate before trying inputs, or it will keep telling you to wait!
 
 ### Expected Outcome.
 Within the third terminal, you should be able to control the robot using the keyboard, the SPACE key will allow you to switch between moving the robot in Rviz and or using the Inverse Kinenmatics code and the keyboard. 
