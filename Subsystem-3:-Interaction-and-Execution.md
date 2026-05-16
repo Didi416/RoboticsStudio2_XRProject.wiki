@@ -40,16 +40,10 @@ Subsystem 3 coordinates the final layer of decision-making — taking inputs fro
 ## Table of Contents
 1. [Project Overview](#1-project-overview)
 2. [Dependencies](#2-dependencies)
-   - [Hardware](#hardware)
-   - [Computing Specs](#computing-specs-recommended)
-   - [Software](#software)
 3. [Installation](#3-installation)
-   - [Hardware Setup](#hardware-setup)
-   - [Software Setup](#software-setup--unity-project)
 4. [Running the System](#4-running-the-system)
-   - [Launch Steps — Editor Testing](#launch-steps--editor-testing)
-   - [Launch Steps — Headset Build](#launch-steps--headset-build)
-   - [Expected Outcome](#expected-outcome)
+5. [Subsystem Specifics](#5-subsystem-specifics)
+6. [Troubleshooting & FAQs](#6-troubleshooting--faqs)
 
 ---
 
