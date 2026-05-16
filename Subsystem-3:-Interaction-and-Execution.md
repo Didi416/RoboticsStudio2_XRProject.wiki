@@ -23,6 +23,34 @@ This subsystem implements the **VR player interaction and game world execution l
 
 <img width="360" height="280" alt="4" src="https://github.com/user-attachments/assets/37f30d40-a209-4d94-a34e-79da357d331c" /> <img width="360" height="280" alt="5" src="https://github.com/user-attachments/assets/ad2eebe1-92f6-4bbf-9bbb-b1831ddffa26" />
 
+## Integration
+
+Subsystem 3 acts as the execution hub, sitting between perception, planning, and the VR interface.
+
+| Subsystem | Integration Point |
+|---|---|
+| [Subsystem 1 (Perception and Mapping)](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping) | Receives environmental and puzzle state data to inform execution decisions |
+| [Subsystem 2 (Motion and Planning)](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) | Dispatches planned trajectories and motion commands to the robot for physical execution |
+| [Subsystem 4 (VR-ROS Interface)](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR‐ROS-Interface) | Receives teleoperation inputs forwarded from Unity via the ROS-TCP-Endpoint and coordinates their execution on the real robot |
+
+Subsystem 3 coordinates the final layer of decision-making — taking inputs from perception and the VR world, and ensuring the correct actions are executed on the physical robot at the right time.
+
+---
+
+## Table of Contents
+1. [Project Overview](#1-project-overview)
+2. [Dependencies](#2-dependencies)
+   - [Hardware](#hardware)
+   - [Computing Specs](#computing-specs-recommended)
+   - [Software](#software)
+3. [Installation](#3-installation)
+   - [Hardware Setup](#hardware-setup)
+   - [Software Setup](#software-setup--unity-project)
+4. [Running the System](#4-running-the-system)
+   - [Launch Steps — Editor Testing](#launch-steps--editor-testing)
+   - [Launch Steps — Headset Build](#launch-steps--headset-build)
+   - [Expected Outcome](#expected-outcome)
+
 ---
 
 ## 2. Dependencies
