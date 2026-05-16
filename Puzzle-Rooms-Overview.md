@@ -1,5 +1,16 @@
-## 5. Subsystem Specifics
+# Table of Content
+5. [Subsystem Specifics](#5-subsystem-specifics)
+   - [5.1 XR Interaction System](#51-xr-interaction-system)
+   - [5.2 Puzzle Room 1 — Button Matrix (Frog Croak Code)](#52-puzzle-room-1--button-matrix-frog-croak-code)
+   - [5.3 Puzzle Room 2 — Lily Pad Grid](#53-puzzle-room-2--lily-pad-grid)
+   - [5.4 Puzzle Room 3 — Egg Sorting](#54-puzzle-room-3--egg-sorting)
+   - [5.5 Robot Control GUI](#55-robot-control-gui)
+   - [5.6 Frog Guide System](#56-frog-guide-system)
+6. [Troubleshooting & FAQs](#6-troubleshooting--faqs)
 
+---
+
+## 5. Subsystem Specifics
 ### 5.1 XR Interaction System
 
 **Purpose:** Handles all player controller input, ray casting, grabbing and object interaction across the VR world.
@@ -208,11 +219,36 @@
 ---
 
 ## 6. Troubleshooting & FAQs
+### Installation and Set-Up
+**Q: OpenXR Plugin Version Mismatch**
+
+This project requires **Unity 6 (6000.x)** with **OpenXR Plugin 1.14.x or higher** and **Unity OpenXR Meta 2.1.0 or higher**.
+
+> ⚠️ The older Oculus XR Plugin is deprecated — use the Unity OpenXR Plugin only.
+
+**Check/fix your version:**
+1. `Window → Package Manager → In Project` → search **OpenXR Plugin**
+2. Click **Update** if a newer version is available
+3. Open `Packages/manifest.json` and confirm:
+```json
+"com.unity.xr.openxr": "1.14.0",
+"com.unity.xr.meta-openxr": "2.1.0"
+```
+4. If versions differ, update the values, save, and let Unity reimport
 
 **Q: VR headset not detected in Unity Editor**
 - Ensure Quest Link is active in headset before pressing Play
 - Check `Edit → Project Settings → XR Plug-in Management → OpenXR` is enabled on Android tab
 - Restart Quest Link if connection drops
+
+**Q: Build fails on Android**
+- Confirm Android Build Support is installed via Unity Hub
+- Set Minimum API Level to 29 in Player Settings
+- Enable ARM64 architecture
+- Set Scripting Backend to IL2CPP
+- Enable Meta Quest Support under OpenXR Feature Groups
+
+### Game
 
 **Q: Egg cannot be grabbed**
 - Check XR Grab Interactable Interaction Layer Mask matches Ray Interactor layer (both WaterEgg)
@@ -243,9 +279,3 @@
 - Spawn Points arrays must have more entries than objects (e.g. 6+ spawn points for 4 stands)
 - Lily pad path randomises automatically on Start — no extra setup needed
 
-**Q: Build fails on Android**
-- Confirm Android Build Support is installed via Unity Hub
-- Set Minimum API Level to 29 in Player Settings
-- Enable ARM64 architecture
-- Set Scripting Backend to IL2CPP
-- Enable Meta Quest Support under OpenXR Feature Groups
