@@ -42,8 +42,8 @@ Subsystem 3 coordinates the final layer of decision-making — taking inputs fro
 2. [Dependencies](#2-dependencies)
 3. [Installation](#3-installation)
 4. [Running the System](#4-running-the-system)
-5. [Subsystem Specifics](#5-subsystem-specifics)
-6. [Troubleshooting & FAQs](#6-troubleshooting--faqs)
+5. [Subsystem Specifics](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Rooms-Overview)
+6. [Troubleshooting & FAQs](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Rooms-Overview)
 
 ---
 
