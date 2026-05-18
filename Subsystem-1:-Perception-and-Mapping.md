@@ -2,7 +2,7 @@
 
 Hi :)
 
-I'm Amadee, and I'll be going through the detection of the real world state through ArUco marker detection.
+I'm Amadee, and I'll be taking you through the detection of the real world state through ArUco marker detection.
 
 ## 1. Subsystem Overview
 The Perception & Mapping subsystem is responsible for giving the system "eyes" — it determines where the robot is in space relative to the puzzle workspace, detects the physical state of puzzle elements in real time, and streams that spatial information to both the Motion Planning subsystem and the Unity XR environment. Without it, neither the robot nor the XR overlay has any grounded understanding of the physical world.
@@ -16,15 +16,26 @@ The subsystem is built around three core capabilities that work sequentially: yo
 * **Multi-ArUco Marker Detection** — Detects multiple ArUco markers on the puzzle elements simultaneously from the camera feed, estimating each marker's real-world position and publishing it for use by other subsystems.
 * **Pose Publishing & Unity Synchronisation** — Transforms detected marker poses into the robot's coordinate frame and streams them as structured data to Unity at ~30 Hz, keeping the XR overlay and physical robot in sync.
 
+***
+## Integration Overview 
+| Subsystem | How Subsystem 1 Integrates | What Subsystem 1 Provides | What Happens Without It |
+|---|---|---|---|
+| **Subsystem 2 — Motion & Planning** | Provides real-world puzzle pose information used for robot trajectory planning and coordinate transformations. | Filtered puzzle wall pose, calibrated TF transforms, and spatial awareness for MoveIt planning. | The robot can only execute predefined motions and cannot dynamically interact with the physical puzzle board. |
+| **Subsystem 3 — Interaction & Execution (Unity VR)** | Supplies puzzle state and environmental feedback used to drive execution logic and VR interactions. | Detection status, puzzle state updates, and real-time perception data. | Unity loses awareness of the physical puzzle state and interactions become fully scripted rather than perception-driven. |
+| **Subsystem 4 — Advanced Capabilities (XR / ROS Bridge)** | Enables synchronisation between the physical puzzle board and the XR digital twin environment. | Real-time Unity pose stream, ArUco-based tracking, and calibrated spatial alignment data. | The VR environment loses alignment with the real-world puzzle board and the digital twin can no longer remain spatially anchored. |
 
 ***
+
+
 ## 2. Dependencies
 
 ### 2.1. Hardware
 * UR3e collaborative robot arm
 * IntelRealSense D435i RGB-D camera (mounted on end-effector)
 * USB cable for RGB-D camera
-* Custom camera end-effector mount (for eye-in-hand calibration)     INCLUDE STL FILE???
+* Custom camera end-effector mount (for eye-in-hand calibration)
+     * [camera mount - top half](https://studentutsedu-my.sharepoint.com/:u:/g/personal/amadee_r_thotawatta_student_uts_edu_au/IQBx9Te3tA4KTKvqIa4rejk8AVKWQJi0JvIZdeXQHxV_rGw?e=CM1xff)
+     * [camera mount - bottom half](https://studentutsedu-my.sharepoint.com/:u:/g/personal/amadee_r_thotawatta_student_uts_edu_au/IQD569Kw9nuDSLbx-6OD_14lAXXpIly3FFWNQWE5ShTL7uw?e=Xzef1u)
 * ChAruCo calibration board - 7×5 grid, 40mm squares, 30mm markers, DICT_4X4_50 dictionary
 * ArUco marker sheets — IDs [0, 1, 2, 3, 10] printed and attached to puzzle elements
 * UR3e teach pendant (for jogging during calibration)
