@@ -308,5 +308,4 @@ The wrong `.calib` file may be loaded. Check the path in `publish_calibration.la
 ---
  
 ## Calibration Output - Debug Viewer, GUI, Results
-<img width="1418" height="897" alt="Calibration Debug Viewer and GUI" src="https://github.com/user-attachments/assets/2e16b904-9dfe-44df-968c-318e432294bb" />
-
+<img src="https://github.com/user-attachments/assets/2e16b904-9dfe-44df-968c-318e432294bb" width="900"/>
