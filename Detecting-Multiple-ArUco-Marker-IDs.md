@@ -76,7 +76,7 @@ Two camera configurations are supported:
 After any source changes to `perception_mapping`, rebuild:
  
 ```bash
-cd ~/ros2_ws
+cd ~/40169_ws
 colcon build --symlink-install --packages-select perception_mapping
 source install/setup.bash
 ```
@@ -91,7 +91,7 @@ source install/setup.bash
  
 ```bash
 source ~/.bashrc
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 run perception_mapping webcam_realsense_bridge
 ```
@@ -106,7 +106,7 @@ ros2 run perception_mapping webcam_realsense_bridge
  
 ```bash
 source ~/.bashrc
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 run perception_mapping multi_aruco_detector
 ```
@@ -121,9 +121,9 @@ ros2 run perception_mapping multi_aruco_detector
  
 ```bash
 source ~/.bashrc
-source ~/ros2_ws/install/setup.bash
- 
-python3 ~/ros2_ws/monitor_poses.py
+source ~/41069_ws/install/setup.bash
+
+python3 ~/41069_ws/src/RoboticsStudio2_XRProject/perception_subsystem/monitor_poses.py
 ```
  
 **What this does:** A simple CLI script that reads TF pose data for each tracked marker ID and prints it to the terminal in real time. Useful for confirming detection without opening a GUI.
