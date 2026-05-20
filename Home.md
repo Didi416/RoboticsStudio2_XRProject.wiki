@@ -9,3 +9,12 @@ Here in this Wiki, we'll go through how to setup this XR Escape Room yourself, u
 * [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning): Motion and Planning --> responsible for designing the control theory around teleoperation/Servoing the UR3e as well as collision avoidance.
 * [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution): Interaction and Execution --> responsible for the design and architecture of the VR environment (Unity).
 * [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)): Advanced Capabilities (XR/ROS) --> responsible for communication bridge/nodes from the VR environment (Unity) to the UR3e robot and the physical puzzle design.
+
+
+
+To Be Included:
+* Project Context (introduce scenario and the project context)
+* Explain each subsystem (more contextually)
+* Include a system architecture diagram showing how each subsystem is connected to each other 
+* Include key OVERALL functionalities
+* Potential gallery of pictures, videos to a combined YouTube playlist showing different functionality
