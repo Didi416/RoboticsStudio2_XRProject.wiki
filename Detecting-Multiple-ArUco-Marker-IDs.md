@@ -152,7 +152,7 @@ Depth adds 3D world-frame pose estimation (Z distance in metres) instead of just
 Rebuild first:
  
 ```bash
-cd ~/ros2_ws
+cd ~/41069_ws
 colcon build --symlink-install --packages-select perception_mapping
 source install/setup.bash
 ```
@@ -160,7 +160,7 @@ source install/setup.bash
 #### Terminal 1 — RealSense with Aligned Depth
  
 ```bash
-source ~/.bashrc && source ~/ros2_ws/install/setup.bash
+source ~/.bashrc && source ~/41069_ws/install/setup.bash
  
 ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true
 ```
