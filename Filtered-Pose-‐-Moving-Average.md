@@ -32,7 +32,7 @@ The objectives of this task can confirm that:
  
 Make sure you have four terminals open, all sourced:
 ```bash
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
 ```
  
 ---
