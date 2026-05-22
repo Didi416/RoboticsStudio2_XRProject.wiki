@@ -49,8 +49,8 @@ Assembly instructions:
 | **2-Axis Joystick (with push button)** | |
 | VCC | 5V |
 | GND | GND |
-| VRx | A0 |
-| VRy | A1 |
+| VRx | A1 |
+| VRy | A0 |
 | SW (switch/push button) | D12 |
 | **RGB LED Module (common cathode)** | |
 | R (red) | D9 |
