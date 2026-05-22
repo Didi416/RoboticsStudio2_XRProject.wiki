@@ -20,6 +20,7 @@ This subsystem sits at the integration of [Subsystem 2 (Motion and Planning)](ht
 
 ## Dependencies
 ### Hardware 
+#### Puzzle Board:
 - Arduino Uno/Mega (I used the Mega for more I/O pins, but an Uno will also have enough pins) 
 - [4x3 Button Matrix](https://core-electronics.com.au/4x3-button-matrix-keypad.html?gad_source=1&gad_campaignid=17417005429&gclid=EAIaIQobChMIvYSOnPS0lAMVFopmAh29Hg7WEAQYAiABEgJazfD_BwE) 
 - [8x8 LED Matrix Display Module (assembled with driver)](https://www.jaycar.com.au/duinotech-arduino-compatible-8-x-8-led-dot-matrix-display/p/XC4499?gad_source=1&gad_campaignid=23154998342&gclid=EAIaIQobChMI4oPN5vS0lAMVaZhmAh1h1RfrEAQYAiABEgKddvD_BwE)
@@ -28,12 +29,17 @@ This subsystem sits at the integration of [Subsystem 2 (Motion and Planning)](ht
 - [RGB-LED](https://www.jaycar.com.au/arduino-compatible-rgb-led-module/p/XC4428?gad_source=1&gad_campaignid=23154998342&gclid=EAIaIQobChMI4Y2xrPW0lAMVAolmAh2TjSOfEAQYASABEgJRMvD_BwE) (be mindful of the common cathode/anode differences in some models and connect them accordingly) 
 - RFID reader/card (I used the [RC522](https://www.digikey.com.au/en/products/detail/sunfounder/CN0090/18668629?gclsrc=aw.ds&gad_source=1&gad_campaignid=22326148211&gclid=EAIaIQobChMIl9ijxfW0lAMVmZhmAh39NSE5EAQYAyABEgK0gfD_BwE) module) 
 - Lots of Jumper Cables!! 
-- Access to 3D printer, either through a Maker Hub or personally sourced, to print puzzle board pieces 
+- Access to 3D printer, either through a Maker Hub or personally sourced, to print assembly/interface pieces 
+
+#### Other Hardware:
+- Access to a [UR3e](https://www.universal-robots.com/products/ur3e/) robotic arm (or use Polyscope/UR-OnRobot simulated hardware for control)
+- VR headset and controllers (tested only on Meta Quest 2)
 
 ### Software (Links to below sections for installation)
-This was built on and designed for ROS2 Humble and Unity 6.3, though it should work on other Ubuntu and Unity variants, within reason. 
-- [Unity 6.3](#unity-63), install Unity Hub and then Editor 
-- [UR ROS2 Driver](#ur-ros2-drivermoveit-packages), includes MoveIt and UR controller packages as well 
+This was built on and designed for ROS2 Humble and Unity 6.3, so, those versions will be your best chance at smoothly running this system. 
+- [Unity 6.3](#unity-63), install Unity Hub and then Editor
+- [ROS2 Humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html), if you do not already have it
+- [UR ROS2 Driver](#ur-ros2-drivermoveit-packages), includes MoveIt and UR controller packages as well (latest version)
 - [UR-OnRobot Repository](#ur_onrobot-repository) (which includes other dependencies included in its installation) 
 - [ROS-TCP-Connector](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch), should be included in the Unity project packages manifest 
 - [ROS-TCP-Endpoint for ros2](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch) ('main-ros2' branch) 
@@ -43,8 +49,11 @@ This was built on and designed for ROS2 Humble and Unity 6.3, though it should w
 ## Installation
 ### Hardware 
 The hardware installation for this subsystem is the assembly of the physical puzzle board that the robot will be interfacing with.
+
+You will also need to setup the UR3e robotic arm with [External URCaps](https://github.com/UniversalRobots/Universal_Robots_ExternalControl_URCap) and VR headset enabled for [Developer Mode](https://developers.meta.com/horizon/documentation/native/android/mobile-device-setup/#enable-developer-mode).
 #### Puzzle Board Design:
-You can 3D print the relevant pieces of the puzzle board to interface with the real robot (The STLs will be included in this repo)
+You can 3D print the relevant pieces of the puzzle board to interface with the real robot (The STLs will be included in this repo).
+
 Assembly of the puzzle board involves:
 - Sourcing the [above](#hardware) hardware components (including the button matrix, led matrix, RGB LED, 14-segment display, joystick and RFID reader) 
 - Printing the Aruco Marker blocks that serve as the "eggs", as well as their "nests" 
