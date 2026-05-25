@@ -83,7 +83,7 @@ Fake static transforms stand in for the physical robot driver, making this test 
 Build and source after setup:
  
 ```bash
-cd ~/ros2_ws
+cd ~/41069_ws
 colcon build --packages-select perception_mapping --symlink-install
 source ~/ros2_ws/install/setup.bash
 ```
@@ -95,7 +95,7 @@ source ~/ros2_ws/install/setup.bash
 ### Pre-launch: Build and Source
  
 ```bash
-cd ~/ros2_ws
+cd ~/41069_ws
 colcon build --packages-select perception_mapping --symlink-install
 source ~/ros2_ws/install/setup.bash
 ```
@@ -105,7 +105,7 @@ source ~/ros2_ws/install/setup.bash
 ### Launch the Robot Simulation
  
 ```bash
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur3e launch_rviz:=true
 ```
@@ -121,7 +121,7 @@ Open the following five terminals and keep them all running:
 ### Terminal 1 — Calibration Publisher
  
 ```bash
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 run perception_mapping calibration_publisher
 ```
@@ -143,7 +143,7 @@ Then goes silent — leave it running.
 ### Terminal 2 — ArUco Detector
  
 ```bash
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 run perception_mapping aruco_detector_node
 ```
@@ -221,7 +221,7 @@ Leave it running.
 ### Terminal 5 — Puzzle Wall Pose Publisher
  
 ```bash
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 run perception_mapping puzzle_wall_pose_publisher
 ```
@@ -388,7 +388,7 @@ Select `/perception/image_debug` from the dropdown.
 ### Start the ROS-TCP-Connector Endpoint (for Unity)
  
 ```bash
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
  
 ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=127.0.0.1
 ```
