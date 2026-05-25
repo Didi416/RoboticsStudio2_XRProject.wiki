@@ -74,10 +74,10 @@ Fake static transforms stand in for the physical robot driver, making this test 
 | Package | Purpose | Install |
 |---|---|---|
 | `ur_moveit_config` | UR3e simulation environment | `sudo apt install ros-humble-ur-moveit-config` |
-| `perception_mapping` | Custom perception nodes | Project repo — already in `~/ros2_ws/src` |
+| `perception_mapping` | Custom perception nodes | Project repo — already in `~/41069_ws/src` |
 | `tf2_ros` | Static TF publishers and TF inspection tools | Ships with ROS 2 Humble |
 | `tf2_tools` | `view_frames` PDF generator | `sudo apt install ros-humble-tf2-tools` |
-| `ros_tcp_endpoint` | ROS-Unity TCP bridge | `git clone https://github.com/Unity-Technologies/ROS-TCP-Connector` into `~/ros2_ws/src` |
+| `ros_tcp_endpoint` | ROS-Unity TCP bridge | `git clone https://github.com/Unity-Technologies/ROS-TCP-Connector` into `~/41069_ws/src` |
 | `rqt_image_view` | Debug image viewer | `sudo apt install ros-humble-rqt-image-view` |
  
 Build and source after setup:
@@ -85,7 +85,7 @@ Build and source after setup:
 ```bash
 cd ~/41069_ws
 colcon build --packages-select perception_mapping --symlink-install
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
 ```
  
 ---
@@ -97,7 +97,7 @@ source ~/ros2_ws/install/setup.bash
 ```bash
 cd ~/41069_ws
 colcon build --packages-select perception_mapping --symlink-install
-source ~/ros2_ws/install/setup.bash
+source ~/41069_ws/install/setup.bash
 ```
  
 **What `--packages-select` does:** Builds only the `perception_mapping` package rather than the entire workspace, saving time. `--symlink-install` means Python scripts are symlinked rather than copied, so edits take effect without a rebuild.
