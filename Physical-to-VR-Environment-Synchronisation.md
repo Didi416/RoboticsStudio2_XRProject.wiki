@@ -38,7 +38,7 @@ Fake static transforms stand in for the physical robot driver, making this test 
 | `/perception/detection_status` | Topic (published) | JSON string with detected IDs, required IDs, filter status, and state |
 | `/perception/image_debug` | Topic (published) | Annotated camera feed with marker overlays |
  
-**Required ArUco marker IDs:** `[0, 1, 2, 3]`
+**Required ArUco marker IDs:** `[5, 6, 7, 8]`
  
 ---
  
