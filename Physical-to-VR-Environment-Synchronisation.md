@@ -143,8 +143,8 @@ Then goes silent — leave it running.
 ### Terminal 2 — Launch RealSense Camera
 ```bash
 ros2 launch realsense2_camera rs_launch.py \
-  depth_module.profile:=640x480x30 \
-  rgb_camera.profile:=640x480x30 \
+  depth_module.profile:=1280x720x30 \
+  rgb_camera.profile:=1280x720x30 \
   align_depth.enable:=true
 ```
  
