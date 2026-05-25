@@ -139,8 +139,16 @@ ros2 run perception_mapping calibration_publisher
 Then goes silent — leave it running.
  
 ---
+
+### Terminal 2 — Launch RealSense Camera
+```bash
+ros2 launch realsense2_camera rs_launch.py \
+  depth_module.profile:=640x480x30 \
+  rgb_camera.profile:=640x480x30 \
+  align_depth.enable:=true
+```
  
-### Terminal 2 — ArUco Detector
+### Terminal 3 — ArUco Detector
  
 ```bash
 source ~/41069_ws/install/setup.bash
@@ -161,7 +169,7 @@ Then goes silent — leave it running. The node is actively detecting on every f
  
 ---
  
-### Terminal 3 — Fake Static Transform: `world → base_link`
+### Terminal 4 — Fake Static Transform: `world → base_link`
  
 ```bash
 ros2 run tf2_ros static_transform_publisher \
@@ -191,7 +199,7 @@ Leave it running.
  
 ---
  
-### Terminal 4 — Fake Static Transform: `base_link → tool0`
+### Terminal 5 — Fake Static Transform: `base_link → tool0`
  
 ```bash
 ros2 run tf2_ros static_transform_publisher \
@@ -218,7 +226,7 @@ Leave it running.
  
 ---
  
-### Terminal 5 — Puzzle Wall Pose Publisher
+### Terminal 6 — Puzzle Wall Pose Publisher
  
 ```bash
 source ~/41069_ws/install/setup.bash
