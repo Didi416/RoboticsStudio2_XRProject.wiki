@@ -199,8 +199,8 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
  
 | Step | What | Owned By |
 |---|---|---|
-| 1 | ROS TCP Endpoint | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface) |
-| 2 | Arduino puzzle board ROS node | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface) |
+| 1 | ROS TCP Endpoint | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
+| 2 | Arduino puzzle board ROS node | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
 | 3 | Robot task node (`puzzle_task.py`) | [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) |
 | 4 | Quest headset connected via Link | Subsystem 3 (this page) |
 | 5 | Press Play in Unity | Subsystem 3 (this page) |
@@ -285,7 +285,7 @@ This project requires **Unity 6.3 LTS (6000.3.10f1)** with **OpenXR Plugin 1.14.
 ### ROS Connection Issues
  
 > [!NOTE]
-> ROS node setup, Arduino wiring and topic publishing are owned by Subsystem 4. See [Subsystem 4 troubleshooting](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface) for those issues. Items below cover Unity-side connection only.
+> ROS node setup, Arduino wiring and topic publishing are owned by Subsystem 4. See [Subsystem 4 troubleshooting](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)#troubleshooting--faqs) for those issues. Items below cover Unity-side connection only.
  
 **Q: Console does not show "ROSPuzzleBridge: All topics subscribed"**
 - Verify ROS IP in **ROSConnectionPrefab** matches Subsystem 4's machine IP
