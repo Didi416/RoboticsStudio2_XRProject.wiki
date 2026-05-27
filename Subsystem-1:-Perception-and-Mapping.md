@@ -226,6 +226,8 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 [Egg Puzzle Solved - Verification](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Egg-Puzzle-Solved-Verification)
 
+[VR Physical Synchronisation](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/VR-Physical-Synchronisation)
+
 ***
 ## 5. Subsystem Specifics 
 ### 5.1. Key Nodes / Topics / Files / TF Frames
