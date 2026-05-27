@@ -50,7 +50,7 @@ Minimum CPU/RAM for running ROS 2 + MoveIt + camera driver + detector simultaneo
 ### 2.3. Software
 * OS: Ubuntu 22.04 LTS
 * ROS 2: Humble
-* Python 3 (for detector nodes and monitor_poses.py)
+* Python 3 (3.10.12)
 * OpenCV with ArUco contrib module — pip3 install opencv-contrib-python
 
 
