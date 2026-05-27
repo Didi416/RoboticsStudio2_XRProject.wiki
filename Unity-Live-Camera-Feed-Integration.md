@@ -211,6 +211,6 @@ Right click to 'Open Link in New Tab'
 **Video - Key Details:**
 
 
-<img width="1920" height="1200" alt="Screenshot from 2026-05-26 10-46-20" src="https://github.com/user-attachments/assets/6a83575a-2164-488b-b4f7-69d6728634d8" />
+<img width="1000" height="750" alt="Screenshot from 2026-05-26 10-46-20" src="https://github.com/user-attachments/assets/6a83575a-2164-488b-b4f7-69d6728634d8" />
 
 
