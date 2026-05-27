@@ -44,7 +44,7 @@ Subsystem 3 acts as the **execution hub**, sitting between perception, planning 
 |---|---|---|
 | [Subsystem 1 — Perception and Mapping](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping) | ArUco marker detection, real-world puzzle state verification | Receives verified puzzle completion states to confirm real-world solve in VR |
 | [Subsystem 2 — Motion and Planning](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) | MoveIt2, joint configs, hover/face positions, `puzzle_task.py` | VR GUI publishes robot position requests via `/robot_gui/command` |
-| [Subsystem 4 — VR–ROS Interface](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface) | Arduino wiring, serial protocol, ROS bridge node, all puzzle board topics | Unity subscribes to puzzle board topics to mirror real-world state into VR |
+| [Subsystem 4 — VR–ROS Interface](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) | Arduino wiring, serial protocol, ROS bridge node, all puzzle board topics | Unity subscribes to puzzle board topics to mirror real-world state into VR |
  
 > [!NOTE]
 > Arduino wiring, ROS node setup and robot motion planning are documented in their respective subsystem wikis above — not here.
@@ -101,7 +101,7 @@ Physical puzzle solved on Arduino board
 ### Hardware
  
 > [!NOTE]
-> The only hardware Subsystem 3 requires directly is the Meta Quest headset. Arduino, robot arm and puzzle board hardware are documented in [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface).
+> The only hardware Subsystem 3 requires directly is the Meta Quest headset. Arduino, robot arm and puzzle board hardware are documented in [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)).
  
 - **Meta Quest headset** (Quest 2 / Quest 3) connected via **PC Link** (USB-C or Air Link)
 - Development machine running **Linux (Ubuntu 22.04)**
@@ -119,7 +119,7 @@ Physical puzzle solved on Arduino board
 - **TextMeshPro** — included with Unity, imported via Package Manager
 - **Meta Quest Link** [app](https://www.meta.com/en-gb/help/quest/1517439565442928/) — for PC Link connection on Linux
 - **Android Build Support** module — installed via Unity Hub
-- **ROS TCP Connector** — via Git URL (see Installation)
+- **ROS TCP Connector** — [(see Installation)](http://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch)
 ---
  
 ## 3. Installation
@@ -305,4 +305,4 @@ This project requires **Unity 6.3 LTS (6000.3.10f1)** with **OpenXR Plugin 1.14.
 - If topic publishes but robot does not move → see [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning)
 ---
 
-> **Need more help?** Check the [Subsystem Specifics page](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Rooms-Overview) for detailed component breakdowns, or open an issue on the [GitHub repository](https://github.com/Didi416/RoboticsStudio2_XRProject/issues).
+> **Need more help?** Check the [Subsystem Specifics page](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Rooms-Overview) for detailed component breakdowns.
