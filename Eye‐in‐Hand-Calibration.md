@@ -73,10 +73,17 @@ The calibration uses a **ChArUco board** as a reference target and the `easy_han
 After cloning any new packages:
  
 ```bash
-cd ~/ros2_ws
+cd ~/41069_ws
 colcon build --symlink-install
 source install/setup.bash
 ```
+---
+## Physical Setup Checklist 
+Ensure you have thoroughly followed the Hardware instructions (Sections 3.1.1 - 3.1.3) on the Subsystem 1 Perception and Mapping homepage. Key important points to note: 
+* D435i mounted rigidly on the UR3e end-effector, USB cable routed so it doesn't snag during movement 
+* ChArUco board (7×5, 40mm squares, 30mm markers, DICT_4X4_50) taped/clamped flat and rigid on the table in the middle of the robot's reachable workspace 
+* Robot powered on, brakes released, teach pendant in Remote Control mode with the External Control URCap program running (play button pressed) 
+* Your laptop on the same network as the robot
  
 ---
  
@@ -108,7 +115,7 @@ Robot connected to reverse interface. Ready to receive control commands.
 ### Terminal 2 — MoveIt
  
 ```bash
-source /opt/ros/humble/setup.bash && source ~/ros2_ws/install/setup.bash
+source /opt/ros/humble/setup.bash && source ~/41069_ws/install/setup.bash
  
 ros2 launch ur_moveit_config ur_moveit.launch.py \
   ur_type:=ur3e \
@@ -151,7 +158,7 @@ Expected: `average rate: 30.0`. If the topic is silent, the camera may not be de
 ### Terminal 4 — ChArUco Debug Viewer
  
 ```bash
-source /opt/ros/humble/setup.bash && source ~/ros2_ws/install/setup.bash
+source /opt/ros/humble/setup.bash && source ~/41069_ws/install/setup.bash
  
 ros2 run perception_mapping charuco_debug_viewer \
   --ros-args \
@@ -211,7 +218,7 @@ Both commands must print transform values. Press `Ctrl+C` to stop each. If eithe
 First, confirm the calibration type is set to `eye_in_hand`:
  
 ```bash
-cat ~/ros2_ws/src/perception_mapping/launch/calibrate.launch.py | grep calibration_type
+cat ~/41069_ws/src/perception_mapping/launch/calibrate.launch.py | grep calibration_type
 ```
  
 Must return `'eye_in_hand'`. If it shows `'eye_on_base'`, edit the file to correct it before proceeding.
@@ -219,7 +226,7 @@ Must return `'eye_in_hand'`. If it shows `'eye_on_base'`, edit the file to corre
 Then launch:
  
 ```bash
-source /opt/ros/humble/setup.bash && source ~/ros2_ws/install/setup.bash
+source /opt/ros/humble/setup.bash && source ~/41069_ws/install/setup.bash
  
 ros2 launch perception_mapping calibrate.launch.py freehand:=true
 ```
@@ -243,7 +250,7 @@ ros2 launch perception_mapping calibrate.launch.py freehand:=true
 After 15–20 samples, click **Save**. The calibration file is written to:
  
 ```
-~/.ros/easy_handeye/ur3e_eih_calib.calib
+~/.ros2/easy_handeye/ur3e_eih_calib.calib
 ```
  
 ---
@@ -251,7 +258,7 @@ After 15–20 samples, click **Save**. The calibration file is written to:
 ### Terminal 7 — Publish the Calibration Result
  
 ```bash
-source /opt/ros/humble/setup.bash && source ~/ros2_ws/install/setup.bash
+source /opt/ros/humble/setup.bash && source ~/41069_ws/install/setup.bash
  
 ros2 launch perception_mapping publish_calibration.launch.py
 ```
