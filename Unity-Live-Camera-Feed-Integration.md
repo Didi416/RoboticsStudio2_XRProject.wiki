@@ -3,10 +3,12 @@
 ---
 ## Overview 
 This system integrates a live camera feed into the Unity XR project using two interchangeable input modes:
+
 **1. Webcam Mode**
    * Uses Unity’s built-in WebCamTexture
    * Direct access to the laptop webcam
    * No ROS2 required
+
 **2. RealSense Mode**
    * Streams frames from a ROS2 camera topic
 
@@ -208,11 +210,10 @@ When switching to **RealSense** (ROS Running):
 ## Watch the Demo!
 Right click to 'Open Link in New Tab'
 
-[Embed YT link]
+**Video:**
+[![Watch the demo](https://img.youtube.com/vi/azAxFPaeolQ/0.jpg)](https://www.youtube.com/watch?v=azAxFPaeolQ)
 
-**Video - Key Details:**
-
-
+**Image:**
 <img width="1000" height="750" alt="Screenshot from 2026-05-26 10-46-20" src="https://github.com/user-attachments/assets/6a83575a-2164-488b-b4f7-69d6728634d8" />
 
 
