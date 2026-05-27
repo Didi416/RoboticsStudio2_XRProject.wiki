@@ -403,3 +403,5 @@ As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Conne
   - Recheck that you [updated the correct ROS IP Address in Unity](#link-to-hostname) before loading the program to the VR headset
   - Check that the Input Mode is the correct one for the platform you're using.
 - This was designed on ROS2 Humble and Unity 6.3, hence if you are not using these systems, there may be compatibility errors (more info to come)
+- If rendering issues, try deleting the Library folder in the project, Unity will regenerate it upon compiling.
+- If you can't get a connection between the VR headset and ROS Machine, check that both devices are on the same subnet (i.e. both need to be on 172.19..., not one of 172.19... and the other on 172.20..., which often occurs when one is connected to a different WiFi)
