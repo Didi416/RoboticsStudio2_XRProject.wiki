@@ -63,6 +63,9 @@ Note: If you are already running the Subsystem 4 code, the packages needed here,
 >[!TIP]
 >You can install a software called [Terminator](https://innovativeinnovation.github.io/ubuntu-setup/terminals/terminator.html) that allows you to easily open and split the terminal into sections to make it easier to visualise the nodes in one place
 
+
+---
+
 ## Inputs and Outputs
 The system operates by converting raw human intent or static coordinates into complex, collision-aware motor actuations.
 
@@ -92,6 +95,8 @@ The system operates by converting raw human intent or static coordinates into co
 >
 >b) `source ~/ros2_ws/install/setup.bash`
 
+---
+
 ## Running the Path planning using Inverse Kinematics.
 
 1) In the first terminal, inside the ros2 workspace: Launch the moveit protocol for the robot.
@@ -106,6 +111,18 @@ The system operates by converting raw human intent or static coordinates into co
    floor of the puzzle board as well as the UR3e's trolley should also be visualised here.
 
        `python3 puzzle_task.py`
+
+>[!NOTE]
+>5. If running with the Unity system: Replace the 'server.py' file inside your ROS_TCP installation folder with the one inside the inverse kinematics folder.
+> 
+>6. Then, open a forth terminal and run:
+>
+>       `ros2 run ros_tcp_endpoint default_server_endpoint   --ros-args -p ROS_IP:=<your ROS-TCP-IP>`
+>
+> _For our purposes, the IP is 127.0.0.1_
+>
+>
+
 
 ### Expected outcome.
 
