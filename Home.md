@@ -12,6 +12,15 @@ A VR escape room experience powered by a **UR3e collaborative robot arm**, built
 </p>
 
 ---
+
+<p align="center">
+<img width="400" height="280" alt="ezgif-4462f011c39bb6e9" src="https://github.com/user-attachments/assets/9c3997f8-fc3f-4602-af5c-7635af25bf5f" />
+<img width="400" height="280" alt="teleop gif" src="https://github.com/user-attachments/assets/0def9149-4cf2-46db-84f7-b5977ab30ce0" />
+
+
+</p>
+
+---
  
 ## Project Context
 
