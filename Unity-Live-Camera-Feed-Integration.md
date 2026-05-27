@@ -30,13 +30,15 @@ The purpose of this integration is to:
 --- 
 
 ## System Flow
-1. RealSense D453i Camera
-2. ROS2 Camera Topic (publishes: /camera/color/image_raw)
-3. QoS Relay Node (republishes: /camera/color/image_raw_unity)
-4. ROS TCP Endpoint (TCP Server on Port 10000)
-5. Unity ROS Connector
-6. Unity Camera Manager (CameraFeedManager.cs: Runtime Camera Source Switching)
-7. XR Headset / Unity Display
+* **Intel RealSense D435 Camera**
+    * ▼ `realsense2_camera` (ROS2 Node)
+        * *Publishes:* `/camera/color/image_raw`
+        * ▼ `camera_relay.py` (QoS Translation Relay)
+            * *Republishes:* `/camera/color/image_raw_unity`
+            * ▼ `ROS-TCP-Endpoint` (TCP Server on Port 10000)
+                * ▼ `Unity ROS-TCP-Connector`
+                    * ▼ `CameraFeedManager.cs` (Runtime Camera Source Switching)
+                        * ▼ **XR Headset / Unity Display**
 
 ---
 ## Important Scripts and Files 
