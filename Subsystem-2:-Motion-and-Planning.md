@@ -108,11 +108,21 @@ The system operates by converting raw human intent or static coordinates into co
        `python3 puzzle_task.py`
 
 ### Expected outcome.
+
+#### Running it on its own:
+
 You should now be able to see a window with a simulation environment of the UR3e robot, the Green objects represent the puzzle wall and table set up that we plan to use.
 
 Within the last terminal window, you should be able to pick 1 of a few points to navigate to.
 
+<img width="1200" height="700" alt="puzzle task ss" src="https://github.com/user-attachments/assets/0f56e2c7-1224-44d3-814c-242ddf8b262f" />
 
+#### If running alongside the Unity subsystem:
+
+If used alongside [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) and [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) expect to be able to click on the puzzleboard GUI to get the UR3e to go to the desired point!
+
+
+<img width="720" height="500" alt="ezgif-77479c15d33fac6b" src="https://github.com/user-attachments/assets/55a54e60-bc67-469d-bc8a-991ed63e650f" />
 
 
 
