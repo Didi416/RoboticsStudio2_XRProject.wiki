@@ -15,8 +15,8 @@
 - [5.5 Puzzle Board Systems](#55-puzzle-board-systems)
 - [5.6 Robot Control GUI](#56-robot-control-gui)
 - [5.7 Frog Guide System](#57-frog-guide-system)
-- [5.8 End Game — RFID Card Reader](#58-end-game--rfid-card-reader)
-- [5.9 Robot Pick and Place](#59-robot-pick-and-place)
+- [5.8 Robot Pick and Place](#58-robot-pick-and-place)
+- [5.9 End Game — RFID Card Reader](#59-end-game--rfid-card-reader)
 - [Inspector Checklist](#inspector-checklist)
 ---
  
@@ -375,7 +375,65 @@ A character-driven hint system. Plays an intro sequence on game start. Player ca
  
 ---
  
-### 5.8 End Game — RFID Card Reader
+### 5.8 Robot Pick and Place
+ 
+**Purpose:** Robot arm picks up objects using tagged gripper finger colliders and interacts with puzzle elements smoothly.
+ 
+> [!NOTE]
+> Robot joint configurations, motion planning and `puzzle_task.py` are owned by [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning). This section covers Unity-side gripping physics only.
+ 
+**How gripping works:**
+```
+Robot gripper approaches object
+→ Only GripperTip-tagged finger collider touches object
+→ RobotGrippable.TryGrip() fires (after 1s startup delay)
+→ Object smoothly snaps to and follows gripper
+→ Robot gripper moves away → object releases
+→ Cube → falls toward CubeSnapZone → smooth 0.3s snap to slot
+→ Card → floats near RFID → triggers on contact
+→ Attachment → stays near board → triggers buttons/joystick
+```
+ 
+**Gripper finger setup:**
+ 
+```
+finger_left / finger_right
+├── Tag: GripperTip  ← finger tips only, not the whole arm
+├── Box Collider — Is Trigger: ON
+└── Size: small — just the finger tip
+```
+ 
+> [!WARNING]
+> Only tag the **finger tip objects** as GripperTip. Tagging the whole arm causes objects to snap when any part gets close.
+ 
+**Physics settings by object type:**
+ 
+| Object | Use Gravity | Collider Is Trigger | Keyboard Test Key |
+|---|---|---|---|
+| Joystick Attachment | OFF | ON | A |
+| Button Attachment | OFF | ON | B|
+| Card | OFF | ON | C |
+| Cubes (all 4) | ON | OFF | E |
+
+ 
+**RobotGrippable Inspector for all grippable objects:**
+ 
+| Field | Value |
+|---|---|
+| Gripper Tag | GripperTip |
+| Require Gripper Tag | ON |
+| Snap To Gripper Center | ON |
+| Snap Speed | 15 |
+| Enable Keyboard Test | ON |
+| Rigidbody Interpolation | Interpolate |
+| Collision Detection | Continuous |
+ 
+> [!TIP]
+> If objects still move on game start despite the 1s delay, increase the delay in `RobotGrippable.cs` from `Invoke("EnableGrip", 1f)` to `2f`.
+ 
+---
+
+### 5.9 End Game — RFID Card Reader
  
 **Purpose:** Final verification step. Robot picks up the RFID card and taps it on the blue RFID reader. All three puzzles must be solved for victory.
  
@@ -419,62 +477,6 @@ Card
  
 ---
  
-### 5.9 Robot Pick and Place
- 
-**Purpose:** Robot arm picks up objects using tagged gripper finger colliders and interacts with puzzle elements smoothly.
- 
-> [!NOTE]
-> Robot joint configurations, motion planning and `puzzle_task.py` are owned by [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning). This section covers Unity-side gripping physics only.
- 
-**How gripping works:**
-```
-Robot gripper approaches object
-→ Only GripperTip-tagged finger collider touches object
-→ RobotGrippable.TryGrip() fires (after 1s startup delay)
-→ Object smoothly snaps to and follows gripper
-→ Robot gripper moves away → object releases
-→ Cube → falls toward CubeSnapZone → smooth 0.3s snap to slot
-→ Card → floats near RFID → triggers on contact
-→ Attachment → stays near board → triggers buttons/joystick
-```
- 
-**Gripper finger setup:**
- 
-```
-finger_left / finger_right
-├── Tag: GripperTip  ← finger tips only, not the whole arm
-├── Box Collider — Is Trigger: ON
-└── Size: small — just the finger tip
-```
- 
-> [!WARNING]
-> Only tag the **finger tip objects** as GripperTip. Tagging the whole arm causes objects to snap when any part gets close.
- 
-**Physics settings by object type:**
- 
-| Object | Use Gravity | Collider Is Trigger | Keyboard Test Key |
-|---|---|---|---|
-| Cubes (all 4) | ON | OFF | G |
-| Card | OFF | ON | C |
-| Joystick Attachment | OFF | ON | F |
-| Button Attachment | OFF | ON | H |
- 
-**RobotGrippable Inspector for all grippable objects:**
- 
-| Field | Value |
-|---|---|
-| Gripper Tag | GripperTip |
-| Require Gripper Tag | ON |
-| Snap To Gripper Center | ON |
-| Snap Speed | 15 |
-| Enable Keyboard Test | ON |
-| Rigidbody Interpolation | Interpolate |
-| Collision Detection | Continuous |
- 
-> [!TIP]
-> If objects still move on game start despite the 1s delay, increase the delay in `RobotGrippable.cs` from `Invoke("EnableGrip", 1f)` to `2f`.
- 
----
  
 ## Inspector Checklist
  
