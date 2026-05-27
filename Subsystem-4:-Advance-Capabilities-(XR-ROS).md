@@ -245,11 +245,12 @@ And then go to http://192.168.56.101:6080/vnc.html to view the simulated UR robo
 
 For the full XR launch stack from VR headset/Unity, to the UR3e (Simulated/Real), run the following commands which will launch the UR ROS Driver, MoveIt Servo, and the ROS-TCP-Endpoint as well as activate the correct controllers and start the servoing node.
 
+- **[With Gripper](#launch-commands-for-xr-teleoperation-default-with-gripper)**
+- **[Without Gripper](#launch-commands-for-xr-teleoperation-no-gripper-uses-real-robot-and-polyscope)**
+
 ### Launch commands for XR Teleoperation (Default, with gripper)
 
 This mode uses the `ur_onrobot` packages with the gripper attached in configuration. 
-
-<details><summary>View instructions for gripper</summary>
 
 Run the `start_robot.launch.py` file to start the connection to the robot 
 
@@ -311,13 +312,9 @@ As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Conne
 <p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
   <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
 
-</details>
-
 ### Launch commands for XR Teleoperation (No Gripper, uses real robot and Polyscope)
 
 This mode is for use with the real robot and polyscope, but without gripper control.
-
-<details><summary>View instructions for no gripper</summary>
 
 > [!NOTE] 
 > If using the Polyscope URSim, launch the helper script: 
@@ -393,8 +390,6 @@ As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Conne
 
 <p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
   <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
-
-</details>
 
 
 ## Troubleshooting & FAQs
