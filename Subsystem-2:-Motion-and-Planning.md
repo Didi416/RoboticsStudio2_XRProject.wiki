@@ -114,8 +114,11 @@ The system operates by converting raw human intent or static coordinates into co
 You should now be able to see a window with a simulation environment of the UR3e robot, the Green objects represent the puzzle wall and table set up that we plan to use.
 
 Within the last terminal window, you should be able to pick 1 of a few points to navigate to.
-
+<p align="center">
 <img width="720" height="500" alt="puzzle task ss" src="https://github.com/user-attachments/assets/0f56e2c7-1224-44d3-814c-242ddf8b262f" />
+</p>
+
+---
 
 #### If running alongside the Unity subsystem:
 
@@ -124,10 +127,11 @@ If used alongside [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRPro
 >[!TIP]
 > Please read the instructions from [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) and [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) to learn how to move about in the virtual world first!
 
-
+<p align="center">
 <img width="720" height="500" alt="ezgif-77479c15d33fac6b" src="https://github.com/user-attachments/assets/55a54e60-bc67-469d-bc8a-991ed63e650f" />
+</p>
 
-
+---
 
 
 ## Running servoing: user control of the UR3e and Onrobot RG2 gripper!
@@ -154,9 +158,11 @@ Wait for the servo node to activate before trying inputs, or it will keep tellin
 ### Expected Outcome.
 Within the third terminal, you should be able to control the robot using the keyboard, the SPACE key will allow you to switch between moving the robot in Rviz and or using the Inverse Kinenmatics code and the keyboard. 
 
-
+<p align="center">
 <img width="1280" height="720" alt="servo" src="https://github.com/user-attachments/assets/ce5c3598-3186-41a6-b354-c30908264da3" />
+</p>
 
+---
 
 ## Known Limitations:
 - There is the possibility with the servoing code that you get close to a singularity, it will lock out on you, hence the need for the recovery script.
