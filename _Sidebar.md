@@ -7,6 +7,7 @@
 - [Eye-in-Hand Calibration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Eye%E2%80%90in%E2%80%90Hand-Calibration)
 - [Physical to VR Environment Synchronisation](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Physical-to-VR-Environment-Synchronisation)
 - [Filtered Pose - Moving Average](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Filtered-Pose-%E2%80%90-Moving-Average)
+- [Live Camera - Unity Integration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Unity-Live-Camera-Feed-Integration)
 
 </details>
 <details>
