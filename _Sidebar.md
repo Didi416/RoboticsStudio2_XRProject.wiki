@@ -8,6 +8,7 @@
 - [Physical to VR Environment Synchronisation](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Physical-to-VR-Environment-Synchronisation)
 - [Filtered Pose - Moving Average](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Filtered-Pose-%E2%80%90-Moving-Average)
 - [Live Camera - Unity Integration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Unity-Live-Camera-Feed-Integration)
+- [Egg Puzzle Solved - Verification](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Egg-Puzzle-Solved-Verification)
 
 </details>
 <details>
