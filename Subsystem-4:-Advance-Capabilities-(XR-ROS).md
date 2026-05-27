@@ -37,14 +37,14 @@ This subsystem sits at the integration of [Subsystem 2 (Motion and Planning)](ht
 
 ### Software (Links to below sections for installation)
 This was built on and designed for ROS2 Humble and Unity 6.3, so, those versions will be your best chance at smoothly running this system. 
-- [Unity 6.3](#unity-63), install Unity Hub and then the 6.3 Editor
+- [Unity 6.3](#unity-63), install Unity Hub and then Editor
 - [ROS2 Humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html), if you do not already have it
-- [UR ROS2 Driver, 'Humble' edition](#ur-ros2-drivermoveit-packages), includes MoveIt and UR controller packages as well (latest version)
+- [UR ROS2 Driver](#ur-ros2-drivermoveit-packages), includes MoveIt and UR controller packages as well (latest version)
 - [UR-OnRobot Repository](#ur_onrobot-repository) (which includes other dependencies included in its installation) 
-- [ROS-TCP-Connector](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch), should be included in the Unity project packages manifest already, so no requirement to install it yourself
-- [ROS-TCP-Endpoint for ros2](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch) ('main-ros2' branch, on latest version 0.7.0) 
+- [ROS-TCP-Connector](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch), should be included in the Unity project packages manifest 
+- [ROS-TCP-Endpoint for ros2](#ROS-TCP-Connectorros-tcp-endpoint-for-ros2-main-ros2-branch) ('main-ros2' branch) 
 - [PlatformIO](#platformio-for-vscode-arduino-programming) for VSCode Arduino programming 
-- Optional: [Polyscope URSim](#polyscope-ursim-docker) for simulated UR3e robot 
+- Optional: [Polyscope URSim](#polyscope-ursim-docker) for simulated UR robot 
 
 ## Installation
 ### Hardware 
