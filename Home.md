@@ -8,6 +8,7 @@ A VR escape room experience powered by a **UR3e collaborative robot arm**, built
 <img width="250" height="300" alt="IMG_1134" src="https://github.com/user-attachments/assets/90fe3eb6-5fc8-4f72-868d-db967b8797d2" />
 <img width="250" height="300" alt="IMG_1135" src="https://github.com/user-attachments/assets/c5651cc9-69eb-4b95-9384-bd43062cda1f" />
 <img width="250" height="300" alt="Screenshot 2026-05-28 at 12 16 28 am" src="https://github.com/user-attachments/assets/10997d37-e53f-44e9-977f-be8aebc2b86e" />
+<img width="700" height="400" alt="Screenshot 2026-05-28 at 12 13 53 am" src="https://github.com/user-attachments/assets/d32eee45-ec41-43bd-bb57-3d8d7ce53544" />
 </p>
 
 ---
