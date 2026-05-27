@@ -3,7 +3,7 @@
 > This page covers every interactive system in the VR escape room. For installation and setup see the [main wiki page](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki).
  
 > [!NOTE]
-> Scope: Unity-side scripts and Inspector setup only. Arduino wiring → [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface). Robot motion planning → [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning). Perception/ArUco → [Subsystem 1](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping).
+> Scope: Unity-side scripts and Inspector setup only. Arduino wiring → [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly). Robot motion planning → [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning). Perception/ArUco → [Subsystem 1](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping).
  
 ---
  
@@ -73,7 +73,7 @@
 - On game restart, a new random count is rolled for replayability
 - The four croak counts form the code to input into the button matrix
 > [!NOTE]
-> Real button presses arrive from the physical Arduino keypad via [Subsystem 4's](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface) `/puzzle_board/buttons` topic. The generated code is synced via `/puzzle/generation`. Arduino validation result arrives via `/puzzle_board/display`.
+> Real button presses arrive from the physical Arduino keypad via [Subsystem 4's](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly) `/puzzle_board/buttons` topic. The generated code is synced via `/puzzle/generation`. Arduino validation result arrives via `/puzzle_board/display`.
  
 **Key components / scripts:**
  
@@ -130,7 +130,7 @@
 - Player uses robot joystick to move the LED cursor and trace the same path
 - Cursor validates at endpoint — correct = pixel tick ✓, wrong = pixel cross ✗
 > [!NOTE]
-> Real joystick data arrives from the physical Arduino via [Subsystem 4's](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface) `/puzzle_board/joystick` topic. The maze end point is synced via `/puzzle/generation`. Real LED states mirror via `/puzzle_board/leds`.
+> Real joystick data arrives from the physical Arduino via [Subsystem 4's](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly) `/puzzle_board/joystick` topic. The maze end point is synced via `/puzzle/generation`. Real LED states mirror via `/puzzle_board/leds`.
  
 **Key components / scripts:**
  
@@ -281,7 +281,7 @@ Central coordinator tracking all three puzzle states.
 The single Unity script receiving all incoming ROS data from Subsystem 4 and routing it to the correct puzzle system.
  
 > [!NOTE]
-> This script consumes topics published by [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-VR%E2%80%90ROS-Interface). It does not own or publish those topics.
+> This script consumes topics published by [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)). It does not own or publish those topics.
  
 **Inspector Setup — ROSPuzzleBridge:**
  
@@ -522,5 +522,5 @@ Main Room
  
 ---
  
-> **Need help?** Open an issue on the [GitHub repository](https://github.com/Didi416/RoboticsStudio2_XRProject/issues) or refer to the [main wiki page](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki) for installation and startup instructions.
+> **Need help?** Refer to the [main wiki page](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki) for installation and startup instructions.
  
