@@ -222,7 +222,7 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 [Filtered Pose - Moving Average](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Filtered-Pose-%E2%80%90-Moving-Average)
 
-[Live Camera Feed Integration] (https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Unity-Live-Camera-Feed-Integration)
+[Live Camera Feed Integration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Unity-Live-Camera-Feed-Integration)
 
 ***
 ## 5. Subsystem Specifics 
