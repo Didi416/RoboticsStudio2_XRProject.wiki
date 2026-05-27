@@ -8,7 +8,7 @@ This procedure runs the multi-marker ArUco detection pipeline in the `perception
  
 Two camera configurations are supported:
 - **Webcam** (USB) — via a bridge node that makes it look like a RealSense
-- **Intel RealSense D435i** — native driver, with optional aligned depth
+- **Intel RealSense D435i** — native driver with optional aligned depth
  
 ---
  
@@ -16,7 +16,7 @@ Two camera configurations are supported:
  
 | Component | Type | Description |
 |---|---|---|
-| `webcam_realsense_bridge` | Node (`perception_mapping`) | Captures webcam frames and republishes them on RealSense-compatible topics |
+| `webcam_realsense_bridge` | Node (`perception_mapping`) | Captures webcam frames and republishes them |
 | `multi_aruco_detector` | Node (`perception_mapping`) | Detects multiple ArUco marker IDs, estimates poses, publishes TF and debug image |
 | `monitor_poses.py` | Script | CLI monitor that prints live pose data for all detected markers |
 | `realsense2_camera` | Launch | Native RealSense D435i driver; replaces the webcam bridge when using the camera |
@@ -27,7 +27,7 @@ Two camera configurations are supported:
 | `/aruco/debug_image` | Topic (published) | Annotated image with marker outlines, axes, and IDs drawn |
 | Marker TF frames | TF (published) | One TF frame per detected marker ID (e.g., `aruco_marker_0`, `aruco_marker_1`) |
  
-**Tracked marker IDs (default):** `[0, 1, 2, 3, 10]`
+**Tracked marker IDs (default):** `[1, 2, 3, 4, 5, 6, 7, 8]`
  
 ---
  
@@ -48,7 +48,7 @@ Two camera configurations are supported:
                    │
                    v
         [ multi_aruco_detector ]
-           - Detects IDs [0,1,2,3,10]
+           - Detects IDs [1-8]
            - Estimates 2D or 3D pose
            - Publishes TF per marker
                    │
@@ -67,7 +67,7 @@ Two camera configurations are supported:
  
 | Package | Purpose | Install |
 |---|---|---|
-| `perception_mapping` | Custom package containing all detector nodes | Project repo — already in `~/ros2_ws/src` |
+| `perception_mapping` | Custom package containing all detector nodes | Project repo — already in `~/41069_ws/src` |
 | `realsense2_camera` | RealSense ROS 2 driver | `sudo apt install ros-humble-realsense2-camera` |
 | `opencv-contrib-python` | ArUco detection (Python OpenCV) | `pip3 install opencv-contrib-python` |
 | `rqt_image_view` | GUI image viewer | `sudo apt install ros-humble-rqt-image-view` |
@@ -76,7 +76,7 @@ Two camera configurations are supported:
 After any source changes to `perception_mapping`, rebuild:
  
 ```bash
-cd ~/40169_ws
+cd ~/41069_ws
 colcon build --symlink-install --packages-select perception_mapping
 source install/setup.bash
 ```
@@ -183,7 +183,7 @@ ros2 run perception_mapping multi_aruco_detector --ros-args \
 **Expected startup output:**
  
 ```
-[INFO] [multi_aruco_detector]: Multi-ArUco detector ready (with depth). Tracking IDs: [0, 1, 2, 3, 10]
+[INFO] [multi_aruco_detector]: Multi-ArUco detector ready (with depth). Tracking IDs: [1, 2, 3, 4, 5, 6, 7, 8]
 [INFO] [multi_aruco_detector]: Camera intrinsics received. fx=... fy=... cx=... cy=...
 ```
  
@@ -226,3 +226,11 @@ Confirm `align_depth.enable:=true` was passed and that the third remapping (`ali
 Right click to 'Open Link in New Tab'
 
 [![Watch the demo](https://img.youtube.com/vi/5F8Q_SHZsus/0.jpg)](https://www.youtube.com/watch?v=5F8Q_SHZsus)
+
+**Video - Key Details:**
+* Top left terminal: runs Intel RealSense with Aligned Depth
+* Bottom right terminal: runs multi aruco detector with topics remapped (notice the double namespace)
+* Top right terminal: runs pose monitor CLI script - reads pose data for each tracked marker ID
+* Bottom right terminal: opens GUI window to see live annotated camera feed
+* System detects when puzzle is out of frame via the yellow warning messages 
+
