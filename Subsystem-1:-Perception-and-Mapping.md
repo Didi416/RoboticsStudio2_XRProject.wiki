@@ -1,17 +1,17 @@
 # ArUco Marker Detection and Calibration
 
-Hi :)
+_Hi! :)_
 
-I'm Amadee, and I'll be taking you through the detection of the real world state through ArUco marker detection.
+_I'm Amadee, and I'll be taking you through the detection of the real world state through ArUco marker detection._
 
 ## 1. Subsystem Overview
-The Perception & Mapping subsystem is responsible for giving the system "eyes" — it determines where the robot is in space relative to the puzzle workspace, detects the physical state of puzzle elements in real time, and streams that spatial information to both the Motion Planning subsystem and the Unity XR environment. Without it, neither the robot nor the XR overlay has any grounded understanding of the physical world.
+The Perception & Mapping subsystem is responsible for giving the system "eyes" - it determines where the robot is relative to the puzzle workspace, detects the physical state of puzzle elements in real time, and streams that information to the Motion Planning subsystem and the Unity XR environment. Without it, neither the robot nor the XR overlay has any grounded understanding of the physical world.
 
 It does this in three sequential layers: first establishing the camera-to-robot spatial relationship (calibration), then detecting and tracking puzzle markers (multi-ArUco detection), then transforming and publishing those poses in a format usable by every other part of the system (pose publishing and Unity sync).
 
 **Key Features / Subsystem List**
 
-The subsystem is built around three core capabilities that work sequentially: you calibrate first, then detect, then integrate. Here is a brief overview of the key features:
+The subsystem is built around three core capabilities that work sequentially: calibrate first, then detect, then integrate. Here is a brief overview of the key features:
 * **Hand-Eye Calibration** — Computes the precise physical offset between the camera and the robot's end-effector, so the system always knows exactly where the camera is pointing relative to the robot.
 * **Multi-ArUco Marker Detection** — Detects multiple ArUco markers on the puzzle elements simultaneously from the camera feed, estimating each marker's real-world position and publishing it for use by other subsystems.
 * **Pose Publishing & Unity Synchronisation** — Transforms detected marker poses into the robot's coordinate frame and streams them as structured data to Unity at ~30 Hz, keeping the XR overlay and physical robot in sync.
@@ -33,11 +33,13 @@ The subsystem is built around three core capabilities that work sequentially: yo
 * UR3e collaborative robot arm
 * IntelRealSense D435i RGB-D camera (mounted on end-effector)
 * USB cable for RGB-D camera
+     * USB-A to USB-C
+     * Blue USB port (3.0) to ensure faster data transfer speeds
 * Custom camera end-effector mount (for eye-in-hand calibration)
      * [camera mount - top half](https://studentutsedu-my.sharepoint.com/:u:/g/personal/amadee_r_thotawatta_student_uts_edu_au/IQBx9Te3tA4KTKvqIa4rejk8AVKWQJi0JvIZdeXQHxV_rGw?e=CM1xff)
      * [camera mount - bottom half](https://studentutsedu-my.sharepoint.com/:u:/g/personal/amadee_r_thotawatta_student_uts_edu_au/IQD569Kw9nuDSLbx-6OD_14lAXXpIly3FFWNQWE5ShTL7uw?e=Xzef1u)
 * ChAruCo calibration board - 7×5 grid, 40mm squares, 30mm markers, DICT_4X4_50 dictionary
-* ArUco marker sheets — IDs [0, 1, 2, 3, 10] printed and attached to puzzle elements
+* ArUco markers — printed and attached to puzzle elements
 * UR3e teach pendant (for jogging during calibration)
 * Host laptop/PC on the same network as the robot
 
@@ -84,16 +86,19 @@ The calibration procedure requires a specific board configuration. Print or fabr
 * Place the board in the corner of the robot's reachable workspace, flat on the table surface
 * The board must remain completely stationary during the entire calibration process
 
-#### 3.1.4. ChArUco Calibration Board
+#### 3.1.4. ArUco Markers 
 The detection pipeline tracks the following marker IDs by default:
  
 | Marker ID | Puzzle Element |
 |---|---|
-| 0 | *(assign to puzzle element — to be documented by team)* |
-| 1 | *(assign to puzzle element — to be documented by team)* |
-| 2 | *(assign to puzzle element — to be documented by team)* |
-| 3 | *(assign to puzzle element — to be documented by team)* |
-| 10 | *(assign to puzzle element — to be documented by team)* |
+| 1 | *(assign to puzzle element — white egg)* |
+| 2 | *(assign to puzzle element — green egg)* |
+| 3 | *(assign to puzzle element — purple egg)* |
+| 4 | *(assign to puzzle element — blue egg)* |
+| 5 | *(assign to puzzle element — top left puzzle wall corner)* |
+| 6 | *(assign to puzzle element — top right puzzle wall corner)* |
+| 7 | *(assign to puzzle element — bottom right puzzle wall corner)* |
+| 8 | *(assign to puzzle element — bottom left puzzle corner)* |
 
 * Print each marker at a size appropriate for the camera's working distance — markers that are too small at the expected Z distance will not be detected reliably
 * Attach markers flat and squarely to their respective puzzle elements — warping or oblique mounting reduces detection accuracy
@@ -105,25 +110,27 @@ The detection pipeline tracks the following marker IDs by default:
 ### 3.2. Software
 #### 3.2.1. Prerequisites
 Confirm the following are already installed before proceeding:
-* Ubuntu 24 (or compatible)
-* ROS 2 Humble (full desktop install)
-* Python 3
+* Ubuntu 22.04 
+* ROS 2 Humble 
+* Python 3 (3.10.12)
 * `colcon` build tool
-* Git
+* Git Hub
+* Intel RealSense
+     * Ensure Intel RealSense SDK and ROS2 Driver/Wrapper are version 2.57.7
 
 #### 3.2.2. Create the ROS 2 Workspace
 If you do not already have a workspace:
  
 ```bash
 mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws
+cd ~/41069_ws
 ```
 
 #### 3.2.3. Clone Required Packages 
-Run the following from inside `~/ros2_ws/src`:
+Run the following from inside `~/41069_ws/src`:
  
 ```bash
-cd ~/ros2_ws/src
+cd ~/41069_ws/src
 ```
  
 **UR Robot Driver** (if not already installed via apt):
@@ -173,7 +180,7 @@ sudo apt install -y evince
 
 #### 3.2.5. Build the Workspace
 ```bash
-cd ~/ros2_ws
+cd ~/41069_ws
  
 colcon build --symlink-install
  
@@ -219,7 +226,7 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 ***
 ## 5. Subsystem Specifics 
 ### 5.1. Key Nodes / Topics / Files / TF Frames
-#### 5.1.1. Key Topics
+#### 5.1.1. Key Nodes
 | Node | Package | Role |
 |---|---|---|
 | `charuco_debug_viewer` | `perception_mapping` | Live visual quality gate during calibration |
@@ -245,7 +252,7 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 #### 5.1.3. Key Files
 | File | Description |
 |---|---|
-| `~/.ros/easy_handeye/ur3e_eih_calib.calib` | Saved hand-eye calibration result (translation + quaternion) |
+| `~/.ros2/easy_handeye/ur3e_eih_calib.calib` | Saved hand-eye calibration result (translation + quaternion) |
 | `calibrate.launch.py` | Launches the `easy_handeye2` calibration GUI |
 | `publish_calibration.launch.py` | Reads `.calib` file and broadcasts it as a static TF |
 | `monitor_poses.py` | CLI script for live pose readout per marker ID |
@@ -269,7 +276,7 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 | Aligned depth stream | D435i (optional) | Required for 3D metric pose estimation |
 | Robot joint states / TF | UR3e driver or fake static TF | Needed to transform poses into `base_link` frame |
 | Saved calibration file | `ur3e_eih_calib.calib` | Must exist before `calibration_publisher` is launched |
-| ArUco marker sheets | Physical puzzle elements | IDs `[0, 1, 2, 3]` required for pose publishing; ID `10` also tracked |
+| ArUco marker sheets | Physical puzzle elements | IDs 1-8 required for pose publishing |
 
 #### 5.2.2. Outputs
 | Output | Consumer | Notes |
@@ -285,7 +292,7 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 ### 5.3. Configurable Settings or Important Parameters
 | Parameter | Where to Set | Default | Notes |
 |---|---|---|---|
-| Tracked marker IDs | `aruco_detector_node` / `multi_aruco_detector` source | `[0, 1, 2, 3, 10]` | IDs `[0,1,2,3]` required for pose publishing to work |
+| Tracked marker IDs | `aruco_detector_node` / `multi_aruco_detector` source | `[1, 2, 3, 4, 5, 6, 7, 8]` | IDs 1-8 required for pose publishing |
 | ArUco dictionary | `aruco_detector_node` source | `DICT_4X4_50` | Must match the printed markers exactly |
 | Camera resolution | `rs_launch.py` args | `1280×720 @ 30 fps` | Higher resolution improves detection at distance but increases CPU load |
 | Calibration type | `calibrate.launch.py` | `eye_in_hand` | Must be `eye_in_hand` — camera is on the end-effector, not fixed to the world |
