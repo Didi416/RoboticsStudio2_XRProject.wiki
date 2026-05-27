@@ -8,10 +8,12 @@ _This is Osmond, let me take you through the inverse kinematics, servoing contro
 A hybrid ROS 2 manipulation stack designed for the UR3e collaborative robot. This subsystem solves complex physical tasks by blending precise, automated insertions with safe, real-time Cartesian teleoperation—all governed by strict, mathematically enforced collision boundaries.
 
 ## Integration with the whole system
-- The recovery system and Inverse Kinematics system are ready to run alongside other components of C.I.P.H.E.R
+- The recovery system is to run alongside other components of C.I.P.H.E.R
 - The servo logic has been adapted and implemented by Dyandra in [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS))
 
-###  Key Features
+- The Inverse Kinematics system works alongside [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) and [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)). Follow the set up instructions from [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) and follow the instructions below on how to run puzzle_task.py
+
+##  Key Features
 Real-Time Collision Avoidance: Active boundary enforcement prevents the arm from intersecting with the puzzle board or floor, instantly halting the motors and overriding human input to prevent damage.
 
 Cartesian "Drone" Teleoperation: Drive the end-effector seamlessly through X, Y, and Z space using a standard keyboard or gamepad, powered by MoveIt Servo's rapid Inverse Kinematics engine.
@@ -34,10 +36,11 @@ This project relies on a distributed ROS 2 architecture where custom Python scri
 * Custom Bridge Nodes (keyboard_bridge.py): The primary user-facing nodes. They capture raw human inputs and translate them into timestamped Cartesian velocity commands.
 
 
-## Dependencies
+## Dependencies and Requirements
 * Please install Onrobot2 package by our amazing tonydle: [Tony's github repository](https://github.com/tonydle/UR_OnRobot_ROS2)
 * The system is designed for ROS2 Humble on Ubuntu 22.04
 * Also install the UR robot drivers and moveit packages featured in the installation section below.
+* Optional: If you want to run just the Inverse-Kinematics code with the unity system locally, please read the unity specifications from [here](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution)
 
 ## Installation
 
@@ -99,18 +102,17 @@ The system operates by converting raw human intent or static coordinates into co
 
        `ros2 launch ur_onrobot_moveit_config ur_onrobot_moveit.launch.py   ur_type:=ur3e onrobot_type:=rg2`
 
-3) Within the src file inside the ros2_ws, lanuch the collision_tf file which allows for the robot to go to predetermined puzzle locations. The wall and 
+3) Within the src file inside the ros2_ws, lanuch the puzzle_task file which allows for the robot to go to predetermined puzzle locations. The wall and 
    floor of the puzzle board as well as the UR3e's trolley should also be visualised here.
 
-       `python3 collision_tf.py`
+       `python3 puzzle_task.py`
 
 ### Expected outcome.
 You should now be able to see a window with a simulation environment of the UR3e robot, the Green objects represent the puzzle wall and table set up that we plan to use.
 
-Within the last terminal window, you should be able to pick 1 of 4 points to navigate to.
+Within the last terminal window, you should be able to pick 1 of a few points to navigate to.
 
 
-<img width="1280" height="720" alt="collisiontf" src="https://github.com/user-attachments/assets/c8ae9daf-b89f-44d5-9983-1f06122e180d" />
 
 
 
