@@ -200,7 +200,7 @@ git clone https://github.com/Didi416/RoboticsStudio2_XRProject.git
 | Step | What | Owned By |
 |---|---|---|
 | 1 | ROS TCP Endpoint | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
-| 2 | Arduino puzzle board ROS node | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
+| 2 | Arduino puzzle board ROS node | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly) |
 | 3 | Robot task node (`puzzle_task.py`) | [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) |
 | 4 | Quest headset connected via Link | Subsystem 3 (this page) |
 | 5 | Press Play in Unity | Subsystem 3 (this page) |
