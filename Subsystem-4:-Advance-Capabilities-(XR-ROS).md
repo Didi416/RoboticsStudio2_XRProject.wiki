@@ -242,9 +242,82 @@ ros2 run ur_client_library start_ursim.sh -m ur3e
 And then go to http://192.168.56.101:6080/vnc.html to view the simulated UR robot.
 
 ## Running the system
-### Launch commands for XR Teleoperation
 
-For the full XR launch stack from VR headset/Unity, to the UR3e (Simulated/Real), run the following commands which will launch the UR ROS Driver, MoveIt Servo, and the ROS-TCP-Endpoint as well as activate the correct controllers and start the servoing node.  
+For the full XR launch stack from VR headset/Unity, to the UR3e (Simulated/Real), run the following commands which will launch the UR ROS Driver, MoveIt Servo, and the ROS-TCP-Endpoint as well as activate the correct controllers and start the servoing node.
+
+### Launch commands for XR Teleoperation (Default, with gripper)
+
+This mode uses the `ur_onrobot` packages with the gripper attached in configuration. 
+
+<details><summary>View instructions for gripper</summary>
+
+Run the `start_robot.launch.py` file to start the connection to the robot 
+
+```bash
+ros2 launch ur_onrobot_control start_robot.launch.py ur_type:=ur3e onrobot_type:=rg2 robot_ip:=<robot_ip>
+``` 
+
+> [!Note] 
+> `robot_ip` must be set to the IP address of your robot (found in Settings-->Network) on the robot Teach Pendant, or, if using a simulated version, replace `robot_ip` with `use_fake_hardware:=true`.
+
+Only **after running the driver** can you hit the play button on the teach pendant and start the “Control by <HOST_IP_ADDRESS>” option (otherwise connection will not be established). You don't need to enable Play if using the fake hardware.
+
+> [!NOTE] 
+> 'HOST_IP_ADDRESS' will be the IP Address you get from the wired ethernet connection to the real robot (check your computer network settings), otherwise.
+
+You can then launch the full stack launch file, starting MoveIt, Servo and ROS-TCP-Endpoint, and switching the correct controllers for teleoperation: 
+
+```bash 
+# default `ros_tcp_host` 
+ros2 launch rs2_xr_puzzle ur_onrobot_group.launch.py
+``` 
+
+Configurable launch arguments: 
+- `ros_tcp_host`, (default: 127.0.0.1): Default Unity host IP that ROS-TCP-Endpoint listens on.', must be changed to the host computer IP when running on a VR headset
+
+<a id="link-to-hostname"></a> 
+
+> [!Note] 
+> For using a VR headset, change ros_tcp_host by first opening the Unity project, and changing the "Unity --> Robotics --> ROS Settings" ROS Host IP Address to your ROS machine IP, which can be found using: 
+> 
+>```bash 
+> hostname –I		# (typically the first IP address listed). 
+> ``` 
+> <p align="center"><img src="media/UnityROS_IP_Setting.png" width="80%"><br>
+>  <em>Changing ROS IP Address Settings in Unity Editor</em></p>
+
+Then you need to make sure that you update the launch parameters: 
+
+```bash 
+# updating robot_ip and ros_tcp_host e.g.
+ros2 launch rs2_xr_puzzle ur_onrobot_group.launch.py ros_tcp_host:=<your_ros_host_machine_ip>
+``` 
+
+> [!IMPORTANT] 
+> Regarding launching either Unity Editor or VR environment, there are two things to check depending on which system you’re running,  
+> - Input Mode in the XR Twist Publisher Script attached to the XR Origin (XR Rig) GameObject and the  
+> - OS IP Address under Robotics-->ROS Settings 
+>
+> | Configuration | Unity Editor | VR Headset |
+> |---------------|--------------|-----------|
+> | Input Mode | Simulated Controller | XR Headset |
+> | ROS IP Address | 127.0.0.1 (default) | Host IP address (see [above](#link-to-hostname)) |
+> | Action | Click the Play button at the top of the Editor to start the Game | Build and Run the Unity project (Android build) to the connected headset device |
+> <p align="center"><img src="media/Unity_Build_Run.png" width="80%"><br>
+> <em>Build and Run updates VR World to VR Headset after changing Input Mode and ROS Host IP</em></p>
+
+As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Connection will be established, joint states will be read from and commands sent over to ROS. 
+
+<p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
+  <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
+
+</details>
+
+### Launch commands for XR Teleoperation (No Gripper, uses real robot and Polyscope)
+
+This mode is for use with the real robot and polyscope, but without gripper control.
+
+<details><summary>View instructions for no gripper</summary>
 
 > [!NOTE] 
 > If using the Polyscope URSim, launch the helper script: 
@@ -321,13 +394,16 @@ As soon as the Game is started, in either Unity or VR headset, the ROS-TCP-Conne
 <p align="center"><img src="media/FullStack_RS2_Sim_version.gif" width="80%%"><br>
   <em>Full Stack Launch with Polyscope and Unity Editor</em></p>
 
+</details>
+
+
 ## Troubleshooting & FAQs
 
 - **Robot not moving in VR/Unity Editor? Ensure that:**
-  - You started the `ur_driver_modified` launch file prior to starting External Control
+  - You started the `ur_driver_modified`/`ur_onrobot_control` launch file prior to starting External Control
   - You have started the External Control via the Teach Pendant
-  - No errors have popped up throughout the `xr_full_stack` launch (restart the launch file if there are errors)
-  - The ROS-TCP-Endpoint node can crash if VR world is reloaded occasionally, so simply restart the `xr_full_stack` launch.
+  - No errors have popped up throughout the `xr_full_stack`/`ur_onrobot_group` launch (restart the launch file if there are errors)
+  - The ROS-TCP-Endpoint node can crash if VR world is reloaded occasionally, so simply restart the `xr_full_stack`/`ur_onrobot_group` launch.
   - If using the Unity Editor GUI, ensure that you have hit the Play button at the top
   - Recheck that you [updated the correct ROS IP Address in Unity](#link-to-hostname) before loading the program to the VR headset
   - Check that the Input Mode is the correct one for the platform you're using.
