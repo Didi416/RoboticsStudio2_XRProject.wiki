@@ -224,6 +224,8 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 
 [Live Camera Feed Integration](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Unity-Live-Camera-Feed-Integration)
 
+[Egg Puzzle Solved - Verification](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Egg-Puzzle-Solved-Verification)
+
 ***
 ## 5. Subsystem Specifics 
 ### 5.1. Key Nodes / Topics / Files / TF Frames
