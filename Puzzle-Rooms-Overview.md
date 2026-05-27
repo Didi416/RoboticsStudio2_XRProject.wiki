@@ -48,7 +48,6 @@
 | Render Mode | World Space |
 | Event Camera | Main Camera (XR Origin → Camera Offset) |
 | Graphic Raycaster | Component present |
-| Scale | 0.001, 0.001, 0.001 |
  
 > [!CAUTION]
 > EventSystem must have **XR UI Input Module only**. Remove Standalone Input Module or Input System UI Input Module if present — having both causes UI interaction to fail.
