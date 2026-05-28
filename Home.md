@@ -49,15 +49,15 @@ C.I.P.H.E.R. is an XR escape room where every puzzle you solve in the virtual wo
 │                     Player (Meta Quest VR)                  │
 │              Unity VR World — Subsystem 3                   │
 └───────────┬──────────────────────────────┬──────────────────┘
-            │                              │
-            ▼                              ▼
+            |                              |
+            v                              v
 ┌───────────────────┐          ┌───────────────────────┐
 │   Subsystem 2     │          │     Subsystem 4       │
-│ Motion & Planning │          │  XR / ROS Interface   │
+│ Motion & Planning │  ----->  │  XR / ROS Interface   │
 │  MoveIt2, UR3e    │          │ Arduino, ROS Bridge   │
 └───────────────────┘          └───────────┬───────────┘
-                                           │
-                                           ▼
+                                           |
+                                           v
                                ┌───────────────────────┐
                                │     Subsystem 1       │
                                │ Perception & Mapping  │
