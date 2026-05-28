@@ -81,16 +81,20 @@ C.I.P.H.E.R. is an XR escape room where every puzzle you solve in the virtual wo
 ## Quick Start
  
 > [!IMPORTANT]
-> All four subsystems must be running together for the full experience. Start them in this order:
+> All four subsystems must be running together for the full experience. For VR and real robot setup, start the subsystems in this order (for different modes of running the system, i.e. through Unity Editor/simulated robot, see [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS))):
+
+Please view [these detailed robot control launch instructions](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)#launch-commands-for-xr-teleoperation-default-with-gripper) first, before going through the following steps for better understanding.
  
 | Step | Action | Subsystem |
 |---|---|---|
-| 1 | Start ROS TCP Endpoint | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
-| 2 | Start Arduino puzzle board node | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
-| 3 | Start robot task node (`puzzle_task.py`) | [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) |
-| 4 | Start perception node | [Subsystem 1](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping) |
-| 5 | Connect Quest headset via Link | [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) |
-| 6 | Press Play in Unity | [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) |
+| 1 | Open the XR Unity Project folder in Unity 6.3 Editor | [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) |
+| 2 | Set Robotics -> ROS Settings -> IP Address to your ROS machine host IP | [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)#link-to-hostname) |
+| 3 | Ensure that Build Profile is set to Android and VR headset is connected via USB, and hit "Build and Run" to generate the apk and launch the world inside the headset | [Subsystem 3](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-3:-Interaction-and-Execution) |
+| 4 | Start UR ROS Driver through the `ur_onrobot_control` package (for use with gripper): `ros2 launch ur_onrobot_control start_robot.launch.py ur_type:=ur3e onrobot_type:=rg2 robot_ip:=<robot_ip>`| [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
+| 5 | Start `ur_onrobot_group.launch.py` for MoveIt/Servo, ROS_TCP and controller switching nodes: `ros2 launch rs2_xr_puzzle ur_onrobot_group.launch.py ros_tcp_host:=<your_ros_host_machine_ip>`| [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
+| 6 | Start Arduino puzzle bridge node to share puzzle solutions/current states over ROS to the headset| [Subsystem 4](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)) |
+| 7 | Start robot task node (`puzzle_task.py`) | [Subsystem 2](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-2:-Motion-and-Planning) |
+| 8 | Start perception node | [Subsystem 1](https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-1:-Perception-and-Mapping) |
  
 > [!TIP]
 > Each subsystem can also be run and tested independently — see each subsystem wiki page for standalone instructions.
