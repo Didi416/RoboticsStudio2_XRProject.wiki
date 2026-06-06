@@ -1,8 +1,18 @@
 # Detecting Multiple ArUco Marker IDs
  
+## Table of Contents (jump to main sections)
+- **[Purpose](#purpose)**
+- **[Key Nodes, Topics, and Services](#key-nodes-topics-and-services)**
+- **[System Diagram](#system-diagram)**
+- **[Key Dependencies and Package Installation](#key-dependencies-and-package-installation)**
+- **[Running the System](#running-the-system)**
+- **[Commands Summary and Expected Outputs](#commands-summary-and-expected-outputs)**
+- **[FAQs](#faqs)**
+- **[Watch the Demo!](#watch-the-demo)**
+
 ---
  
-## Purpose / Objective
+## Purpose
  
 This procedure runs the multi-marker ArUco detection pipeline in the `perception_mapping` package. The system detects multiple ArUco marker IDs simultaneously from a camera feed, estimates their 3D poses, and publishes pose data for downstream use by other subsystems (motion planning, XR overlay synchronisation).
  
@@ -179,6 +189,8 @@ ros2 run perception_mapping multi_aruco_detector --ros-args \
 ```
  
 **What this does:** Same as Option B, with the additional depth topic remapped so the detector can read Z values per detected marker.
+
+RealSense ROS 2 driver (realsense2_camera) publishes camera topics under `/camera/camera/color/image_raw` — a double-namespace path — rather than the expected `/camera/color/image_raw`. `--ros-args -r` was used to remap topic names at launch time, allowing nodes to subscribe to the correct published topics without requiring any changes to the source code.
  
 **Expected startup output:**
  
@@ -208,7 +220,7 @@ Same as Option A — `monitor_poses.py` and `rqt_image_view`.
  
 ---
  
-## Troubleshooting & FAQs
+## FAQs
  
 **Q: Terminal 2 shows no output and no markers are detected.**
 Verify the camera is publishing first: `ros2 topic list | grep camera`. If the topics are on the double-namespace (`/camera/camera/...`) and you're not running with `--ros-args -r`, the detector is subscribed to the wrong topics.
