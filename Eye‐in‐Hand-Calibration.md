@@ -1,5 +1,15 @@
-# Calibration — Hand-Eye Calibration (Eye-in-Hand, UR3e + D435i)
+# Calibration — Hand-Eye Calibration (Eye-in-Hand, UR3e + Intel RealSense D435i)
  
+## Table of Contents (jump to main sections)
+- **[Purpose / Objective](#purpose--objective)**
+- **[Key Nodes, Topics, and Services](#key-nodes-topics-and-services)**
+- **[System Diagram](#system-diagram)**
+- **[Key Dependencies and Package Installation](#key-dependencies-and-package-installation)**
+- **[Running the System](#running-the-system)**
+- **[Commands Summary and Expected Outputs](#commands-summary-and-expected-outputs)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+- **[Calibration Output — Debug Viewer, GUI, Results](#calibration-output---debug-viewer-gui-results)**
+
 ---
  
 ## Purpose / Objective
@@ -103,12 +113,6 @@ ros2 launch ur_robot_driver ur_control.launch.py \
 ```
  
 **What this does:** Establishes a real-time RTDE connection between ROS 2 and the UR3e controller. All joint state and command traffic flows through here.
- 
-**Wait for this line before continuing:**
- 
-```
-Robot connected to reverse interface. Ready to receive control commands.
-```
  
 ---
  
