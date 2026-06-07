@@ -1,5 +1,18 @@
 # Egg Verification using ArUco Pose Detection
- 
+
+## Table of Contents (jump to main sections)
+- **[Overview](#overview)**
+- **[Objective](#objective)**
+- **[System Diagram](#system-diagram)**
+- **[Key Nodes / Topics](#key-nodes--topics)**
+- **[Egg Verification Logic](#egg-verification-logic)**
+- **[Dependencies](#dependencies)**
+- **[Building the Workspace](#building-the-workspace)**
+- **[Running the System — Webcam Mode](#running-the-system---webcam-mode)**
+- **[Running the System — RealSense Mode](#running-the-system---realsense-mode)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+- **[Useful Debug Commands](#useful-debug-commands)**
+- **[Expected Working System](#expected-working-system)**
 ---
  
 ## Overview
@@ -194,7 +207,7 @@ When fully operational:
 -   Unity receives puzzle state updates
 -   Puzzle completion triggers correctly in XR
 
----
+
 
 ***
 ## Watch the Demo!
