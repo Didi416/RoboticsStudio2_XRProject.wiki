@@ -5,11 +5,23 @@ _Hi! :)_
 _I'm Amadee, and I'll be taking you through the detection of the real world state through ArUco marker detection._
 
 ***
+
 ## Table of Contents (jump to main sections)
-- **[Subsystem Overview](#subsystem-overview)**
+- **[Subsystem Overview](#1-subsystem-overview)**
 - **[Integration Overview](#integration-overview)**
-- **[Dependencies](#dependencies)**
-- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+- **[Dependencies](#2-dependencies)**
+  - [Hardware](#21-hardware)
+  - [Computing Specs](#22-computing-specs)
+  - [Software](#23-software)
+- **[Installation](#3-installation)**
+  - [Hardware](#31-hardware)
+  - [Software](#32-software)
+- **[Running the System](#4-running-the-system)**
+- **[Subsystem Specifics](#5-subsystem-specifics)**
+  - [Key Nodes / Topics / Files / TF Frames](#51-key-nodes--topics--files--tf-frames)
+  - [Inputs and Outputs](#52-inputs-and-outputs)
+  - [Configurable Settings or Important Parameters](#53-configurable-settings-or-important-parameters)
+  - [Known Limitations or Assumptions](#55-known-limitations-or-assumptions)
 
 ***
 
