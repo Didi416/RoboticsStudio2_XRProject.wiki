@@ -1,5 +1,17 @@
 # Unity Live Camera Feed Integration (ROS2 → Unity)
- 
+
+## Table of Contents (jump to main sections)
+- **[Overview](#overview)**
+- **[Objective](#objective)**
+- **[System Flow](#system-flow)**
+- **[Important Scripts and Files](#important-scripts-and-files)**
+- **[Key Nodes / Topics / Services](#key-nodes--topics--services)**
+- **[QoS Problem](#qos-problem)**
+- **[Running the System](#running-the-system)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+- **[Useful Debug Commands](#useful-debug-commands)**
+- **[Watch the Demo!](#watch-the-demo)**
+
 ---
 ## Overview 
 This system integrates a live camera feed into the Unity XR project using two interchangeable input modes:
