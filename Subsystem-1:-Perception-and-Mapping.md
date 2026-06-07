@@ -4,6 +4,15 @@ _Hi! :)_
 
 _I'm Amadee, and I'll be taking you through the detection of the real world state through ArUco marker detection._
 
+***
+## Table of Contents (jump to main sections)
+- **[Subsystem Overview](#subsystem-overview)**
+- **[Installation](#installation)**
+- **[Running the system](#running-the-system)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+
+***
+
 ## 1. Subsystem Overview
 The Perception & Mapping subsystem is responsible for giving the system "eyes" - it determines where the robot is relative to the puzzle workspace, detects the physical state of puzzle elements in real time, and streams that information to the Motion Planning subsystem and the Unity XR environment. Without it, neither the robot nor the XR overlay has any grounded understanding of the physical world.
 
@@ -320,5 +329,3 @@ For the perception subsystem to work with the physical UR3e, the **External Cont
 | Calibration Sampling | Calibration accuracy depends on diverse sample orientations. | Low pose diversity produces less accurate hand-eye calibration. |
 | Unity Coordinate Mapping | ROS-to-Unity coordinate remapping is hardcoded. | Different Unity scene conventions require code modification. |
 | Dynamic Recalibration | No automatic recalibration exists during runtime. | Camera mount movement during operation cannot be automatically corrected. |
-
-
