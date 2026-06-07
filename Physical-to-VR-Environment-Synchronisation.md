@@ -1,4 +1,15 @@
 # Physical to VR Environment Synchronisation via ArUco Based Pose Estimation
+
+## Table of Contents (jump to main sections)
+- **[Purpose / Objective](#purpose--objective)**
+- **[Key Nodes, Topics, and Services](#key-nodes-topics-and-services)**
+- **[System Diagram](#system-diagram)**
+- **[Key Dependencies and Package Installation](#key-dependencies-and-package-installation)**
+- **[Running the System](#running-the-system)**
+- **[Verification Commands](#verification-commands)**
+- **[All Terminals — Final Summary](#all-terminals--final-summary)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+- **[Watch the Demo!](#watch-the-demo)**
  
 ---
  
@@ -15,9 +26,9 @@ Real-time synchronisation of puzzle wall pose in the Unity XR environment via ph
 Fake static transforms stand in for the physical robot driver, making this test runnable on a development laptop with a webcam only.
 
 **Integration with other subsystems:**
-* The /perception/puzzle_wall_pose_base topic publishes the puzzle wall's pose in the robot's base_link frame — this is the direct input Subsystem 2 (Motion Planning) needs to plan trajectories and direct the UR3e to interact with puzzle elements
-* The /perception/unity_sync JSON topic feeds into Subsystem 4 (Advanced Capabilities / XR) via ros_tcp_endpoint, which uses it to anchor virtual objects and the XR overlay precisely onto the physical puzzle board in Unity
-* The detection_status topic (OK/LOST) acts as a gate for Subsystem 3 (Interaction & Execution) — if the puzzle wall cannot be localised, the behaviour tree should not allow the robot to attempt a puzzle interaction
+* The **/perception/puzzle_wall_pose_base** topic publishes the puzzle wall's pose in the robot's base_link frame — this is the direct input Subsystem 2 (Motion Planning) needs to plan trajectories and direct the UR3e to interact with puzzle elements
+* The **/perception/unity_sync** JSON topic feeds into Subsystem 4 (Advanced Capabilities / XR) via ros_tcp_endpoint, which uses it to anchor virtual objects and the XR overlay precisely onto the physical puzzle board in Unity
+* The **detection_status** topic (OK/LOST) acts as a gate for Subsystem 3 (Interaction & Execution) — if the puzzle wall cannot be localised, the behaviour tree should not allow the robot to attempt a puzzle interaction
  
 ---
  
@@ -169,7 +180,7 @@ Then goes silent — leave it running. The node is actively detecting on every f
  
 ---
  
-### Terminal 4 — Fake Static Transform: `world → base_link`
+### Terminal 4 — Static Transform: `world → base_link`
  
 ```bash
 ros2 run tf2_ros static_transform_publisher \
@@ -199,7 +210,7 @@ Leave it running.
  
 ---
  
-### Terminal 5 — Fake Static Transform: `base_link → tool0`
+### Terminal 5 — Static Transform: `base_link → tool0`
  
 ```bash
 ros2 run tf2_ros static_transform_publisher \
