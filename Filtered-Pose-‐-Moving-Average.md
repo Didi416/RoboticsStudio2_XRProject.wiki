@@ -1,5 +1,12 @@
 # Filtered Pose - Moving Average
- 
+
+## Table of Contents (jump to main sections)
+- **[Purpose / Objective](#purpose--objective)**
+- **[Prerequisites](#prerequisites)**
+- **[Running the System](#running-the-system)**
+- **[Summary of What Was Completed](#summary-of-what-was-completed)**
+- **[Watch the Demo!](#watch-the-demo)**
+--- 
 ## Purpose / Objective
  
 This task implements a moving average filter on top of the raw ArUco marker pose estimates coming from the RealSense D435i camera. Raw pose data from computer vision is inherently noisy — even when a marker is completely still, the detected pose (position and orientation) will jitter slightly frame-to-frame due to factors including image noise and lighting variation.
@@ -36,7 +43,9 @@ source ~/41069_ws/install/setup.bash
 ```
  
 ---
- 
+## Running the System
+---
+
 ## Step 1 — Launch the RealSense camera driver
  
 **Terminal 1:**
