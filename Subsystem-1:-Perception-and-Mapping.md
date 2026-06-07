@@ -7,8 +7,8 @@ _I'm Amadee, and I'll be taking you through the detection of the real world stat
 ***
 ## Table of Contents (jump to main sections)
 - **[Subsystem Overview](#subsystem-overview)**
-- **[Installation](#installation)**
-- **[Running the system](#running-the-system)**
+- **[Integration Overview](#integration-overview)**
+- **[Dependencies](#dependencies)**
 - **[Troubleshooting & FAQs](#troubleshooting--faqs)**
 
 ***
