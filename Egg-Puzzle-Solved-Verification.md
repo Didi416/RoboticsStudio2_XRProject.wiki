@@ -193,3 +193,11 @@ When fully operational:
 -   Puzzle verification publishes continuously
 -   Unity receives puzzle state updates
 -   Puzzle completion triggers correctly in XR
+
+---
+
+***
+## Watch the Demo!
+Right click to 'Open Link in New Tab'
+
+[![Watch the demo](https://img.youtube.com/vi/mZvZW9ANuLE/0.jpg)](https://www.youtube.com/watch?v=mZvZW9ANuLE)
