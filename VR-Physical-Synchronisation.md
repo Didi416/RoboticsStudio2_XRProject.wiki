@@ -1,7 +1,17 @@
 # VR Synchronisation Calibration (ROS2 ↔ Unity XR)
- 
----
 
+## Table of Contents (jump to main sections)
+- **[Overview](#overview)**
+- **[Objective](#objective)**
+- **[System Flow](#system-flow)**
+- **[Key Nodes / Topics](#key-nodes--topics)**
+- **[Building the Workspace](#building-the-workspace)**
+- **[Source ROS Environment](#source-ros-environment)**
+- **[Running the System](#running-the-system)**
+- **[Troubleshooting & FAQs](#troubleshooting--faqs)**
+- **[Useful Debug Commands](#useful-debug-commands)**
+
+---
 ## Overview
 This subsystem performs ****VR synchronisation calibration**** between the physical robot workspace and the Unity XR environment using:
 -   ROS2,
@@ -157,15 +167,3 @@ Debug viewer (optional): `ros2 run rqt_image_view rqt_image_view`  (Select __/ar
 | Check sync frequency | ros2 topic hz /perception/unity_sync              |
 | Inspect camera QoS   | ros2 topic info /camera/color/image_raw --verbose |
 | Open debug viewer    | ros2 run rqt_image_view rqt_image_view            |
-
-  
-
-## Expected Working System
-
-When fully operational:
--   ArUco markers are detected reliably
--   Pose transforms are stable
--   `/perception/unity_sync` publishes continuously
--   Unity receives synchronised world-space poses
--   XR virtual objects align with physical objects
--   Puzzle wall calibration remains spatially accurate
